@@ -1,3 +1,23 @@
+NOVEDAD v46 - Buscar y traer (pelicula, serie y libro):
+ - Al agregar una pelicula, serie o libro nuevo sale arriba "Buscar y traer los datos". Escribes el nombre, te salen hasta 6 candidatos con imagen y año, tocas uno y se llena la plantilla: titulo, imagen, sinopsis, director, fecha completa, pais (en español), generos, reparto (y plataforma y fecha de fin en series; autor, año y portada en libros). Todo se puede corregir antes de Guardar.
+ - Al tocar Guardar queda todo en TU Supabase: los datos y la imagen (se copia a tu Storage, ya no carga de internet). Ademas se crean como semillas de persona el director y los 5 primeros del reparto, cada uno con su foto copiada a tu Storage y su fecha de nacimiento/muerte si existe. Si esa persona ya existia y no tenia foto, se la pone. Un aviso dice a quienes guardo.
+ - En una ficha que ya existe, el buscador sale cerrado ("Completar con datos de internet") y solo llena lo que esta vacio.
+ - Peliculas y series usan TMDB: necesitas tu llave GRATIS (una sola vez). La app te explica los pasos la primera vez que buscas, o la pegas en Ajustes -> Buscar y traer. Se guarda solo en el aparato donde la pegues (en otro aparato hay que pegarla otra vez). Los libros usan Open Library y no piden nada.
+ - Credito obligatorio de TMDB: aparece en el buscador y en Ajustes. TMDB no quiere copias de sus datos guardadas por mucho tiempo (se habla de ~6 meses); para uso personal normalmente no hay problema, pero lo sabes.
+ - Videojuegos todavia no: piden otra llave (RAWG) y su pop-up aun es el viejo.
+ - Si el navegador no deja bajar una imagen directo, la app prueba por un intermediario gratis (weserv.nl); si tampoco, guarda todo menos la imagen y te avisa.
+ (No hay que correr ningun SQL nuevo. Sube TODO el contenido del zip.)
+
+NOVEDAD v45 - La Plantilla Edicion (editar y agregar como una ficha), fechas con edades, sinopsis y Eliminar:
+ - Agregar o editar pelicula, serie, director/actor, banda, album y temporada ya no abre el pop-up viejo: abre pantalla completa con la imagen difuminada arriba ("+ Agregar imagen", Galeria, Camara), el titulo escrito encima, la sinopsis (pelicula y serie) y los campos ordenados abajo, luego los plones y la barra Descartar / Guardar.
+ - Nada se guarda hasta tocar Guardar. Descartar (o la X) sale; si cambiaste algo, pregunta antes. En lo nuevo hay tambien "Guardar y escribir resena". Se quito el "¿Escribir resena? No/Si".
+ - Sinopsis: se ve en la ficha debajo del titulo (5 lineas, con "mas" si es larga).
+ - Fechas completas (dia, mes, año; solo el año es obligatorio): pelicula/album (estreno), serie (estreno y "Termino"), director/actor ("Nacio" y "Murio"), banda ("Se formo" y "Se separo"). Debajo del titulo sale la cuenta: "hace 54 años", "84 años", "vivio 78 años", "duro 12 años". Sin fecha de muerte cuenta hasta hoy.
+ - Menu ⋯ de la ficha: nuevo "Eliminar", con pop-up de seguro y la animacion del viento. Si borras una banda se van sus albumes y canciones; un album, sus canciones; una serie, sus temporadas y episodios (el pop-up te dice cuantos).
+ - Director/actor: "Dirigio" y "Actuo en" ahora son el hilo; el punto es el puesto por plones (1, 2, 3; "—" si no tiene). Con la tarjeta abierta, el punto gira a lapiz y abre la edicion.
+ - Ojo: las demas cosas (comida, lugar, juego, libro...) siguen con el pop-up de antes por ahora.
+ (No hay que correr ningun SQL nuevo. Sube TODO el contenido del zip.)
+
 NOVEDAD v44 - El punto que gira a lapiz, y acciones mas compactas:
  - Al abrir un album o una temporada, el punto de la izquierda (A1, T2...) gira como una moneda y muestra un lapiz. Tocas el lapiz y se abre la edicion (nombre, año, portada, plones, descripcion, eliminar). Al cerrar vuelve a A1. Si la seccion esta cerrada, tocar el punto solo la abre.
  - Se acabaron los botones grandes de abajo (+ Cancion, Editar descripcion y el lapiz). Ahora hay una linea delgada para escribir directo: "+ Cancion" (o "+ Episodio") y Enter. En albumes tambien puedes pegar la lista completa.
