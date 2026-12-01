@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#05181c">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="manifest" href="manifest.webmanifest?v=47">
-<link rel="icon" href="favicon.svg?v=47" type="image/svg+xml">
-<link rel="icon" href="favicon.ico?v=47" sizes="48x48">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=47">
+<link rel="manifest" href="manifest.webmanifest?v=48">
+<link rel="icon" href="favicon.svg?v=48" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=48" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=48">
 <style>:root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}img{max-width:100%}</style>
 <title>Aluna</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1948,6 +1948,33 @@ html.kb-abierto .hoja-pe .hoja-c.pop.pe{padding-bottom:0}
 .fc-hero:not(.sin)::after{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:420px;pointer-events:none;background:linear-gradient(to bottom,rgba(5,24,28,0) 0,rgba(5,24,28,0) 34%,rgba(5,24,28,.72) 56%,rgba(5,24,28,.86) 76%,rgba(5,24,28,0) 100%)}
 .fc-hero:not(.sin) .fc-h,.fc-hero:not(.sin) .fc-edad,.fc-hero:not(.sin) .fc-sin{text-shadow:0 1px 10px rgba(0,0,0,.65)}
 /* ===== v47 ===== */
+/* ===== v48 ===== */
+.pe-f3[hidden]{display:none}
+.pd{display:grid;gap:6px}
+.pd [hidden]{display:none!important}
+.pd .in{width:100%;min-width:0;color-scheme:dark}
+.pd-a{text-align:center}
+.pd-solo{display:flex;align-items:center;gap:8px;font:500 .8rem var(--ui);color:var(--ink-dim);cursor:pointer;min-height:32px}
+.pd-solo input{width:18px;height:18px;margin:0;accent-color:var(--plon-on)}
+.pd-nota{min-height:0;font-size:.74rem;color:var(--ink-faint)}
+.pd-nota:empty{display:none}
+.ts{margin-top:8px}
+.ts .bt-c{padding-top:12px}
+.ts-x{display:block;width:100%;margin:2px 0 0;padding:10px;border:0;background:transparent;color:var(--plon-on);font:600 .82rem var(--ui);text-align:center;cursor:pointer}
+.ts-comp{display:flex;align-items:center;gap:8px;margin:10px 16px 0;padding:8px 14px;min-height:40px;border:1px dashed var(--line);border-radius:999px;background:transparent;color:var(--ink-dim);font:600 .82rem var(--ui);cursor:pointer}
+.ts-comp[hidden]{display:none}
+.ts-comp .ic{width:18px;height:18px;color:var(--plon-on)}
+.pcaps{display:grid;gap:8px}
+.pcap{display:flex;align-items:center;gap:12px;width:100%;padding:8px 12px 8px 8px;border:1px solid rgba(240,163,94,.28);border-radius:18px;background:linear-gradient(135deg,rgba(240,163,94,.15),rgba(255,255,255,.03));color:var(--ink);text-align:left;text-decoration:none;font:inherit;cursor:pointer}
+a.pcap:hover,a.pcap:focus-visible,button.pcap:hover{border-color:rgba(240,163,94,.55)}
+.pcap-av{flex:none;width:46px;height:46px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#7a4d1e;color:#ffe2bd;font:700 1rem var(--display)}
+.pcap-av img{display:block;width:100%;height:100%;object-fit:cover}
+.pcap-tx{display:grid;gap:2px;min-width:0;flex:1}
+.pcap-tx b{font:600 .95rem/1.25 var(--display);overflow-wrap:anywhere}
+.pcap-tx small{font-size:.75rem;line-height:1.35;color:var(--ink-dim)}
+.pcap-go{flex:none;color:var(--ink-faint);font-size:1.3rem;line-height:1}
+.pcap-cr{flex:none;font:600 .72rem var(--ui);color:var(--plon-on);padding:4px 10px;border:1px solid var(--plon-on);border-radius:999px}
+.pcap-n{border-style:dashed}
 </style>
 </head>
 <body>
@@ -11036,7 +11063,7 @@ function btPanelHTML(s) {
     '<p class="bt-pie">' + (tipo === 'libro' ? 'Datos de Open Library.' : 'Datos e imágenes de TMDB. Este producto usa la API de TMDB pero no está respaldado ni certificado por TMDB.') + '</p></div></section>';
 }
 function btKeyHTML() {
-  return '<div class="bt-key"><p><b>Falta tu llave gratis de TMDB</b> (una sola vez, queda solo en este aparato):</p>' +
+  return '<div class="bt-key"><p><b>Falta tu llave gratis de TMDB</b> (una sola vez):</p>' +
     '<ol><li>Crea una cuenta gratis en <a href="https://www.themoviedb.org/signup" target="_blank" rel="noopener">themoviedb.org</a>.</li><li>Entra a <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">Ajustes → API</a> y pide la llave para uso personal.</li><li>Copia la llave y pégala aquí:</li></ol>' +
     '<div class="bt-fila"><input id="bt-key" class="in" type="text" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="Pega tu llave de TMDB"><button type="button" class="btn prim" data-action="bt-key-guardar">Guardar llave</button></div></div>';
 }
@@ -11072,7 +11099,7 @@ async function btElegir(i) {
   catch (e) { console.error(e); btPintarRes([], btMensaje(e)); }
 }
 function btMontar() {
-  const s = estado.sem, h = document.getElementById('hoja-ficha'); if (!s || !h || !BT_TIPOS[s.tipo] || !estado.sesion) return;
+  const s = estado.sem, h = document.getElementById('hoja-ficha'); if (!s || !h || s.tipo !== 'libro' || !estado.sesion) return;   // v48: película, serie y persona buscan desde el título
   const c = h.querySelector('.hoja-c.pop'); if (!c || c.querySelector('#bt')) return;
   const form = c.querySelector('#fs'); if (!form) return;
   const tmp = document.createElement('div'); tmp.innerHTML = btPanelHTML(s);
@@ -11129,7 +11156,7 @@ vistaAjustes = function () {
   const h = vistaAjustes_v45();
   if (!estado.sesion) return h;
   const k = btKey();
-  const bloque = '<div class="ajuste"><h2>Buscar y traer (TMDB)</h2><p>' + (k ? 'Tu llave de TMDB está guardada en este aparato.' : 'Para traer datos de películas y series pega tu llave gratis de TMDB. Se queda solo en este aparato.') + '</p>' +
+  const bloque = '<div class="ajuste"><h2>Buscar y traer (TMDB)</h2><p>' + (k ? 'Tu llave de TMDB está guardada.' : 'Para traer datos de películas y series pega tu llave gratis de TMDB. Pégala una sola vez.') + '</p>' +
     '<div class="bt-fila"><input id="bt-key-aj" class="in" type="text" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="' + (k ? 'Pega otra para cambiarla' : 'Pega tu llave de TMDB') + '"><button type="button" class="btn prim" data-action="bt-key-guardar" data-aj="1">Guardar</button>' + (k ? '<button type="button" class="btn" data-action="bt-key-borrar">Quitar</button>' : '') + '</div>' +
     '<p class="ayuda">Este producto usa la API de TMDB pero no está respaldado ni certificado por TMDB. Los libros usan Open Library y no piden llave.</p></div>';
   const i = h.indexOf('<div class="ajuste"><h2>Respaldo');
@@ -11256,6 +11283,253 @@ document.addEventListener('click', function (e) {
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(SQL_NOTA10).then(ok, function () { toast('No pude copiar. Selecciona el texto y cópialo a mano.'); });
   else { const pre = document.getElementById('sql-nota10'); if (pre) { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } toast('Texto seleccionado. Cópialo a mano.'); }
 });
+
+/* =====================================================================
+   v48 · UNA FECHA, BUSCAR DESDE EL TÍTULO, LA LLAVE EN TU CUENTA Y CÁPSULAS DE REPARTO
+   1) Las fechas de la Plantilla Edición son UN solo campo (calendario) + «Solo sé el año».
+      Por dentro se guarda igual que antes (año, mes, día), así que lo viejo se ve bien.
+   2) Película, serie y director/actor: escribes el nombre arriba y salen los candidatos
+      justo debajo (sin panel aparte). Si no hay nada, se escribe a mano.
+   3) La llave de TMDB se guarda también en tu Supabase (tabla privada) y te sigue a todos tus aparatos.
+   4) Dirección y reparto como cápsulas: foto, nombre, rol, cuántas tuyas y edad.
+   ===================================================================== */
+
+/* ---------- 3) La llave, en tu cuenta ---------- */
+const SQL_LLAVE = [
+  "-- ALUNA v48 · La llave de TMDB te sigue a todos tus aparatos. Pégalo UNA vez en Supabase: SQL Editor -> New query -> pegar -> Run.",
+  "-- Es una tabla privada: solo tu usuario puede leer y escribir sus propias filas. Si lo corres otra vez no pasa nada.",
+  "create table if not exists public.aluna_ajustes (",
+  "  user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,",
+  "  clave text not null,",
+  "  valor text not null,",
+  "  actualizado timestamptz not null default now(),",
+  "  primary key (user_id, clave)",
+  ");",
+  "alter table public.aluna_ajustes enable row level security;",
+  "drop policy if exists \"ajustes_propios\" on public.aluna_ajustes;",
+  "create policy \"ajustes_propios\" on public.aluna_ajustes for all to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);",
+  "grant select, insert, update, delete on public.aluna_ajustes to authenticated;",
+  ""
+].join('\n');
+const btGuardarKey_v46 = btGuardarKey;
+btGuardarKey = function (v) { btGuardarKey_v46(v); llaveSubir(String(v || '').trim()); };
+async function llaveSubir(v) {
+  if (!sb || !estado.sesion) return;
+  try {
+    const r = v ? await sb.from('aluna_ajustes').upsert({ user_id: estado.sesion.id, clave: 'tmdb', valor: v }, { onConflict: 'user_id,clave' }) : await sb.from('aluna_ajustes').delete().eq('clave', 'tmdb');
+    if (r && r.error) { if (esTablaFalta(r.error)) estado.llaveSql = false; } else estado.llaveSql = true;
+  } catch (e) { /* sin internet: queda en este aparato */ }
+}
+async function llaveSync() {
+  if (!sb || !estado.sesion || estado.llaveVista) return;
+  try {
+    const r = await sb.from('aluna_ajustes').select('valor').eq('clave', 'tmdb');
+    if (r.error) { if (esTablaFalta(r.error)) { estado.llaveVista = true; estado.llaveSql = false; } return; }
+    estado.llaveVista = true; estado.llaveSql = true;
+    const remota = r.data && r.data[0] ? String(r.data[0].valor || '').trim() : '', local = btKey();
+    if (remota && remota !== local) { btGuardarKey_v46(remota); if (!local) { try { toast('Traje tu llave de TMDB desde tu cuenta.'); } catch (e) { /* nada */ } } }
+    else if (local && !remota) llaveSubir(local);
+  } catch (e) { /* se intenta en la próxima carga */ }
+}
+const cargarSemillas_v47 = cargarSemillas;
+cargarSemillas = async function () { await cargarSemillas_v47(); llaveSync(); };
+const vistaAjustes_v47 = vistaAjustes;
+vistaAjustes = function () {
+  const h = vistaAjustes_v47();
+  if (!estado.sesion || estado.llaveSql !== false) return h;
+  const bloque = '<div class="ajuste"><h2>Paso nuevo: tu llave en todos tus aparatos</h2><p>Para pegar la llave de TMDB <b>una sola vez</b> y que te siga al celular, al PC y a donde entres, pega esto <b>una sola vez</b> en Supabase: <b>SQL Editor → New query → pegar → Run</b>. Si no lo haces, todo funciona igual, solo que la llave se pide en cada aparato.</p>' +
+    '<pre class="sql" id="sql-llave">' + esc(SQL_LLAVE) + '</pre><button class="btn" data-action="copiar-sql-llave">Copiar el SQL</button></div>';
+  const i = h.indexOf('<div class="ajuste"><h2>Buscar y traer');
+  return i >= 0 ? h.slice(0, i) + bloque + h.slice(i) : h + bloque;
+};
+document.addEventListener('click', function (e) {
+  const b = e.target.closest && e.target.closest('[data-action="copiar-sql-llave"]'); if (!b) return;
+  const ok = function () { toast('SQL copiado. Pégalo en Supabase → SQL Editor.'); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(SQL_LLAVE).then(ok, function () { toast('No pude copiar. Selecciona el texto y cópialo a mano.'); });
+  else { const pre = document.getElementById('sql-llave'); if (pre) { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } toast('Texto seleccionado. Cópialo a mano.'); }
+});
+
+/* ---------- 1) Una sola fecha ---------- */
+const fdPad = n => String(n).padStart(2, '0');
+function fdTransformar(c, s) {
+  c.querySelectorAll('.pe-fecha').forEach(function (g) {
+    if (g.querySelector('.pd')) return;
+    const k = g.dataset.k, lab = (g.querySelector('.fi-l') || {}).textContent || '';
+    const y = String(s.datos[k] || ''), m = String(s.datos[k + '_m'] || ''), d = String(s.datos[k + '_d'] || '');
+    const completa = !!(y && m && d), solo = !!y && !completa;
+    const f3 = g.querySelector('.pe-f3'); if (f3) f3.hidden = true;
+    const b = document.createElement('div'); b.className = 'pd'; b.dataset.k = k;
+    b.innerHTML = '<input class="in pd-f" type="date" min="1000-01-01" max="2100-12-31" data-fd="f" aria-label="' + esc(lab) + '" value="' + (completa && +y >= 1000 ? fdPad(y).padStart(4, '0') + '-' + fdPad(m) + '-' + fdPad(d) : '') + '"' + (solo ? ' hidden' : '') + '>' +
+      '<input class="in pd-a" type="text" inputmode="numeric" maxlength="4" placeholder="Año" data-fd="a" aria-label="Año · ' + esc(lab) + '" autocomplete="off" value="' + esc(y) + '"' + (solo ? '' : ' hidden') + '>' +
+      '<label class="pd-solo"><input type="checkbox" data-fd="solo"' + (solo ? ' checked' : '') + '><span>Solo sé el año</span></label>' +
+      '<small class="pd-nota" aria-live="polite"></small>';
+    g.appendChild(b); fdNota(b, s);
+  });
+}
+function fdNota(b, s) {
+  const k = b.dataset.k, y = s.datos[k], solo = b.querySelector('[data-fd=solo]').checked, n = b.querySelector('.pd-nota');
+  const completa = !!(y && s.datos[k + '_m'] && s.datos[k + '_d']);
+  n.textContent = (!solo && y && !completa) ? 'Ahora solo hay el año ' + y + '. Elige la fecha completa si la sabes.' : '';
+}
+function fdAplicar(b, s) {
+  const k = b.dataset.k; marcarSem(); fdNota(b, s); peTextoEdad();
+}
+document.addEventListener('input', function (e) {
+  const t = e.target, s = estado.sem; if (!s || !t || !t.dataset || !t.dataset.fd) return;
+  const b = t.closest('.pd'); if (!b) return; const k = b.dataset.k;
+  if (t.dataset.fd === 'f') {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(t.value);
+    if (m && +m[1] >= 1000) { s.datos[k] = String(+m[1]); s.datos[k + '_m'] = String(+m[2]); s.datos[k + '_d'] = String(+m[3]); }
+    else if (!t.value) { delete s.datos[k]; delete s.datos[k + '_m']; delete s.datos[k + '_d']; }
+    else return;
+    fdAplicar(b, s);
+  } else if (t.dataset.fd === 'a') {
+    const v = t.value.replace(/\D/g, '').slice(0, 4); if (v !== t.value) t.value = v;
+    if (v) s.datos[k] = v; else delete s.datos[k];
+    fdAplicar(b, s);
+  }
+});
+document.addEventListener('change', function (e) {
+  const t = e.target, s = estado.sem; if (!s || !t || !t.dataset || t.dataset.fd !== 'solo') return;
+  const b = t.closest('.pd'); if (!b) return; const k = b.dataset.k, f = b.querySelector('.pd-f'), a = b.querySelector('.pd-a');
+  if (t.checked) { delete s.datos[k + '_m']; delete s.datos[k + '_d']; a.value = s.datos[k] || ''; f.hidden = true; a.hidden = false; setTimeout(function () { try { a.focus(); } catch (x) { /* nada */ } }, 30); }
+  else { a.hidden = true; f.hidden = false; f.value = ''; }
+  fdAplicar(b, s);
+});
+const peConstruir_v45 = peConstruir;
+peConstruir = function (h, c, s) { peConstruir_v45(h, c, s); try { fdTransformar(c, s); } catch (e) { console.error('Fecha única:', e); } };
+
+/* ---------- 2) Buscar desde el título ---------- */
+const TS_TIPOS = { pelicula: 1, serie: 1, persona: 1 };
+let tsSeq = 0, tsT = 0;
+const tsOk = s => !!(s && TS_TIPOS[s.tipo] && estado.sesion);
+const TS_DEPTO = { Directing: 'Director', Acting: 'Actuación', Writing: 'Guion', Production: 'Producción' };
+async function tsBuscarTipo(tipo, q) {
+  if (tipo !== 'persona') return btBuscar(tipo, q);
+  const j = await btTmdb('/search/person', { query: q, include_adult: 'false' });
+  return (j.results || []).slice(0, 6).map(function (p) {
+    const obras = (p.known_for || []).map(function (x) { return x.title || x.name; }).filter(Boolean).slice(0, 3).join(', ');
+    return { id: p.id, titulo: p.name || '', ano: '', extra: [TS_DEPTO[p.known_for_department] || p.known_for_department || '', obras].filter(Boolean).join(' · '), miniatura: p.profile_path ? BT_IMG + 'w92' + p.profile_path : '', depto: p.known_for_department || '' };
+  });
+}
+async function tsDetallePersona(it) {
+  const p = await btTmdb('/person/' + it.id);
+  return { titulo: p.name || it.titulo, rol: p.known_for_department === 'Directing' ? 'director' : 'actor', nacio: btFechaPartes(p.birthday), muerte: btFechaPartes(p.deathday), poster: p.profile_path ? BT_IMG + 'w780' + p.profile_path : '' };
+}
+async function tsImagen(s, url, vacio) {   // baja la imagen y la deja lista en la plantilla; devuelve true si NO pudo
+  if (!url || (vacio && (s.img.nueva || s.img.vista || imgVistaSem()))) return false;
+  const b = await btFoto(url);
+  if (estado.sem !== s) return false;
+  if (!b) return true;
+  try { const f = await procesarFoto(b); s.img.nueva = f; s.img.quitar = false; s.img.vista = URL.createObjectURL(f.thumb); return false; } catch (e) { return true; }
+}
+async function tsAplicarPersona(s, d) {
+  const vacio = !!s.base;
+  if (!vacio || !s.titulo) s.titulo = d.titulo || s.titulo;
+  if (d.rol && (!vacio || !s.datos.rol)) s.datos.rol = d.rol;
+  btPonerFecha(s, 'nacio', d.nacio, vacio); btPonerFecha(s, 'muerte', d.muerte, vacio);
+  const sinImg = await tsImagen(s, d.poster, vacio); if (estado.sem !== s) return;
+  s.trae = { personas: [], tipo: s.tipo };
+  s.tocado = true; s.refrescarPop = true; marcarSem(); abrirPop();
+  toast(sinImg ? 'Traje los datos, pero no pude bajar la foto.' : 'Listo: revisa y toca Guardar.');
+}
+function tsMontar() {
+  const s = estado.sem, h = document.getElementById('hoja-ficha'); if (!tsOk(s) || !h) return;
+  const c = h.querySelector('.hoja-c.pe'); if (!c || c.querySelector('#ts')) return;
+  const hero = c.querySelector('.pe-hero'); if (!hero) return;
+  const sec = document.createElement('section'); sec.className = 'bt ab ts'; sec.id = 'ts'; sec.hidden = true;
+  sec.innerHTML = '<div class="bt-c"><div class="bt-res" id="ts-res"></div><p class="bt-pie">Datos e imágenes de TMDB. Este producto usa la API de TMDB pero no está respaldado ni certificado por TMDB.</p></div>';
+  const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'ts-comp'; btn.id = 'ts-comp'; btn.dataset.action = 'ts-completar'; btn.hidden = !(s.base || s.tsOff);
+  btn.innerHTML = BT_LUPA + '<span>' + (s.base ? 'Completar con datos de internet' : 'Buscar otra vez con datos de internet') + '</span>';
+  hero.after(btn); btn.after(sec);   // justo debajo del título y la sinopsis
+}
+function tsMostrar(on) { const c = document.getElementById('ts'); if (c) c.hidden = !on; }
+function tsMsg(t) { const r = document.getElementById('ts-res'); if (!r) return; tsMostrar(true); r.innerHTML = '<p class="bt-msg" role="status">' + esc(t) + '</p>'; }
+function tsPintar(items) {
+  const r = document.getElementById('ts-res'); if (!r) return; tsMostrar(true);
+  const cerrar = '<button type="button" class="ts-x" data-action="ts-cerrar">' + (items.length ? 'No es ninguno: lo escribo yo' : 'Escribirlo yo') + '</button>';
+  r.innerHTML = (items.length ? items.map(function (x, i) {
+    return '<button type="button" class="bt-it" data-action="ts-elegir" data-i="' + i + '">' + (x.miniatura ? '<img src="' + esc(x.miniatura) + '" alt="" loading="lazy">' : '<span class="bt-sin">?</span>') +
+      '<span class="bt-tx"><b>' + esc(x.titulo) + (x.ano ? ' <em>' + esc(x.ano) + '</em>' : '') + '</b><small>' + esc(x.extra || '') + '</small></span></button>';
+  }).join('') : '<p class="bt-msg" role="status">No se encontraron resultados. Escríbelo tú a mano en los campos de abajo.</p>') + cerrar;
+}
+async function tsBuscar() {
+  const s = estado.sem, i = document.getElementById('s-titulo'); if (!tsOk(s) || !i) return;
+  const q = i.value.trim(); if (q.length < 2) { tsMostrar(false); return; }
+  if (!btKey()) { const r = document.getElementById('ts-res'); if (r) { tsMostrar(true); r.innerHTML = btKeyHTML(); } return; }
+  const n = ++tsSeq; tsMsg('Buscando…');
+  try { const res = await tsBuscarTipo(s.tipo, q); if (n !== tsSeq || estado.sem !== s) return; s.tsRes = res; tsPintar(res); }
+  catch (e) { if (n === tsSeq) tsMsg(btMensaje(e)); }
+}
+async function tsElegir(i) {
+  const s = estado.sem, it = s && s.tsRes && s.tsRes[i]; if (!s || !it) return;
+  tsMsg('Trayendo los datos de «' + it.titulo + '»…'); s.tsOff = true;
+  try {
+    if (s.tipo === 'persona') await tsAplicarPersona(s, await tsDetallePersona(it));
+    else await btAplicar(s, await btDetalle(s.tipo, it));
+  } catch (e) { console.error(e); tsMsg(btMensaje(e)); }
+}
+document.addEventListener('input', function (e) {
+  const t = e.target, s = estado.sem; if (!t || t.id !== 's-titulo' || !tsOk(s) || s.base || s.tsOff) return;
+  clearTimeout(tsT); tsT = setTimeout(tsBuscar, 500);
+});
+document.addEventListener('click', function (e) {
+  const b = e.target.closest && e.target.closest('[data-action^="ts-"], [data-action="bt-key-guardar"]'); if (!b) return;
+  const s = estado.sem;
+  switch (b.dataset.action) {
+    case 'ts-elegir': tsElegir(+b.dataset.i); break;
+    case 'ts-cerrar': if (s) s.tsOff = true; tsSeq++; tsMostrar(false); { const bt = document.getElementById('ts-comp'); if (bt) bt.hidden = false; } break;
+    case 'ts-completar': { const i = document.getElementById('s-titulo'); if (!i || i.value.trim().length < 2) { toast('Escribe primero el nombre arriba.'); try { i && i.focus(); } catch (x) { /* nada */ } break; } tsBuscar(); break; }
+    case 'bt-key-guardar': if (!b.dataset.aj && document.getElementById('ts') && !document.getElementById('ts').hidden) setTimeout(tsBuscar, 60); break;
+  }
+});
+const abrirPop_v46 = abrirPop;
+abrirPop = function () { abrirPop_v46(); try { tsMontar(); } catch (e) { console.error('Buscar desde el título:', e); } };
+
+/* ---------- 4) Dirección y reparto como cápsulas ---------- */
+function pcapCuenta(nombre, dueno) {
+  const k = perClave(nombre); let pel = 0, ser = 0;
+  estado.semillas.forEach(function (x) {
+    if ((x.tipo !== 'pelicula' && x.tipo !== 'serie') || !(dueno || x.publica)) return;
+    const d = x.datos || {}, hay = (x.tipo === 'pelicula' ? perNombres(d.director) : []).concat(perNombres(d.reparto)).some(function (n) { return perClave(n) === k; });
+    if (hay) { if (x.tipo === 'pelicula') pel++; else ser++; }
+  });
+  return { pel: pel, ser: ser };
+}
+function pcapEdad(p) {
+  if (!p) return '';
+  const n = peFecha(p.datos, 'nacio'); if (!n) return '';
+  const m = peFecha(p.datos, 'muerte');
+  return m ? 'vivió ' + peAn(peAnios(n, m)) : peAn(peAnios(n, peHoy()));
+}
+function pcapTxtCuenta(c, dueno) {
+  const a = [];
+  if (c.pel) a.push(c.pel + (c.pel === 1 ? ' película' : ' películas'));
+  if (c.ser) a.push(c.ser + (c.ser === 1 ? ' serie' : ' series'));
+  if (!a.length) return '';
+  const t = a.join(' y '), plural = (c.pel + c.ser) > 1 || (c.pel > 0 && c.ser > 0);
+  return dueno ? t + (plural ? ' tuyas' : ' tuya') : t;
+}
+function pcapHTML(n, rol, dueno) {
+  const p = perDe(n, dueno), u = p ? fichaImgUrl(p, false) : '', cu = pcapCuenta(n, dueno);
+  const av = '<span class="pcap-av">' + (u ? '<img src="' + esc(u) + '" alt="">' : esc(String(n).trim().slice(0, 1).toUpperCase())) + '</span>';
+  const sub = [rol === 'director' ? 'Director' : 'Actor', pcapTxtCuenta(cu, dueno), pcapEdad(p)].filter(Boolean).join(' · ');
+  const tx = '<span class="pcap-tx"><b>' + esc(n) + '</b><small>' + esc(sub) + '</small></span>';
+  if (p) return '<a class="pcap" href="#modulo-' + p.id + '">' + av + tx + '<span class="pcap-go" aria-hidden="true">›</span></a>';
+  if (dueno) return '<button type="button" class="pcap pcap-n" data-action="per-crear" data-n="' + esc(n) + '" data-r="' + rol + '">' + av + tx + '<span class="pcap-cr">Crear semilla</span></button>';
+  return '<span class="pcap pcap-x">' + av + tx + '</span>';
+}
+function pcapListaHTML(b, dueno) {
+  const dir = b.tipo === 'pelicula' ? perNombres(b.datos.director) : [], rep = perNombres(b.datos.reparto);
+  if (!dir.length && !rep.length) return '';
+  return (dir.length ? '<p class="per-l">Dirección</p><div class="pcaps">' + dir.map(function (n) { return pcapHTML(n, 'director', dueno); }).join('') + '</div>' : '') +
+    (rep.length ? '<p class="per-l">Reparto</p><div class="pcaps">' + rep.map(function (n) { return pcapHTML(n, 'actor', dueno); }).join('') + '</div>' : '');
+}
+fcGenteHTML = function (b, dueno) { const l = pcapListaHTML(b, dueno); return l ? '<div class="per-gente">' + l + '</div>' : ''; };
+perGenteHTML = function (b) {
+  const l = pcapListaHTML(b, !!estado.sesion); if (!l) return '';
+  return '<section class="per-gente" aria-label="Dirección y reparto"><h2 class="sec">' + (b.tipo === 'pelicula' ? 'Dirección y reparto' : 'Reparto') + '</h2>' + l + '</section>';
+};
 
 
 /* =====================================================================
