@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#05181c">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="manifest" href="manifest.webmanifest?v=46">
-<link rel="icon" href="favicon.svg?v=46" type="image/svg+xml">
-<link rel="icon" href="favicon.ico?v=46" sizes="48x48">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=46">
+<link rel="manifest" href="manifest.webmanifest?v=47">
+<link rel="icon" href="favicon.svg?v=47" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=47" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=47">
 <style>:root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}img{max-width:100%}</style>
 <title>Aluna</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1947,6 +1947,7 @@ html.kb-abierto .hoja-pe .hoja-c.pop.pe{padding-bottom:0}
 .fc-hero:not(.sin) .fc-img{height:360px;-webkit-mask-image:linear-gradient(to bottom,#000 36%,transparent 100%),linear-gradient(to right,transparent 0,#000 10%,#000 90%,transparent 100%);mask-image:linear-gradient(to bottom,#000 36%,transparent 100%),linear-gradient(to right,transparent 0,#000 10%,#000 90%,transparent 100%)}
 .fc-hero:not(.sin)::after{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:420px;pointer-events:none;background:linear-gradient(to bottom,rgba(5,24,28,0) 0,rgba(5,24,28,0) 34%,rgba(5,24,28,.72) 56%,rgba(5,24,28,.86) 76%,rgba(5,24,28,0) 100%)}
 .fc-hero:not(.sin) .fc-h,.fc-hero:not(.sin) .fc-edad,.fc-hero:not(.sin) .fc-sin{text-shadow:0 1px 10px rgba(0,0,0,.65)}
+/* ===== v47 ===== */
 </style>
 </head>
 <body>
@@ -2668,11 +2669,16 @@ const TAXO = {
 
 // La escala de notas: una sola para todo.
 const NIVELES = [null,
-  { nombre: 're paila',  color: 'var(--v1)' },
-  { nombre: 'paila',     color: 'var(--v2)' },
-  { nombre: 'suave',     color: 'var(--v3)' },
-  { nombre: 'melo',      color: 'var(--v4)' },
-  { nombre: 're makia',  color: 'var(--v5)' }
+  { nombre: 're paila', color: '#ff5a4d' },
+  { nombre: 'paila', color: '#ff683d' },
+  { nombre: 'chimbo', color: '#ff762e' },
+  { nombre: 're suave', color: '#ff8730' },
+  { nombre: 'suave', color: '#ff9838' },
+  { nombre: 'melo', color: '#ffa93c' },
+  { nombre: 'severa', color: '#ffbb3d' },
+  { nombre: 'chimba', color: '#ffcb42' },
+  { nombre: 'áspera', color: '#ffd554' },
+  { nombre: 're makia', color: '#ffe066' }
 ];
 
 /* =====================================================================
@@ -2699,15 +2705,15 @@ function fmtFechaMs(ms) {
 }
 function hash(s) { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; }
 
-// Nota (1.0 a 5.0) -> nivel (1 a 5). 4.9 sigue siendo "melo"; solo 5.0 es "re makia".
-function nivel(nota) { return NIVELES[Math.max(1, Math.min(5, Math.floor(nota + 1e-9)))]; }
+// Nota (1.0 a 10.0) -> nivel (1 a 10). 9.9 sigue siendo "áspera"; solo 10 es "re makia".
+function nivel(nota) { return NIVELES[Math.max(1, Math.min(10, Math.floor(nota + 1e-9)))]; }
 
 // Dibuja los 5 ploncitos. Cada uno se llena según lo que falte de la nota (ej: 4.7 = 4 llenos + uno al 70%).
 function plones(nota, clase) {
   const nv = nivel(nota);
-  let h = '<span class="plones ' + (clase || '') + '" style="--vc:' + nv.color + '" role="img" aria-label="' + nota.toFixed(1) + ' de 5 plones">';
+  let h = '<span class="plones ' + (clase || '') + '" style="--vc:' + nv.color + '" role="img" aria-label="' + nota.toFixed(1) + ' de 10 plones">';
   for (let i = 0; i < 5; i++) {
-    const f = Math.max(0, Math.min(1, nota - i));
+    const f = Math.max(0, Math.min(1, nota / 2 - i));
     h += '<span class="pl"><svg class="pl-off" viewBox="0 0 24 24"><use href="#plon"/></svg>' +
          '<span class="pl-on" style="width:' + (f * 100).toFixed(0) + '%"><svg viewBox="0 0 24 24"><use href="#plon"/></svg></span></span>';
   }
@@ -2805,8 +2811,8 @@ function urlFoto(path) {
 function normalizar(r) {
   r = r || {};
   const cat = CATEGORIAS.some(c => c.id === r.categoria) ? r.categoria : 'otros';
-  let nota = Number(r.nota); if (!isFinite(nota)) nota = 3;
-  nota = redondear(Math.max(1, Math.min(5, nota)));
+  let nota = Number(r.nota); if (!isFinite(nota)) nota = 6;
+  nota = redondear(Math.max(1, Math.min(10, nota)));
   const https = s => (typeof s === 'string' && /^https:\/\//.test(s)) ? s : null;
   const ruta = s => (typeof s === 'string' && s) ? s : null;
   return {
@@ -2835,7 +2841,7 @@ function normalizar(r) {
 function desdeFila(f) {
   return normalizar({
     id: f.id, titulo: f.titulo, categoria: f.categoria, generos: f.generos, fecha: f.fecha, descripcion: f.descripcion,
-    nota: f.nota, veredicto: f.veredicto, resenia: f.resenia, fotoPath: f.foto_path, thumbPath: f.thumb_path,
+    nota: f.nota == null ? null : Number(f.nota) * 2, veredicto: f.veredicto, resenia: f.resenia, fotoPath: f.foto_path, thumbPath: f.thumb_path,
     foto: urlFoto(f.foto_path), thumb: urlFoto(f.thumb_path), fav: f.fav, publica: f.publica, borrador: f.borrador, actualizado: Date.parse(f.updated_at), creado: Date.parse(f.created_at)
   });
 }
@@ -2848,7 +2854,7 @@ const estado = {
   cat: 'todo', q: '', orden: 'recientes', topTab: 'favoritas', topCat: 'todo', topGen: 'todos', ed: null, semillas: [], semTabla: null, sem: null, semTipo: '', semColumnas: null, tj: { scope: '' }
 };
 const porId = id => estado.items.find(x => x.id === id) || estado.borradoresNube.find(x => x.id === id);
-const claveCopia = () => 'items-' + (estado.sesion ? estado.sesion.id : 'anon');
+const claveCopia = () => 'items10-' + (estado.sesion ? estado.sesion.id : 'anon');
 
 async function cargarItems() {
   if (!sb) throw new Error('sin cliente');
@@ -3506,21 +3512,21 @@ const SQL_SEMILLAS =
 /* ---------- Plones-orquídea: el widget para poner la nota ---------- */
 const VB_ETAPA = [null, '-26 -36 52 44', '-46 -84 92 92', '-80 -150 160 160', '-90 -180 180 215', '-90 -180 180 215'];
 function notaWHTML(n, pfx) {
-  const vacio = n == null, v = vacio ? 3 : n, nv = nivel(v), act = Math.floor(v + 1e-9);
+  const vacio = n == null, v = vacio ? 6 : n, nv = nivel(v), act = Math.ceil(v / 2 - 1e-9);
   return '<div class="nw' + (vacio ? ' nw-vacio' : '') + '" id="' + pfx + '-nw" data-v="' + v + '" style="--vc:' + nv.color + '">' +
-    '<div class="nw-arriba"><svg class="nw-orq" viewBox="-90 -180 180 215" aria-hidden="true"><g>' + orq(v) + '</g></svg>' +
+    '<div class="nw-arriba"><svg class="nw-orq" viewBox="-90 -180 180 215" aria-hidden="true"><g>' + orq(v / 2) + '</g></svg>' +
     '<div class="nw-num" role="status" aria-live="polite"><b>' + (vacio ? '–' : v.toFixed(1)) + '</b><span>' + (vacio ? 'sin plones' : nv.nombre) + '</span></div></div>' +
     '<div class="nw-fino"><button type="button" class="nota-aj" data-action="' + pfx + '-nota-menos" aria-label="Bajar 0.1">−</button>' +
-    '<input type="range" class="nw-rango" data-pfx="' + pfx + '" min="1" max="5" step="0.1" value="' + v + '" aria-label="Plones, de 1 a 5">' +
+    '<input type="range" class="nw-rango" data-pfx="' + pfx + '" min="1" max="10" step="0.1" value="' + v + '" aria-label="Plones, de 1 a 10">' +
     '<button type="button" class="nota-aj" data-action="' + pfx + '-nota-mas" aria-label="Subir 0.1">+</button></div>' +
     '<div class="nw-et" role="group" aria-label="Etapas de la orquídea">' + [1, 2, 3, 4, 5].map(function (i) {
-      return '<button type="button" class="nw-e" data-action="' + pfx + '-nota-set" data-n="' + i + '" aria-pressed="' + (!vacio && act === i) + '" style="--vc:' + NIVELES[i].color + '" aria-label="Poner ' + i + (i === 1 ? ' plón' : ' plones') + ', ' + NIVELES[i].nombre + '">' +
-        '<svg viewBox="' + VB_ETAPA[i] + '" aria-hidden="true">' + orq(i, { sinBrillo: true }) + '</svg><small>' + NIVELES[i].nombre + '</small></button>';
+      return '<button type="button" class="nw-e" data-action="' + pfx + '-nota-set" data-n="' + (i * 2) + '" aria-pressed="' + (!vacio && act === i) + '" style="--vc:' + NIVELES[i * 2].color + '" aria-label="Poner ' + (i * 2) + ' de 10, ' + NIVELES[i * 2].nombre + '">' +
+        '<svg viewBox="' + VB_ETAPA[i] + '" aria-hidden="true">' + orq(i, { sinBrillo: true }) + '</svg><small>' + NIVELES[i * 2].nombre + '</small></button>';
     }).join('') + '</div></div>';
 }
 function pintarNW(pfx, n, animar) {
   const el = document.getElementById(pfx + '-nw'); if (!el) return;
-  const vacio = n == null, v = vacio ? 3 : n, nv = nivel(v), act = Math.floor(v + 1e-9);
+  const vacio = n == null, v = vacio ? 6 : n, nv = nivel(v), act = Math.ceil(v / 2 - 1e-9);
   el.classList.toggle('nw-vacio', vacio);
   el.style.setProperty('--vc', nv.color);
   el.querySelector('.nw-num b').textContent = vacio ? '–' : v.toFixed(1);
@@ -3530,11 +3536,11 @@ function pintarNW(pfx, n, animar) {
   const g = el.querySelector('.nw-orq g'); if (!g) return;
   if (el._raf) { cancelAnimationFrame(el._raf); el._raf = 0; }
   const desde = typeof el._v === 'number' ? el._v : (parseFloat(el.dataset.v) || v);
-  if (!animar || reducido() || !window.requestAnimationFrame || Math.abs(desde - v) < .05) { g.innerHTML = orq(v); el._v = v; el.dataset.v = v; return; }
+  if (!animar || reducido() || !window.requestAnimationFrame || Math.abs(desde - v) < .05) { g.innerHTML = orq(v / 2); el._v = v; el.dataset.v = v; return; }
   const t0 = performance.now(), D = 460;
   const paso = function (ahora) {
     const k = Math.min(1, (ahora - t0) / D), e = k * k * (3 - 2 * k), x = desde + (v - desde) * e;
-    g.innerHTML = orq(x); el._v = x;
+    g.innerHTML = orq(x / 2); el._v = x;
     if (k < 1) el._raf = requestAnimationFrame(paso); else { el._raf = 0; el._v = v; el.dataset.v = v; }
   };
   el._raf = requestAnimationFrame(paso);
@@ -3638,7 +3644,7 @@ function viento(texto, hecho) {
 function normSem(f) {
   f = f || {};
   let nota = f.nota == null ? null : Number(f.nota); if (nota != null && !isFinite(nota)) nota = null;
-  if (nota != null) nota = redondear(Math.max(1, Math.min(5, nota)));
+  if (nota != null) nota = redondear(Math.max(1, Math.min(10, nota)));
   return {
     id: (typeof f.id === 'string' && /^[a-z0-9-]+$/i.test(f.id)) ? f.id : nuevoId(),
     tipo: tipoNorm(f.tipo),
@@ -3651,8 +3657,8 @@ function normSem(f) {
     creado: Number(f.creado) || Date.parse(f.created_at) || Date.now(), actualizado: Number(f.actualizado) || Date.parse(f.updated_at) || 0
   };
 }
-const claveSem = () => 'sem-' + (estado.sesion ? estado.sesion.id : 'anon');
-const claveSemBor = s => 'sembor-' + (estado.sesion ? estado.sesion.id : 'anon') + '-' + (s.base ? s.id : 'nuevo-' + s.tipo);
+const claveSem = () => 'sem10-' + (estado.sesion ? estado.sesion.id : 'anon');
+const claveSemBor = s => 'sembor10-' + (estado.sesion ? estado.sesion.id : 'anon') + '-' + (s.base ? s.id : 'nuevo-' + s.tipo);
 function esTablaFalta(e) {
   const m = String((e && (e.message || e.details || '')) || '');
   return !!e && (e.code === '42P01' || e.code === 'PGRST205' || /schema cache|does not exist|could not find the table/i.test(m));
@@ -3667,7 +3673,8 @@ async function cargarSemillas() {
     throw r.error;
   }
   estado.semTabla = true;
-  estado.semillas = r.data.map(normSem);
+  escalaConfirmar(r.data);
+  estado.semillas = r.data.map(function (f) { return normSem(escalaFila(f)); });
   Copia.escribir(claveSem(), estado.semillas);
   cargarMinisHoja().then(function () { if (!estado.cargando) renderSuave(); }, function () { /* sin miniaturas */ });
 }
@@ -3799,7 +3806,7 @@ function pintarSecNota() { const e = $('#s-nota'); if (e) e.innerHTML = notaSecH
 function cambiarNotaSem_v0(n, directo) {
   const s = estado.sem; if (!s || s.faltante) return;
   const habia = s.nota != null;
-  s.nota = redondear(Math.max(1, Math.min(5, n))); s.abierta = true;
+  s.nota = redondear(Math.max(1, Math.min(10, n))); s.abierta = true;
   marcarSem();
   if (!$('#sem-nw')) pintarSecNota(); else pintarNW('sem', s.nota, !directo && habia);
 }
@@ -3980,7 +3987,7 @@ function vistaColeccion_v29(scope) {
   let ctl = '';
   if (conNota) {
     ctl += '<div class="tj-fil" role="group" aria-label="Orden">' + chip('tj-orden', 'data-o="recientes"', 'Recientes', f.orden === 'recientes') + chip('tj-orden', 'data-o="mejores"', 'Las mejores', f.orden === 'mejores') + chip('tj-orden', 'data-o="peores"', 'Las peores', f.orden === 'peores') + '</div>';
-    ctl += '<div class="tj-fil" role="group" aria-label="Nivel">' + [5, 4, 3, 2, 1].map(function (i) { return chip('tj-nivel', 'data-n="' + i + '"', esc(NIVELES[i].nombre), f.nivel === i, ' style="--vc:' + NIVELES[i].color + '"'); }).join('') + '</div>';
+    ctl += '<div class="tj-fil" role="group" aria-label="Nivel">' + [10, 9, 8, 7, 6, 5, 4, 3, 2, 1].map(function (i) { return chip('tj-nivel', 'data-n="' + i + '"', esc(NIVELES[i].nombre), f.nivel === i, ' style="--vc:' + NIVELES[i].color + '"'); }).join('') + '</div>';
   }
   const tk = Object.keys(tipos);
   if (tk.length > 1) ctl += '<div class="tj-fil" role="group" aria-label="Tipo">' + tk.map(function (k) { return chip('tj-tipo', 'data-t="' + k + '"', esc(tipoDe(k).nombre) + ' <small>' + tipos[k] + '</small>', f.tipo === k); }).join('') + '</div>';
@@ -5014,7 +5021,7 @@ function flPanelHTML(fs, campos, f, op, ctx) {
       dl += '<datalist id="dl-fl-' + k + '">' + vals.map(function (v) { return '<option value="' + esc(v) + '">'; }).join('') + '</datalist>';
       h += c(FL_TXT[k].lab, '<input class="in fl-c" type="text" data-fl="' + k + '" list="dl-fl-' + k + '" value="' + esc(f[k] || '') + '" placeholder="Todos" autocomplete="off">');
     }
-    else if (k === 'nivel') h += c('Nivel', flSel('nivel', f, [[0, 'Cualquiera']].concat([5, 4, 3, 2, 1].map(function (i) { return [i, NIVELES[i].nombre]; }))));
+    else if (k === 'nivel') h += c('Nivel', flSel('nivel', f, [[0, 'Cualquiera']].concat([10, 9, 8, 7, 6, 5, 4, 3, 2, 1].map(function (i) { return [i, NIVELES[i].nombre]; }))));
     else if (k === 'res') h += c('Reseña', flSel('res', f, [['', 'Todas'], ['1', 'Con reseña']]));
     else if (k === 'min') h += c('Mínimo de obras', flSel('min', f, [[0, 'Cualquiera'], [2, '2 o más'], [3, '3 o más'], [5, '5 o más']]));
     else if (k === 'orden') h += c('Orden', flSel('orden', f, ctx.orden || [['mejores', 'De mejor a peor'], ['peores', 'De peor a mejor']]));
@@ -6497,7 +6504,7 @@ function pcValor(key) {
 function pcHTML(key, n) {
   const vacio = n == null, nv = vacio ? null : nivel(n);
   return '<div class="pn pc" data-pc="' + esc(key) + '" style="--vc:' + (nv ? nv.color : 'var(--ink-faint)') + '"><div class="pn-fila">' +
-    '<div class="pn-ctl pc-ctl" role="slider" tabindex="0" aria-label="Plones, de 1 a 5" aria-valuemin="1" aria-valuemax="5" aria-valuenow="' + (vacio ? '' : n) + '" aria-valuetext="' + (vacio ? 'sin plones' : n.toFixed(1) + ' plones, ' + nv.nombre) + '">' + plones(vacio ? 0 : n) + '</div>' +
+    '<div class="pn-ctl pc-ctl" role="slider" tabindex="0" aria-label="Plones, de 1 a 10" aria-valuemin="1" aria-valuemax="10" aria-valuenow="' + (vacio ? '' : n) + '" aria-valuetext="' + (vacio ? 'sin plones' : n.toFixed(1) + ' de 10, ' + nv.nombre) + '">' + plones(vacio ? 0 : n) + '</div>' +
     '<div class="pn-num"><button type="button" class="pn-b" data-action="pc-menos" aria-label="Bajar 0.1">−</button>' +
     '<span class="pn-v" role="status" aria-live="polite"><b>' + (vacio ? '–' : n.toFixed(1)) + '</b><small>' + (vacio ? 'sin plones' : nv.nombre) + '</small></span>' +
     '<button type="button" class="pn-b" data-action="pc-mas" aria-label="Subir 0.1">+</button>' +
@@ -6509,7 +6516,7 @@ function pcPintar(key) {
   el.style.setProperty('--vc', nv ? nv.color : 'var(--ink-faint)');
   const c = el.querySelector('.pn-ctl');
   c.innerHTML = plones(vacio ? 0 : n); c.setAttribute('aria-valuenow', vacio ? '' : n);
-  c.setAttribute('aria-valuetext', vacio ? 'sin plones' : n.toFixed(1) + ' plones, ' + nv.nombre);
+  c.setAttribute('aria-valuetext', vacio ? 'sin plones' : n.toFixed(1) + ' de 10, ' + nv.nombre);
   el.querySelector('.pn-v b').textContent = vacio ? '–' : n.toFixed(1);
   el.querySelector('.pn-v small').textContent = vacio ? 'sin plones' : nv.nombre;
   el.querySelector('.pn-q').hidden = vacio;
@@ -6540,11 +6547,11 @@ function pcGuardar(x) {   // las canciones guardan solas, un instante después d
   }, 450);
 }
 function pcPoner(key, n) {
-  const v0 = pcValor(key), antes = v0 == null ? 0 : Math.floor(v0 + 1e-9);
-  n = n == null ? null : redondear(Math.max(1, Math.min(5, n)));
+  const v0 = pcValor(key), antes = v0 == null ? 0 : Math.floor(v0 / 2 + 1e-9);
+  n = n == null ? null : redondear(Math.max(1, Math.min(10, n)));
   if (key === 'e37') { if (!estado.e37) return; estado.e37.nota = n; }
   else { const x = fcPorId(String(key).slice(2)); if (!x) return; x.nota = n; pcGuardar(x); }
-  pcPintar(key); humoPC(key, antes, n == null ? 0 : Math.floor(n + 1e-9));
+  pcPintar(key); humoPC(key, antes, n == null ? 0 : Math.floor(n / 2 + 1e-9));
 }
 let pcDrag = null;
 document.addEventListener('pointerdown', function (e) {
@@ -6564,13 +6571,13 @@ document.addEventListener('pointerup', pcFin); document.addEventListener('pointe
 document.addEventListener('keydown', function (e) {
   const c = e.target && e.target.closest ? e.target.closest('.pc .pn-ctl') : null; if (!c) return;
   const d = (e.key === 'ArrowRight' || e.key === 'ArrowUp') ? .1 : (e.key === 'ArrowLeft' || e.key === 'ArrowDown') ? -.1 : 0; if (!d) return;
-  e.preventDefault(); const key = c.closest('.pc').dataset.pc, v = pcValor(key); pcPoner(key, (v == null ? 3 : v) + d);
+  e.preventDefault(); const key = c.closest('.pc').dataset.pc, v = pcValor(key); pcPoner(key, (v == null ? 6 : v) + d);
 });
 function pcClic(a, b) {
   const w = b.closest ? b.closest('.pc') : null; if (!w) return false;
   const key = w.dataset.pc, v = pcValor(key);
-  if (a === 'pc-menos') pcPoner(key, (v == null ? 3 : v) - 0.1);
-  else if (a === 'pc-mas') pcPoner(key, (v == null ? 3 : v) + 0.1);
+  if (a === 'pc-menos') pcPoner(key, (v == null ? 6 : v) - 0.1);
+  else if (a === 'pc-mas') pcPoner(key, (v == null ? 6 : v) + 0.1);
   else pcPoner(key, null);
   return true;
 }
@@ -8965,7 +8972,7 @@ function pnHTML(n) {
   const vacio = n == null, nv = vacio ? null : nivel(n);
   return '<div class="pn" id="sem-pn" style="--vc:' + (nv ? nv.color : 'var(--ink-faint)') + '">' +
     '<span class="fi-l pn-l">¿Cuántos <b class="resalta">plones</b> le das?</span>' +
-    '<div class="pn-fila"><div class="pn-ctl" id="sem-pn-ctl" role="slider" tabindex="0" aria-label="Plones, de 1 a 5" aria-valuemin="1" aria-valuemax="5" aria-valuenow="' + (vacio ? '' : n) + '" aria-valuetext="' + (vacio ? 'sin plones' : n.toFixed(1) + ' plones, ' + nv.nombre) + '">' + plones(vacio ? 0 : n) + '</div>' +
+    '<div class="pn-fila"><div class="pn-ctl" id="sem-pn-ctl" role="slider" tabindex="0" aria-label="Plones, de 1 a 10" aria-valuemin="1" aria-valuemax="10" aria-valuenow="' + (vacio ? '' : n) + '" aria-valuetext="' + (vacio ? 'sin plones' : n.toFixed(1) + ' de 10, ' + nv.nombre) + '">' + plones(vacio ? 0 : n) + '</div>' +
     '<div class="pn-num"><button type="button" class="pn-b" data-action="sem-nota-menos" aria-label="Bajar 0.1">−</button>' +
     '<span class="pn-v" role="status" aria-live="polite"><b>' + (vacio ? '–' : n.toFixed(1)) + '</b><small>' + (vacio ? 'sin plones' : nv.nombre) + '</small></span>' +
     '<button type="button" class="pn-b" data-action="sem-nota-mas" aria-label="Subir 0.1">+</button>' +
@@ -8978,7 +8985,7 @@ function pintarPN() {
   el.style.setProperty('--vc', nv ? nv.color : 'var(--ink-faint)');
   const c = el.querySelector('.pn-ctl');
   c.innerHTML = plones(vacio ? 0 : n);
-  c.setAttribute('aria-valuenow', vacio ? '' : n); c.setAttribute('aria-valuetext', vacio ? 'sin plones' : n.toFixed(1) + ' plones, ' + nv.nombre);
+  c.setAttribute('aria-valuenow', vacio ? '' : n); c.setAttribute('aria-valuetext', vacio ? 'sin plones' : n.toFixed(1) + ' de 10, ' + nv.nombre);
   el.querySelector('.pn-v b').textContent = vacio ? '–' : n.toFixed(1);
   el.querySelector('.pn-v small').textContent = vacio ? 'sin plones' : nv.nombre;
   el.querySelector('.pn-q').hidden = vacio;
@@ -8996,10 +9003,10 @@ function notaSecHTML() {
 }
 function cambiarNotaSem(n) {
   const s = estado.sem; if (!s || s.faltante) return;
-  const antes = s.nota == null ? 0 : Math.floor(s.nota + 1e-9);
-  s.nota = redondear(Math.max(1, Math.min(5, n))); s.abierta = true;
+  const antes = s.nota == null ? 0 : Math.floor(s.nota / 2 + 1e-9);
+  s.nota = redondear(Math.max(1, Math.min(10, n))); s.abierta = true;
   marcarSem(); pintarPN();
-  humoPN(antes, Math.floor(s.nota + 1e-9));
+  humoPN(antes, Math.floor(s.nota / 2 + 1e-9));
 }
 /* Cada vez que se llena una nubecita sale un estallido de humo (si la persona no pidió menos movimiento) */
 function humoPN(antes, ahora) {
@@ -9039,7 +9046,9 @@ function estalloHumo(r, k) {
 let pnDrag = null;
 function pnValor(x, r, fino) {
   const f = Math.max(0, Math.min(1, (x - r.left) / (r.width || 1)));
-  return Math.max(1, Math.min(5, fino ? redondear(f * 5) : (Math.ceil(f * 5 - 1e-9) || 1)));
+  if (fino) return Math.max(1, Math.min(10, redondear(f * 10)));
+  const c = Math.min(4, Math.floor(f * 5));
+  return c * 2 + ((f * 5 - c) >= .5 ? 2 : 1);
 }
 document.addEventListener('pointerdown', function (e) {
   const c = e.target && e.target.closest ? e.target.closest('#sem-pn-ctl') : null; if (!c || !estado.sem) return;
@@ -9058,7 +9067,7 @@ document.addEventListener('pointerup', pnFin); document.addEventListener('pointe
 document.addEventListener('keydown', function (e) {
   if (e.target && e.target.id === 'sem-pn-ctl' && estado.sem) {
     const d = (e.key === 'ArrowRight' || e.key === 'ArrowUp') ? .1 : (e.key === 'ArrowLeft' || e.key === 'ArrowDown') ? -.1 : 0;
-    if (d) { e.preventDefault(); cambiarNotaSem((estado.sem.nota == null ? 3 : estado.sem.nota) + d); }
+    if (d) { e.preventDefault(); cambiarNotaSem((estado.sem.nota == null ? 6 : estado.sem.nota) + d); }
     return;
   }
   if (e.key === 'Escape') {
@@ -9253,7 +9262,7 @@ function vistaDetalle(id) {
       (generos ? '<div class="chips-ro">' + generos + '</div>' : '') +
       (it.descripcion ? '<p class="desc">' + esc(it.descripcion) + '</p>' : '') + '</div></div></header>' +
     '<div class="libro">' +
-    '<section class="vb" aria-label="Nota"><div><span class="vb-num">' + it.nota.toFixed(1) + '</span><span class="vb-de">/ 5</span></div>' +
+    '<section class="vb" aria-label="Nota"><div><span class="vb-num">' + it.nota.toFixed(1) + '</span><span class="vb-de">/ 10</span></div>' +
       '<div class="vb-med">' + plones(it.nota, 'grande') + '<span class="vb-pal">' + nv.nombre + '</span></div></section>' +
     (it.fav != null ? '<p class="meta" style="margin-top:10px">Favorita de Juancho · puesto ' + it.fav + '</p>' : '') +
     (it.veredicto ? '<p class="titular">' + esc(it.veredicto) + '</p>' : '') +
@@ -9290,7 +9299,7 @@ function iniciarEditor(id, idBor) {
   const comun = { nuevaFoto: null, fuente: null, vals: null, tocado: false, recuperado: 0, nubeCreada: false, deRuta: !!idBor, paso: 'datos' };
   estado.ed = it
     ? Object.assign({ id: it.id, foto: it.foto, categoria: it.categoria, generos: it.generos.slice(), nota: it.nota, publica: it.publica, base: it }, comun)
-    : Object.assign({ id: idBor || nuevoId(), foto: null, categoria: 'cine', generos: [], nota: 3, publica: false, base: null }, comun);
+    : Object.assign({ id: idBor || nuevoId(), foto: null, categoria: 'cine', generos: [], nota: 6, publica: false, base: null }, comun);
   restaurarBorrador();
 }
 const meta = () => CAT_META[estado.ed.categoria] || CAT_META.otros;
@@ -9508,7 +9517,7 @@ function vistaTop() {
           '<button class="ib" data-action="fav-quitar" data-id="' + it.id + '" aria-label="Quitar de favoritas">' + EQUIS + '</button></div>'
         : '')).join('') + '</ol>';
     }
-    const cand = dueno ? estado.items.filter(i => i.fav == null && i.nota >= 4.5).sort((a, b) => b.nota - a.nota).slice(0, 10) : [];
+    const cand = dueno ? estado.items.filter(i => i.fav == null && i.nota >= 9).sort((a, b) => b.nota - a.nota).slice(0, 10) : [];
     if (cand.length) {
       cuerpo += '<h2 class="sec">Candidatas</h2><p class="ayuda" style="margin-bottom:12px">Reseñas con 4.5 o más que todavía no están en tu top.</p><ol class="rk">' +
         cand.map(it => filaRank(it, '·', '<div class="rk-ctrl"><button class="ib" data-action="fav-add" data-id="' + it.id + '" aria-label="Agregar a favoritas">' + MAS + '</button></div>')).join('') + '</ol>';
@@ -9822,7 +9831,7 @@ function mostrarError(msg, selector) {
 /* ---------- Borradores ---------- */
 // Lo que escribes se guarda solo en este aparato. Las reseñas nuevas también se copian a la nube como "borrador"
 // (eso pide un cambio pequeño en la base de datos: está en Ajustes). Las reseñas ya publicadas solo guardan cambios aquí.
-const claveBor = id => 'bor-' + (estado.sesion ? estado.sesion.id : 'anon') + '-' + id;
+const claveBor = id => 'bor10-' + (estado.sesion ? estado.sesion.id : 'anon') + '-' + id;
 const SQL_BORRADORES = 'alter table public.reviews add column if not exists borrador boolean not null default false;\n\n' +
   'drop policy if exists "reviews: publicas para todos" on public.reviews;\n' +
   'create policy "reviews: publicas para todos" on public.reviews\n  for select to anon, authenticated\n  using (publica = true and borrador = false);\n\n' +
@@ -9935,7 +9944,7 @@ async function restaurarBorrador() {
   ed.vals = { titulo: d.titulo || '', fecha: d.fecha || '', descripcion: d.descripcion || '', veredicto: d.veredicto || '', resenia: d.resenia || '' };
   ed.categoria = CATEGORIAS.some(c => c.id === d.categoria) ? d.categoria : ed.categoria;
   ed.generos = Array.isArray(d.generos) ? d.generos.slice(0, 12) : ed.generos;
-  ed.nota = redondear(Math.max(1, Math.min(5, Number(d.nota) || ed.nota)));
+  ed.nota = redondear(Math.max(1, Math.min(10, Number(d.nota) || ed.nota)));
   ed.publica = !!d.publica;
   if (reg.fotos && reg.fotos.thumb) {
     ed.nuevaFoto = { full: reg.fotos.full, thumb: reg.fotos.thumb };
@@ -10175,7 +10184,7 @@ function addGenero() {
   $('#chips-gen').innerHTML = chipsGeneros();
 }
 function cambiarNota(n, directo) {
-  estado.ed.nota = redondear(Math.max(1, Math.min(5, n)));
+  estado.ed.nota = redondear(Math.max(1, Math.min(10, n)));
   actualizarNota(directo);
 }
 
@@ -10446,11 +10455,11 @@ document.addEventListener('click', function (e) {
     case 'etq-cerrar': cerrarHoja('hoja-etq'); break;
     case 'sem-res': { estado.sem.quiereResena = b.dataset.v === '1'; const r0 = $('#s-res'); if (r0) r0.innerHTML = resenaSiNoHTML(); const g0 = $('#s-guardar'); if (g0) g0.textContent = textoGuardar(); marcarSem(); break; }
     case 'sem-sueno': estado.sem.datos.sueno = estado.sem.datos.sueno === b.dataset.v ? '' : b.dataset.v; marcarSem(); pintarSecNota(); break;
-    case 'sem-nota-abrir': estado.sem.abierta = true; if (estado.sem.nota == null) estado.sem.nota = 3; marcarSem(); pintarSecNota(); break;
+    case 'sem-nota-abrir': estado.sem.abierta = true; if (estado.sem.nota == null) estado.sem.nota = 6; marcarSem(); pintarSecNota(); break;
     case 'sem-nota-quitar': estado.sem.nota = null; estado.sem.abierta = false; marcarSem(); pintarSecNota(); break;
     case 'sem-nota-set': cambiarNotaSem(parseInt(b.dataset.n, 10)); break;
-    case 'sem-nota-mas': cambiarNotaSem((estado.sem.nota == null ? 3 : estado.sem.nota) + 0.1); break;
-    case 'sem-nota-menos': cambiarNotaSem((estado.sem.nota == null ? 3 : estado.sem.nota) - 0.1); break;
+    case 'sem-nota-mas': cambiarNotaSem((estado.sem.nota == null ? 6 : estado.sem.nota) + 0.1); break;
+    case 'sem-nota-menos': cambiarNotaSem((estado.sem.nota == null ? 6 : estado.sem.nota) - 0.1); break;
     case 'sem-vis': estado.sem.publica = b.dataset.v === '1'; marcarSem(); $('#s-vis').innerHTML = visSemHTML(); break;
     case 'sem-descartar': { const s0 = estado.sem; Copia.borrar(claveSemBor(s0)); estado.sem = null; render(true); break; }
     case 'sem-borrar': {
@@ -11152,6 +11161,101 @@ document.addEventListener('keydown', function (e) {
   if (e.key === 'Enter' && e.target && e.target.id === 'bt-q') { e.preventDefault(); btHacerBusqueda(); }
   else if (e.key === 'Enter' && e.target && (e.target.id === 'bt-key' || e.target.id === 'bt-key-aj')) { e.preventDefault(); const b = e.target.parentNode.querySelector('[data-action="bt-key-guardar"]'); if (b) b.click(); }
 }, true);
+
+/* =====================================================================
+   v47 · ESCALA 1 A 10
+   Adentro de la app TODA nota vale de 1 a 10. Las 5 nubes valen 2 puntos cada una
+   (toque en la mitad izquierda = impar, derecha = par; arrastrar = décimas).
+   Mientras el SQL de «Ajustes» no se haya corrido, la app funciona igual: lee las notas
+   viejas (1 a 5) multiplicadas por 2 y al guardar las vuelve a dividir. Cuando el SQL ya
+   está (marca 'nota10' en aluna_migraciones), lee y guarda directo de 1 a 10.
+   ===================================================================== */
+const SQL_NOTA10 = [
+  "-- ALUNA v47 · Escala 1 a 10. Pégalo UNA sola vez en Supabase: SQL Editor -> New query -> pegar -> Run.",
+  "-- Si lo corres otra vez no hace nada (queda una marca). No borra nada: multiplica tus notas viejas por 2.",
+  "create table if not exists public.aluna_migraciones (clave text primary key, hecha_en timestamptz not null default now());",
+  "alter table public.aluna_migraciones enable row level security;",
+  "drop policy if exists \"migraciones_leer\" on public.aluna_migraciones;",
+  "create policy \"migraciones_leer\" on public.aluna_migraciones for select using (true);",
+  "grant select on public.aluna_migraciones to anon, authenticated;",
+  "",
+  "do $$",
+  "declare r record;",
+  "begin",
+  "  if exists (select 1 from public.aluna_migraciones where clave = 'nota10') then",
+  "    raise notice 'La escala 1 a 10 ya estaba aplicada: no se toca nada.';",
+  "    return;",
+  "  end if;",
+  "  for r in select conname from pg_constraint where conrelid = 'public.semillas'::regclass and contype = 'c' and pg_get_constraintdef(oid) ilike '%nota%' loop",
+  "    execute format('alter table public.semillas drop constraint %I', r.conname);",
+  "  end loop;",
+  "  alter table public.semillas alter column nota type numeric(3,1);",
+  "  update public.semillas set nota = least(10, greatest(1, nota * 2)) where nota is not null;",
+  "  alter table public.semillas add constraint semillas_nota_check check (nota is null or (nota >= 1 and nota <= 10));",
+  "  insert into public.aluna_migraciones (clave) values ('nota10');",
+  "end $$;",
+  ""
+].join('\n');
+
+/* ---------- ¿Ya se corrió el SQL? ---------- */
+async function escalaDetectar() {
+  if (!sb || estado.escala10 === true || estado.escala10 === false) return;
+  try {
+    const r = await sb.from('aluna_migraciones').select('clave').eq('clave', 'nota10');
+    if (r.error) { if (esTablaFalta(r.error)) estado.escala10 = false; return; }   // otro error (internet): sin decidir
+    estado.escala10 = !!(r.data && r.data.length);
+  } catch (e) { /* sin decidir */ }
+}
+function escalaConfirmar(filas) {   // una nota mayor a 5 solo puede existir si ya está la escala nueva
+  if (estado.escala10 !== true && (filas || []).some(function (f) { return f.nota != null && Number(f.nota) > 5.0001; })) estado.escala10 = true;
+}
+function escalaFila(f) {
+  if (f.nota == null) return f;
+  const n = Number(f.nota); if (!isFinite(n)) return f;
+  return Object.assign({}, f, { nota: estado.escala10 === true ? n : n * 2 });
+}
+const notaADB = (t, n) => (n == null || (t === 'semillas' && estado.escala10 === true)) ? n : redondear(Math.max(1, Math.min(5, Number(n) / 2)));
+function escalaPayload(t, p) {
+  const uno = function (x) { return (x && typeof x === 'object' && x.nota != null) ? Object.assign({}, x, { nota: notaADB(t, x.nota) }) : x; };
+  return Array.isArray(p) ? p.map(uno) : uno(p);
+}
+function escalaEnvolver(cli) {   // todo lo que la app escribe en 'semillas' y 'reviews' pasa por aquí
+  if (!cli || cli.__e10) return; cli.__e10 = true;
+  const from0 = cli.from.bind(cli);
+  cli.from = function (t) {
+    const q = from0(t);
+    if (t === 'semillas' || t === 'reviews') ['insert', 'update', 'upsert'].forEach(function (m) { const f = q[m]; if (typeof f === 'function') q[m] = function (p) { return f.call(q, escalaPayload(t, p)); }; });
+    return q;
+  };
+}
+const iniciarCliente_v46 = iniciarCliente;
+iniciarCliente = function () { const ok = iniciarCliente_v46(); if (ok && sb) escalaEnvolver(sb); return ok; };
+const cargarSemillas_v46 = cargarSemillas;
+cargarSemillas = async function () {
+  await escalaDetectar();
+  await cargarSemillas_v46();
+  if (estado.sesion && estado.escala10 !== true && !estado.avisoEscala) {
+    estado.avisoEscala = true;
+    try { toast('Falta un paso en Supabase para la escala 1 a 10 (mira Ajustes). Mientras tanto todo funciona.'); } catch (e) { /* nada */ }
+  }
+};
+
+/* ---------- Ajustes: el SQL ---------- */
+const vistaAjustes_v46 = vistaAjustes;
+vistaAjustes = function () {
+  const h = vistaAjustes_v46();
+  if (!estado.sesion || estado.escala10 === true) return h;
+  const bloque = '<div class="ajuste"><h2>Paso nuevo: escala 1 a 10</h2><p>Las notas ya se ven de 1 a 10 y todo funciona, pero para dejarlas guardadas así en la nube pega esto <b>una sola vez</b> en Supabase: <b>SQL Editor → New query → pegar → Run</b>. Multiplica por 2 tus notas viejas (5 pasa a 10) y si lo corres otra vez no hace nada. Después recarga la app dos veces.</p>' +
+    '<pre class="sql" id="sql-nota10">' + esc(SQL_NOTA10) + '</pre><button class="btn" data-action="copiar-sql10">Copiar el SQL</button></div>';
+  const i = h.indexOf('<div class="ajuste"><h2>Buscar y traer');
+  return i >= 0 ? h.slice(0, i) + bloque + h.slice(i) : h + bloque;
+};
+document.addEventListener('click', function (e) {
+  const b = e.target.closest && e.target.closest('[data-action="copiar-sql10"]'); if (!b) return;
+  const ok = function () { toast('SQL copiado. Pégalo en Supabase → SQL Editor.'); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(SQL_NOTA10).then(ok, function () { toast('No pude copiar. Selecciona el texto y cópialo a mano.'); });
+  else { const pre = document.getElementById('sql-nota10'); if (pre) { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } toast('Texto seleccionado. Cópialo a mano.'); }
+});
 
 
 /* =====================================================================

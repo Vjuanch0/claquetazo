@@ -1,3 +1,16 @@
+NOVEDAD v47 - Escala de 1 a 10 en toda la app (las 5 nubes siguen, pero cada nube vale 2 puntos):
+ - Tocar una nube: mitad izquierda = numero impar (1,3,5,7,9), mitad derecha = par (2,4,6,8,10). Arrastrando el dedo afinas con decimales (7.4). Los botones - y + mueven 0.1.
+ - 10 niveles con nombre y color: 1 re paila, 2 paila, 3 chimbo, 4 re suave, 5 suave, 6 melo, 7 severa, 8 chimba, 9 aspera, 10 re makia. (9.9 sigue siendo "aspera"; solo el 10 es "re makia".) Si quieres otros nombres, dime y los cambio.
+ - Filtros por nivel, favoritos sugeridos, visor ("/ 10") y la ficha usan la escala nueva. Tus notas viejas se ven multiplicadas por 2 (4.5 -> 9.0).
+ - ORDEN IMPORTANTE (2 pasos):
+     1) Sube TODO el contenido del zip a GitHub y espera a que cargue la app nueva.
+     2) Despues, UNA sola vez: Supabase -> SQL Editor -> New query -> pega el contenido de supabase-nota10.sql (tambien sale en Ajustes -> "Paso nuevo: escala 1 a 10", con boton Copiar) -> Run. Ese SQL multiplica por 2 tus notas guardadas y deja la tabla aceptando 1 a 10. Si lo corres otra vez no hace nada (deja una marca).
+   NO corras el SQL antes de subir la app nueva: la app vieja no entiende notas mayores a 5.
+ - Mientras no corras el SQL la app funciona igual (compatibilidad): lee las notas viejas x2 y al guardar las divide entre 2 para que la base no se queje. Un aviso en pantalla te recuerda que falta el paso. Con ese modo se pierde un poquito de precision (los decimales se redondean a 0.1 sobre la escala de 5, o sea saltos de 0.2). Despues del SQL queda exacto.
+ - La tabla vieja de resenas (reviews) se queda en 1 a 5 por dentro; la app la convierte sola.
+ - Ojo: un respaldo (backup) viejo que importes seguiria viniendo en escala 1 a 5. Si lo vas a importar, avisame antes.
+ - Probado con simulador (49 pruebas + las de v45/v46). Falta probarlo en tu celular real.
+
 NOVEDAD v46c - La ficha con imagen se lee bien: la imagen queda arriba limpia y el titulo, la edad, la sinopsis y las etiquetas bajan y quedan sobre un degradado oscuro (con sombra suave en el texto). Aplica a peliculas, series, bandas, albumes y personas con imagen.
 
 NOVEDAD v46b - El buscador ahora busca solo mientras escribes (con una pausa de medio segundo); ya no hace falta tocar Buscar.
