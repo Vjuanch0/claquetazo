@@ -1,3 +1,5 @@
+NOVEDAD v46c - La ficha con imagen se lee bien: la imagen queda arriba limpia y el titulo, la edad, la sinopsis y las etiquetas bajan y quedan sobre un degradado oscuro (con sombra suave en el texto). Aplica a peliculas, series, bandas, albumes y personas con imagen.
+
 NOVEDAD v46b - El buscador ahora busca solo mientras escribes (con una pausa de medio segundo); ya no hace falta tocar Buscar.
 
 NOVEDAD v46 - Buscar y traer (pelicula, serie y libro):
