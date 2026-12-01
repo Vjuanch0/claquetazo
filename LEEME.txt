@@ -1,3 +1,5 @@
+NOVEDAD v46b - El buscador ahora busca solo mientras escribes (con una pausa de medio segundo); ya no hace falta tocar Buscar.
+
 NOVEDAD v46 - Buscar y traer (pelicula, serie y libro):
  - Al agregar una pelicula, serie o libro nuevo sale arriba "Buscar y traer los datos". Escribes el nombre, te salen hasta 6 candidatos con imagen y año, tocas uno y se llena la plantilla: titulo, imagen, sinopsis, director, fecha completa, pais (en español), generos, reparto (y plataforma y fecha de fin en series; autor, año y portada en libros). Todo se puede corregir antes de Guardar.
  - Al tocar Guardar queda todo en TU Supabase: los datos y la imagen (se copia a tu Storage, ya no carga de internet). Ademas se crean como semillas de persona el director y los 5 primeros del reparto, cada uno con su foto copiada a tu Storage y su fecha de nacimiento/muerte si existe. Si esa persona ya existia y no tenia foto, se la pone. Un aviso dice a quienes guardo.

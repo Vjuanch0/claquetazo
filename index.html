@@ -11139,6 +11139,10 @@ document.addEventListener('click', function (e) {
     case 'bt-key-borrar': btGuardarKey(''); toast('Llave quitada de este aparato.'); render(false); break;
   }
 });
+let btT = 0;
+document.addEventListener('input', function (e) {   // busca sola mientras escribes (con una pausa de medio segundo)
+  if (e.target && e.target.id === 'bt-q') { clearTimeout(btT); btT = setTimeout(btHacerBusqueda, 550); }
+});
 document.addEventListener('keydown', function (e) {
   if (e.key === 'Enter' && e.target && e.target.id === 'bt-q') { e.preventDefault(); btHacerBusqueda(); }
   else if (e.key === 'Enter' && e.target && (e.target.id === 'bt-key' || e.target.id === 'bt-key-aj')) { e.preventDefault(); const b = e.target.parentNode.querySelector('[data-action="bt-key-guardar"]'); if (b) b.click(); }
