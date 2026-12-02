@@ -1,3 +1,14 @@
+NOVEDAD v51 - Reseña escrita dentro de la Plantilla Edicion (sin SQL, solo subir archivos):
+ - En pelicula, serie, persona, banda, libro y juego, abajo de los plones sale "Tu reseña": un campo "Titulo de reseña" y un editor para escribir normal con el teclado. Ya no sale "¿Escribir reseña?" ni "Guardar y escribir reseña".
+ - Barra del editor: Negrita, Cursiva, Subrayado | Titulo, Centrar, Lista, Cita | Quitar formato. Se queda pegada arriba mientras escribes.
+ - Guardar guarda todo junto (datos + titulo + reseña con formato). Un contador de palabras abajo.
+ - El lapiz / "+ Escribir reseña" de la ficha ahora abre la Plantilla Edicion y te deja en el editor (ya no la pagina aparte). Las reseñas viejas en texto plano se abren y se guardan igual que antes.
+ - Pegar texto: se limpia solo (queda negrita/cursiva/listas basicas; se quita todo lo demas).
+ - Mi dia, Comida, Momento y Lugar siguen igual (lapiz, flujo viejo). Album, temporada, cancion, episodio y personaje no cambian.
+ - Si una ficha ya tiene hoja (cuaderno), en vez del editor sale un aviso. La hoja no se toco.
+ - Tecnico: el formato se guarda en datos.rhtml y contenido sigue teniendo el texto plano (busquedas y ranking no cambian).
+ - Probado en simulacion (24 pruebas nuevas + las anteriores); en tu Tecno puede haber detalles del teclado: avisame.
+
 NOVEDAD v50 - Bandas: buscar desde el nombre y traer la discografia:
  - En la plantilla de edicion de BANDA, escribes el nombre arriba y debajo salen las coincidencias (nombre, año, pais, descripcion). No pide llave. Fuente: MusicBrainz; si no responde, iTunes.
  - Eliges una y se llenan: el nombre, el año en que se formo, el año en que se separo (si ya no existe) y la foto de la banda (de Wikimedia Commons, solo si la tienen; si no, la pones tu).

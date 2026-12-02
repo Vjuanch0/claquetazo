@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#05181c">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="manifest" href="manifest.webmanifest?v=50">
-<link rel="icon" href="favicon.svg?v=50" type="image/svg+xml">
-<link rel="icon" href="favicon.ico?v=50" sizes="48x48">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=50">
+<link rel="manifest" href="manifest.webmanifest?v=51">
+<link rel="icon" href="favicon.svg?v=51" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=51" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=51">
 <style>:root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}img{max-width:100%}</style>
 <title>Aluna</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1978,6 +1978,34 @@ a.pcap:hover,a.pcap:focus-visible,button.pcap:hover{border-color:rgba(240,163,94
 /* v50 */
 .ds-nota{display:flex;align-items:center;gap:10px;justify-content:space-between;margin:10px 16px 0;padding:10px 12px;border:1px solid rgba(240,163,94,.35);border-radius:14px;background:rgba(240,163,94,.1);font-size:.82rem;line-height:1.35;color:var(--ink)}
 .ds-nota button{flex:none;border:0;background:transparent;color:var(--plon-on);font:600 .8rem var(--ui);padding:6px 4px;cursor:pointer}
+/* ===== v51 · la reseña dentro de la plantilla ===== */
+.rs{display:grid;gap:10px;margin:18px 0 6px;padding-top:16px;border-top:1px solid var(--line)}
+.rs-ey{margin:0;font:700 .72rem var(--ui);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-faint)}
+.rs-tl{display:grid;gap:6px}
+.rs-tl .fi-l{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.rs-t{font:700 1.08rem/1.3 var(--display);letter-spacing:.005em}
+.rs-t::placeholder{font-weight:500}
+.rs-ed{position:relative;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.03);transition:border-color .15s,box-shadow .15s}
+.rs-ed:focus-within{border-color:rgba(255,154,60,.6);box-shadow:0 0 0 3px rgba(255,154,60,.12)}
+.rs-bar{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:2px;padding:6px 8px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);border-radius:18px 18px 0 0;background:rgba(10,38,41,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.rs-bar::-webkit-scrollbar{display:none}
+.rs-b{flex:none;display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:10px;background:transparent;color:var(--ink-dim);font:600 .95rem var(--ui);cursor:pointer}
+.rs-b:hover{background:rgba(255,255,255,.06);color:var(--ink)}
+.rs-b[aria-pressed="true"]{background:rgba(255,154,60,.2);color:var(--plon-on)}
+.rs-b .ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rs-b .ic circle{fill:currentColor;stroke:none}
+.rs-h{font:700 1.02rem var(--display)}
+.rs-sep{flex:none;width:1px;height:18px;margin:0 6px;background:var(--line)}
+.rs-cm{min-height:150px;padding:14px 16px 16px;outline:0;font-family:var(--lectura);font-size:1.02rem;line-height:1.65;color:var(--ink);overflow-wrap:anywhere;caret-color:var(--plon-on)}
+.rs-cm.vacio::before{content:attr(data-ph);color:var(--ink-faint);pointer-events:none;position:absolute}
+.rs-cm p,.rs-cm div{margin:0 0 .85em}
+.rs-cm h3{font:700 1.12rem/1.3 var(--ui);margin:1em 0 .35em}
+.rs-cm blockquote{margin:.9em 0;padding:2px 0 2px 14px;border-left:3px solid var(--accent-hi,#ff9a3c);color:var(--ink-dim);font-style:italic}
+.rs-cm ul,.rs-cm ol{margin:0 0 .85em;padding-left:1.3em}
+.rs-cm .ctr,.prosa .ctr{text-align:center}
+.rs-cm blockquote.ctr,.prosa blockquote.ctr{border-left:0;padding-left:0}
+.rs-cnt{margin:0;min-height:1em;text-align:right;font-size:.74rem;color:var(--ink-faint)}
+.rs-hoja{margin:0}
 </style>
 </head>
 <body>
@@ -5449,7 +5477,7 @@ function fcResenaHTML(b, dueno) {
       '<button type="button" class="link-b mo-txt-b" data-action="mod-leer" data-id="' + b.id + '" aria-expanded="' + (estado.moLeer === b.id) + '">' + (estado.moLeer === b.id ? 'Ocultar el texto' : 'Leer como texto') + '</button>' +
       (estado.moLeer === b.id ? '<div class="mo-lee">' + hojaLecturaHTML('semilla', b.id) + '</div>' : '') + '</div>';
   } else if (texto) {
-    h += '<div class="prosa">' + texto.split(/\n{2,}/).map(function (p) { return '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>'; }).join('') + '</div>';
+    h += '<div class="prosa">' + rsCuerpo(b, texto) + '</div>';
   } else {
     h += '<p class="ayuda">' + (dueno ? 'Todavía no escribes tu reseña.' : 'Sin reseña todavía.') + '</p>' + (dueno ? '<a class="btn fc-esc" href="#semilla-' + b.id + '" data-action="mod-resena" data-id="' + b.id + '">+ Escribir reseña</a>' : '');
   }
@@ -6674,7 +6702,7 @@ function fcResBloque(b, dueno) {
       '<button type="button" class="link-b mo-txt-b" data-action="mod-leer" data-id="' + b.id + '" aria-expanded="' + (estado.moLeer === b.id) + '">' + (estado.moLeer === b.id ? 'Ocultar el texto' : 'Leer como texto') + '</button>' +
       (estado.moLeer === b.id ? '<div class="mo-lee">' + hojaLecturaHTML('semilla', b.id) + '</div>' : '') + '</div>';
   } else if (texto) {
-    cuerpo = '<div class="prosa">' + texto.split(/\n{2,}/).map(function (p) { return '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>'; }).join('') + '</div>';
+    cuerpo = '<div class="prosa">' + rsCuerpo(b, texto) + '</div>';
   } else {
     cuerpo = '<p class="ayuda">' + (dueno ? 'Todavía no escribes tu reseña.' : 'Sin reseña todavía.') + '</p>' + (dueno ? '<a class="btn fc-esc" href="#semilla-' + b.id + '" data-action="mod-resena" data-id="' + b.id + '">+ Escribir reseña</a>' : '');
   }
@@ -7110,7 +7138,7 @@ function vistaModulo_v30(id) {
       '<button type="button" class="link-b mo-txt-b" data-action="mod-leer" data-id="' + b.id + '" aria-expanded="' + (estado.moLeer === b.id) + '">' + (estado.moLeer === b.id ? 'Ocultar el texto' : 'Leer como texto') + '</button>' +
       (estado.moLeer === b.id ? '<div class="mo-lee">' + hojaLecturaHTML('semilla', b.id) + '</div>' : '') + '</section>';
   } else if (texto) {
-    res = '<section class="mo-res-s" aria-label="Reseña"><h2 class="sec">Reseña</h2><div class="prosa">' + texto.split(/\n{2,}/).map(function (p) { return '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>'; }).join('') + '</div></section>';
+    res = '<section class="mo-res-s" aria-label="Reseña"><h2 class="sec">Reseña</h2><div class="prosa">' + rsCuerpo(b, texto) + '</div></section>';
   }
   const acc = dueno ? '<div class="acciones mo-acc"><a class="btn prim" href="#semilla-' + b.id + '">Editar semilla</a>' + (!hoja && !texto ? '<a class="btn" href="#semilla-' + b.id + '" data-action="mod-resena" data-id="' + b.id + '">+ Escribir reseña</a>' : '') + '</div>' : '';
   return '<a class="volver" href="#tejido-' + tj.id + '"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>' + esc(tj.nombre) + '</a>' +
@@ -9154,7 +9182,7 @@ async function guardarSemilla_v35() {
   if (btn) { btn.disabled = true; btn.textContent = 'Sembrando…'; }
   const tej = tejidoOk(s.tejido) ? s.tejido : 'raiz', publica = tejidoDe(tej).privado ? false : !!s.publica;
   const datos = {};
-  Object.keys(s.datos).forEach(function (k) { const v = String(s.datos[k] == null ? '' : s.datos[k]).trim().slice(0, k === 'sinopsis' ? 1500 : 200); if (v) datos[k] = v; });
+  Object.keys(s.datos).forEach(function (k) { const v = String(s.datos[k] == null ? '' : s.datos[k]).trim().slice(0, k === 'rhtml' ? 40000 : (k === 'sinopsis' ? 1500 : 200)); if (v) datos[k] = v; });
   const uid = estado.sesion.id, viejos = [], subidas = [], migrada = !!(s.base && s.base.datos && s.base.datos.migrada);
   let img = datos.img || null, thumb = datos.thumb || null;
   try {
@@ -11617,6 +11645,163 @@ guardarSemilla = async function () {
   let intentos = 0;
   (function esperar() { if (fcPorId(id)) { dcAbrirCon(id, disco.art); return; } if (++intentos < 12) setTimeout(esperar, 400); })();
 };
+
+/* =====================================================================
+   v51 · LA RESEÑA, ESCRITA ADENTRO DE LA PLANTILLA DE EDICIÓN
+   - Título de la reseña + un editor de texto con barra (negrita, cursiva, subrayado,
+     título, centrar, lista, cita). Todo se guarda con «Guardar»; ya no hay pantalla aparte.
+   - Se guarda en `contenido` (texto simple, como siempre: búsquedas, vistas previas y
+     reseñas viejas siguen funcionando) y en `datos.rhtml` (el mismo texto con formato,
+     limpiado: solo las etiquetas de la barra).
+   - Aplica a película, serie, director/actor, banda, libro y juego. Mi día, momento,
+     comida y lugar quedan como estaban.
+   ===================================================================== */
+const RS_TIPOS = { pelicula: 1, serie: 1, persona: 1, banda: 1, libro: 1, juego: 1 };
+const RS_OK = { B: 'b', STRONG: 'b', I: 'i', EM: 'i', U: 'u', H1: 'h3', H2: 'h3', H3: 'h3', H4: 'h3', BLOCKQUOTE: 'blockquote', UL: 'ul', OL: 'ol', LI: 'li', P: 'p', DIV: 'p', BR: 'br' };
+const RS_MAX_HTML = 38000;
+function rsLimpiar(html) {   // deja solo lo que sale de la barra; todo lo demás se pierde (así nadie puede colar código)
+  let doc; try { doc = new DOMParser().parseFromString('<body>' + String(html || '') + '</body>', 'text/html'); } catch (e) { return ''; }
+  function nodo(n) {
+    if (n.nodeType === 3) return esc(n.nodeValue);
+    if (n.nodeType !== 1) return '';
+    const nm = n.tagName;
+    if (nm === 'SCRIPT' || nm === 'STYLE' || nm === 'IFRAME' || nm === 'OBJECT' || nm === 'TEMPLATE' || nm === 'NOSCRIPT') return '';
+    const tag = RS_OK[nm], h = Array.prototype.map.call(n.childNodes, nodo).join('');
+    if (!tag) return h;
+    if (tag === 'br') return '<br>';
+    const centro = /^(p|h3|blockquote|li)$/.test(tag) && ((n.style && n.style.textAlign === 'center') || n.getAttribute('align') === 'center' || /\bctr\b/.test(n.getAttribute('class') || ''));
+    return '<' + tag + (centro ? ' class="ctr"' : '') + '>' + h + '</' + tag + '>';
+  }
+  const BLOQ = /^(P|DIV|H1|H2|H3|H4|BLOCKQUOTE|UL|OL)$/;   // lo suelto (texto sin párrafo) se mete en su párrafo
+  let out = '', suelto = '';
+  const vaciar = function () { if (suelto.replace(/<br>/g, '').trim()) out += '<p>' + suelto + '</p>'; suelto = ''; };
+  Array.prototype.forEach.call(doc.body.childNodes, function (n) {
+    if (n.nodeType === 1 && BLOQ.test(n.tagName)) { vaciar(); out += nodo(n); } else suelto += nodo(n);
+  });
+  vaciar();
+  return out;
+}
+function rsPlano(html) {   // el mismo texto sin formato, con sus saltos de línea
+  const d = document.createElement('div'); d.innerHTML = rsLimpiar(html);
+  d.querySelectorAll('br').forEach(function (b) { b.replaceWith('\n'); });
+  d.querySelectorAll('li').forEach(function (l) { l.insertBefore(document.createTextNode('• '), l.firstChild); l.appendChild(document.createTextNode('\n')); });
+  d.querySelectorAll('p,h3,blockquote,ul,ol').forEach(function (b) { b.appendChild(document.createTextNode('\n\n')); });
+  return d.textContent.replace(/\n{3,}/g, '\n\n').replace(/[ \t]+\n/g, '\n').trim();
+}
+function rsDePlano(t) { return String(t || '').split(/\n{2,}/).filter(function (p) { return p.trim(); }).map(function (p) { return '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>'; }).join(''); }
+function rsCuerpo(b, texto) {   // lo que se ve en la ficha (también para quien visita)
+  const h = String((b.datos || {}).rhtml || '');
+  return h ? (rsLimpiar(h) || rsDePlano(texto)) : rsDePlano(texto);
+}
+const RS_I = {
+  centro: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M8 12h8M6 17h12"/></svg>',
+  lista: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 7h9M10 12h9M10 17h9"/><circle cx="5.5" cy="7" r=".8"/><circle cx="5.5" cy="12" r=".8"/><circle cx="5.5" cy="17" r=".8"/></svg>',
+  cita: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17v-4.5C5 9.5 6.5 8 9 7.5M13 17v-4.5c0-3 1.500-4.500 4-5"/></svg>',
+  limpiar: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12M12 6v6M9 18h6M5 19L19 5"/></svg>'
+};
+const RS_BTN = [
+  ['bold', '<b>B</b>', 'Negrita'], ['italic', '<i>I</i>', 'Cursiva'], ['underline', '<u>U</u>', 'Subrayado'], null,
+  ['h3', '<span class="rs-h">T</span>', 'Título dentro del texto'], ['center', RS_I.centro, 'Centrar'], ['ul', RS_I.lista, 'Lista'], ['quote', RS_I.cita, 'Cita'], null,
+  ['clear', RS_I.limpiar, 'Quitar el formato']
+];
+function rsHTML(s) {
+  const hoja = !!estado.minis[hjClave('semilla', s.id)];
+  const titulo = '<label class="rs-tl"><span class="fi-l">Título de tu reseña</span><input class="in rs-t" type="text" maxlength="100" data-campo="rtit" placeholder="Ej: Pantano, frío y guitarras" value="' + esc((s.datos || {}).rtit || '') + '" autocomplete="off"></label>';
+  if (hoja) return '<section class="rs" id="rs" aria-label="Tu reseña"><p class="rs-ey">Tu reseña</p>' + titulo + '<p class="ayuda rs-hoja">Esta semilla tiene su reseña en un cuaderno (hoja). Ábrelo desde la ficha, en «Mi reseña».</p></section>';
+  return '<section class="rs" id="rs" aria-label="Tu reseña"><p class="rs-ey">Tu reseña</p>' + titulo +
+    '<div class="rs-ed"><div class="rs-bar" role="toolbar" aria-label="Formato del texto">' + RS_BTN.map(function (b) {
+      return b ? '<button type="button" class="rs-b" tabindex="-1" data-rs="' + b[0] + '" aria-pressed="false" aria-label="' + b[2] + '" title="' + b[2] + '">' + b[1] + '</button>' : '<i class="rs-sep" aria-hidden="true"></i>';
+    }).join('') + '</div><div id="rs-cm" class="rs-cm" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Escribe tu reseña" data-ph="Lo que te dejó… escribe con calma." spellcheck="true" autocapitalize="sentences"></div></div>' +
+    '<p class="rs-cnt" id="rs-cnt" aria-live="polite"></p></section>';
+}
+function rsPonerContenido(s) {
+  const cm = document.getElementById('rs-cm'); if (!cm) return;
+  const h = String((s.datos || {}).rhtml || ''); cm.innerHTML = (h ? (rsLimpiar(h) || rsDePlano(s.contenido)) : rsDePlano(s.contenido)) || '<p><br></p>';
+  rsContar();
+}
+function rsContar() {
+  const cm = document.getElementById('rs-cm'), n = document.getElementById('rs-cnt'); if (!cm || !n) return;
+  const t = (cm.innerText || '').trim(), p = t ? t.split(/\s+/).length : 0;
+  n.textContent = p ? p + (p === 1 ? ' palabra' : ' palabras') : '';
+  cm.classList.toggle('vacio', !t);
+}
+let rsRaf = 0;
+function rsSincronizar() {
+  rsRaf = 0;
+  const s = estado.sem, cm = document.getElementById('rs-cm'); if (!s || !cm) return;
+  const html = rsLimpiar(cm.innerHTML), plano = rsPlano(html);
+  if (html.length > RS_MAX_HTML || plano.length > 29000) { toast('La reseña ya es muy larga. Recorta un poco para poder guardarla.'); }
+  if (plano) { s.datos.rhtml = html.slice(0, RS_MAX_HTML); s.contenido = plano.slice(0, 29000); } else { delete s.datos.rhtml; s.contenido = ''; }
+  marcarSem(); rsContar();
+}
+function rsEstado() {
+  const cm = document.getElementById('rs-cm'); if (!cm) return;
+  const sel = window.getSelection(); if (!sel || !sel.anchorNode || !cm.contains(sel.anchorNode)) return;
+  const q = function (c) { try { return document.queryCommandState(c); } catch (e) { return false; } };
+  let blk = ''; try { blk = String(document.queryCommandValue('formatBlock') || '').toLowerCase().replace(/[<>]/g, ''); } catch (e) { /* nada */ }
+  const on = { bold: q('bold'), italic: q('italic'), underline: q('underline'), ul: q('insertUnorderedList'), center: q('justifyCenter'), h3: /^h[1-4]$/.test(blk), quote: blk === 'blockquote' };
+  document.querySelectorAll('.rs-b').forEach(function (b) { const k = b.dataset.rs; if (k in on) b.setAttribute('aria-pressed', String(!!on[k])); });
+}
+function rsComando(k) {
+  const cm = document.getElementById('rs-cm'); if (!cm) return;
+  cm.focus();
+  try { document.execCommand('defaultParagraphSeparator', false, 'p'); } catch (e) { /* nada */ }
+  const ex = function (c, v) { try { document.execCommand(c, false, v); } catch (e) { /* nada */ } };
+  const blk = function () { try { return String(document.queryCommandValue('formatBlock') || '').toLowerCase().replace(/[<>]/g, ''); } catch (e) { return ''; } };
+  switch (k) {
+    case 'bold': ex('bold'); break;
+    case 'italic': ex('italic'); break;
+    case 'underline': ex('underline'); break;
+    case 'h3': ex('formatBlock', /^h[1-4]$/.test(blk()) ? 'p' : 'h3'); break;
+    case 'quote': ex('formatBlock', blk() === 'blockquote' ? 'p' : 'blockquote'); break;
+    case 'center': ex(document.queryCommandState('justifyCenter') ? 'justifyLeft' : 'justifyCenter'); break;
+    case 'ul': ex('insertUnorderedList'); break;
+    case 'clear': ex('removeFormat'); ex('formatBlock', 'p'); ex('justifyLeft'); break;
+  }
+  rsSincronizar(); rsEstado();
+}
+function rsMontar() {
+  const s = estado.sem, h = document.getElementById('hoja-ficha'); if (!s || !h || !RS_TIPOS[s.tipo] || !estado.sesion) return;
+  const c = h.querySelector('.hoja-c.pop'); if (!c || c.querySelector('#rs')) return;
+  const pie = c.querySelector('.pop-pie'); if (!pie) return;
+  const r = pie.querySelector('#s-res'); if (r) r.remove();            // ya no se pregunta «¿Escribir reseña?»
+  const gr = pie.querySelector('.pe-gres'); if (gr) gr.remove();        // ni «Guardar y escribir reseña»
+  s.quiereResena = false;
+  const sec = document.createElement('div'); sec.innerHTML = rsHTML(s); pie.before(sec.firstChild);
+  rsPonerContenido(s);
+  if (estado.rsIr === s.id) {   // vienes del lápiz de «Mi reseña»: te dejo en el cuadro, listo para escribir
+    estado.rsIr = null;
+    setTimeout(function () {
+      const e = document.getElementById('rs'), cm = document.getElementById('rs-cm'); if (!e) return;
+      try { e.scrollIntoView({ behavior: reducido() ? 'auto' : 'smooth', block: 'start' }); } catch (x) { /* nada */ }
+      if (cm) { try { cm.focus({ preventScroll: true }); const r = document.createRange(); r.selectNodeContents(cm); r.collapse(false); const se = getSelection(); se.removeAllRanges(); se.addRange(r); } catch (x) { /* nada */ } }
+    }, 220);
+  }
+}
+const abrirPop_v50 = abrirPop;
+abrirPop = function () { abrirPop_v50(); try { rsMontar(); } catch (e) { console.error('Reseña:', e); } };
+/* barra: no le quita el foco al texto */
+document.addEventListener('mousedown', function (e) { if (e.target.closest && e.target.closest('.rs-bar')) e.preventDefault(); });
+document.addEventListener('click', function (e) {
+  const b = e.target.closest && e.target.closest('.rs-b'); if (!b) return;
+  e.preventDefault(); rsComando(b.dataset.rs);
+});
+document.addEventListener('input', function (e) { if (e.target && e.target.id === 'rs-cm' && !rsRaf) rsRaf = requestAnimationFrame(rsSincronizar); });
+document.addEventListener('selectionchange', function () { rsEstado(); });
+document.addEventListener('paste', function (e) {   // lo pegado entra limpio: sin colores, tamaños ni código
+  const cm = e.target.closest && e.target.closest('#rs-cm'); if (!cm) return;
+  e.preventDefault();
+  const d = e.clipboardData || window.clipboardData, h = d && d.getData('text/html'), t = d && d.getData('text/plain') || '';
+  try { document.execCommand('insertHTML', false, h ? rsLimpiar(h) : esc(t).replace(/\r?\n/g, '<br>')); } catch (x) { /* nada */ }
+  if (!rsRaf) rsRaf = requestAnimationFrame(rsSincronizar);
+});
+document.addEventListener('keydown', function (e) { if (e.target && e.target.id === 'rs-cm' && e.key === 'Enter') { try { document.execCommand('defaultParagraphSeparator', false, 'p'); } catch (x) { /* nada */ } } });
+/* el lápiz y «+ Escribir reseña» de la ficha abren la plantilla, en el cuadro de la reseña */
+document.addEventListener('click', function (e) {
+  const a = e.target.closest && e.target.closest('[data-action="mod-resena"]'); if (!a) return;
+  const b = fcPorId(a.dataset.id); if (!b || !RS_TIPOS[b.tipo]) return;
+  estado.pedirResena = null; estado.rsIr = b.id;
+});
 
 
 /* =====================================================================
