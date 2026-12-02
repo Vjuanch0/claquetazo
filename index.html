@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#05181c">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="manifest" href="manifest.webmanifest?v=52">
-<link rel="icon" href="favicon.svg?v=52" type="image/svg+xml">
-<link rel="icon" href="favicon.ico?v=52" sizes="48x48">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=52">
+<link rel="manifest" href="manifest.webmanifest?v=53">
+<link rel="icon" href="favicon.svg?v=53" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=53" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=53">
 <style>:root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}img{max-width:100%}</style>
 <title>Aluna</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -2017,6 +2017,66 @@ a.pcap:hover,a.pcap:focus-visible,button.pcap:hover{border-color:rgba(240,163,94
 .rsi-acc .btn{min-height:44px}
 .rsi-acc .rsi-g{flex:1 1 auto}
 @media (prefers-reduced-motion:reduce){.fc-rsi .rs-bar{transition:none}}
+/* ===== v53 · ficha con imagen grande ===== */
+.fc-hero.f3{display:block;position:relative;padding:0;min-height:0;isolation:auto;margin:0 -16px}
+.fc-hero.f3::after{display:none}
+.fc-hero.f3.sin{padding-top:62px}
+.fc-hero.f3 .fc-bar{top:calc(6px + env(safe-area-inset-top,0px));left:12px;right:12px}
+.f3-img{display:block;position:relative;width:100%;height:clamp(250px,44vh,440px);padding:0;border:0;background:var(--surface);overflow:hidden;cursor:zoom-in;-webkit-mask-image:linear-gradient(to bottom,#000 68%,transparent 100%);mask-image:linear-gradient(to bottom,#000 68%,transparent 100%)}
+.f3-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.fc-hero.f3>:not(.f3-img):not(.fc-bar){margin-left:16px;margin-right:16px}
+.f3-h{margin-top:-22px;position:relative;z-index:1;font-size:clamp(1.8rem,8.4vw,2.5rem);text-shadow:0 1px 10px rgba(0,0,0,.45)}
+.fc-hero.f3.sin .f3-h{margin-top:0}
+.f3-fila{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-top:8px}
+.f3-fes{min-width:0;display:grid;gap:1px}
+.f3-fe{margin:0;font:500 .9rem/1.45 var(--ui);color:var(--ink)}
+.f3-fe b{display:inline-block;min-width:5.1em;font-weight:600;font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-faint)}
+.f3-ed{color:var(--ink-dim)}
+.f3-pl{display:grid;justify-items:end;gap:0;flex:none;padding:0;text-align:right}
+.f3-pl .fc-pn b{font-size:1.9rem}
+.f3-vis{display:block;margin-top:2px;font:500 .72rem/1.3 var(--ui);color:var(--ink-dim);letter-spacing:.01em}
+.f3-vis+.f3-vis{margin-top:0}
+.fc-hero.f3 .fc-sin{margin-top:12px}
+.fc-hero.f3 .fc-sin p{-webkit-line-clamp:3}
+.fc-hero.f3 .fc-sin.abre p{-webkit-line-clamp:unset}
+.f3-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px}
+.f3-lock{display:inline-grid;place-items:center;width:30px;height:30px;border:1px solid var(--line);border-radius:50%;color:var(--ink-faint)}
+.f3-lock .ic{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fc-hero.f3 .fc-ex{margin-top:10px}
+.f3-det{margin-top:10px;font:500 .8rem var(--ui);color:var(--ink-dim)}
+.f3-det summary{cursor:pointer;min-height:30px;display:flex;align-items:center;color:var(--ink-faint)}
+.f3-det p{margin:4px 0 0}
+.f3-vis-ov{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:rgba(3,14,16,.94);cursor:zoom-out}
+.f3-vis-ov img{max-width:100%;max-height:100%;object-fit:contain}
+.f3-vis-x{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:12px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;cursor:pointer}
+/* el círculo del hilo (botón) trae margen propio: quedaba debajo de la tarjeta */
+.hl-pt.bt{margin:0}
+
+/* ===== v53 · Plantilla Edición con imagen grande ===== */
+.pe-hero{display:block;min-height:0;padding:0;overflow:visible;background:none}
+.pe-hero:has(.fx-pv img){min-height:0}
+.pe-hero.sin{min-height:0}
+.pe-hero::after{display:none}
+.pe-hero .fx-poster{display:block;width:100%;position:relative;height:clamp(250px,44vh,440px);overflow:hidden;background:var(--surface);-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent 100%);mask-image:linear-gradient(to bottom,#000 70%,transparent 100%)}
+.pe-hero .fx-poster:not(:has(.fx-pv img)){height:210px;-webkit-mask-image:none;mask-image:none;border-bottom:1px solid var(--line)}
+.pe-hero .fx-pv img{filter:none;transform:none}
+.pe-hero .fx-pv-v{top:96px}
+.pe-tit{padding:0 16px 12px;margin-top:-18px}
+.pe-hero .fx-poster:not(:has(.fx-pv img))+.pe-bar+.pe-tit{margin-top:8px}
+.p3-fila{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-top:10px}
+.p3-fes{flex:1 1 auto;min-width:0;display:grid;gap:8px}
+.p3-fes .pe-fecha{display:grid;gap:4px;min-width:0}
+.p3-fes .pe-fecha .fi-l{font:600 .72rem var(--ui);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint)}
+.p3-fes .pd{display:grid;gap:4px}
+.p3-fes .pd .in{width:100%;min-height:40px;padding:6px 10px}
+.p3-fes .pd-solo{font-size:.78rem;color:var(--ink-dim)}
+.p3-pt{flex:none;display:grid;justify-items:end;gap:0;padding:2px 0 0;border:0;background:none;color:var(--vc,var(--ink));cursor:pointer;text-align:right}
+.p3-pt .fc-pn{display:inline-flex;align-items:center;gap:6px;color:var(--vc)}
+.p3-pt .fc-pn svg{width:26px;height:26px}
+.p3-pt .fc-pn b{font:700 1.9rem/1 var(--display)}
+.p3-pt small{font:600 .74rem var(--ui);letter-spacing:.04em;color:var(--vc)}
+.p3-pt.vacio{color:var(--ink-faint)}
+.pe-edad{display:none!important}
 </style>
 </head>
 <body>
@@ -3425,7 +3485,7 @@ const TIPOS = [
     id: 'serie', plural: 'Series', nombre: 'Serie', inicio: '¿Qué serie viste?', desc: 'Datos, plones y reseña', ask: '¿Qué serie <b>viste</b>?', ph: 'Lo que te dejó…', tejido: 'capitulo',
     ficha: true, nota: true, imgL: 'Póster', tituloL: 'Nombre de la serie', tituloPh: 'Ej: Breaking Bad', fechaL: '¿Cuándo la viste?',
     calQ: '¿Cuántos <b class="resalta">plones</b> le das a la serie?',
-    campos: [{ k: 'plataforma', l: 'Plataforma', ph: 'Ej: Netflix', sug: 'plat_serie' }, { k: 'estreno', l: 'Año de estreno', ph: 'Ej: 2008', num: true, h: 1 }, { k: 'temporadas', l: 'Temporadas vistas', ph: 'Ej: 1 a 3', h: 1 }],
+    campos: [{ k: 'plataforma', l: 'Plataforma', ph: 'Ej: Netflix', sug: 'plat_serie' }, { k: 'estreno', l: 'Año de estreno', ph: 'Ej: 2008', num: true, h: 1 }, { k: 'ttotal', l: 'Temporadas en total', ph: 'Ej: 13', num: true, h: 1 }],
     etq: ['Drama', 'Comedia', 'Policial', 'Ciencia ficción', 'Terror', 'Miniserie', 'Anime', 'Documental', 'Fantasía']
   },
   {
@@ -5923,7 +5983,7 @@ function caLista(alb, dueno) {   // las calificadas de mejor a peor; las que no 
   return lista(con) + '<button type="button" class="hl-ver" data-action="hl-sin" data-id="' + alb.id + '" aria-expanded="' + ver + '">' + (ver ? 'Esconder las ' + sin.length + ' sin calificar' : 'Ver las ' + sin.length + ' sin calificar') + '</button>' + (ver ? lista(sin) : '');
 }
 function caAddHTML(alb) {   // una línea delgada siempre a la vista para escribir canciones
-  return '<div class="ca-addw"><div class="ca-add"><textarea class="in ca-in" rows="1" enterkeyhint="send" autocapitalize="sentences" maxlength="6000" placeholder="+ Canción (o pega la lista)" aria-label="Agregar canciones a ' + esc(alb.titulo || 'el álbum') + '"></textarea>' +
+  return '<div class="ca-addw"><div class="ca-add"><textarea class="in ca-in" rows="1" enterkeyhint="send" autocapitalize="sentences" maxlength="6000" placeholder="+ Canción" aria-label="Agregar canciones a ' + esc(alb.titulo || 'el álbum') + '"></textarea>' +
     '<button type="button" class="ca-go" data-action="ca-add" data-id="' + alb.id + '">Agregar</button></div><p class="ayuda ca-hint" hidden></p></div>';
 }
 /* el cuerpo de un álbum: descripción arriba, canciones, y los botones */
@@ -11972,6 +12032,226 @@ render = function () {
 document.addEventListener('visibilitychange', function () { if (document.hidden && estado.rsIn && estado.rsIn.sucio) { try { rsiCambio(); } catch (e) { /* nada */ } rsiGuardarBor(); } });
 window.addEventListener('pagehide', function () { if (estado.rsIn && estado.rsIn.sucio) { try { rsiCambio(); } catch (e) { /* nada */ } rsiGuardarBor(); } });
 window.addEventListener('hashchange', function () { if (estado.rsIn && estado.rsIn.sucio) rsiGuardarBor(); });
+
+/* =====================================================================
+   v53 · la ficha con imagen grande, series con promedio de temporadas
+   - Ficha: imagen grande arriba, título solo debajo, fechas a la izquierda,
+     puntaje a la derecha, sinopsis en 3 líneas, candado en vez de «Privada».
+   - Plantilla Edición: misma estructura (imagen grande, título, fechas y puntaje).
+   - Serie: la nota es el promedio de sus temporadas (las no vistas valen 1 y las
+     que aún no se estrenan no cuentan). Al buscar una serie se traen sus temporadas.
+   ===================================================================== */
+FC_NOEX.push('ttotal', 'temporadas', 'tmdbid');
+PE_FECHAS.serie = [['estreno', 'Estreno'], ['fin', 'Final']];
+PE_FECHAS.banda = [['fundacion', 'Formación'], ['fin', 'Separación']];
+
+/* ---------- Fechas cortas ---------- */
+const F3_MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+function f3Corta(f) { return f.d ? f.d + ' ' + F3_MES[f.m - 1] + ' ' + f.y : (f.m ? F3_MES[f.m - 1] + ' ' + f.y : String(f.y)); }
+const F3_FECHAS = {
+  pelicula: [['estreno', 'Estreno']], serie: [['estreno', 'Estreno'], ['fin', 'Final']], persona: [['nacio', 'Nació'], ['muerte', 'Murió']],
+  banda: [['fundacion', 'Formación'], ['fin', 'Separación']], album: [['estreno', 'Salió']]
+};
+function f3FechasHTML(b) {
+  const d = b.datos || {}, L = F3_FECHAS[b.tipo] || (d.estreno ? [['estreno', 'Año']] : []), out = [];
+  L.forEach(function (x) { const f = peFecha(d, x[0]); if (f) out.push('<p class="f3-fe"><b>' + x[1] + '</b> ' + f3Corta(f) + '</p>'); });
+  if (b.tipo === 'persona') { const e = pcapEdad(b); if (e) out.push('<p class="f3-fe f3-ed">' + esc(e) + '</p>'); }
+  return out.join('');
+}
+
+/* ---------- Series: la nota sale de sus temporadas ---------- */
+function serAuto(b, lista) {   // las no vistas valen 1; las que no se han estrenado no cuentan (el total viene de «Temporadas en total»)
+  const tm = lista || serHijas(b, 'temporada', true), nums = {};
+  let suma = 0, n = 0;
+  tm.forEach(function (t) { nums[serNum(t) || t.id] = 1; if (t.nota != null && isFinite(Number(t.nota))) { suma += Number(t.nota); n++; } });
+  if (!n) return null;
+  const total = Math.max(parseInt((b.datos || {}).ttotal, 10) || 0, Object.keys(nums).length, n);
+  return { nota: redondear((suma + (total - n)) / total), vistas: n, total: total, prom: redondear(suma / n) };
+}
+const serPend = {};
+function serPersistir(b) {
+  if (!sb || !estado.sesion || serPend[b.id]) return;
+  serPend[b.id] = 1;
+  Promise.resolve(sb.from('semillas').update({ nota: b.nota, datos: b.datos }).eq('id', b.id)).then(function (r) { if (r && r.error) console.error('Nota de la serie:', r.error); }, function (e) { console.error(e); }).then(function () { delete serPend[b.id]; });
+}
+function serReconciliar() {   // la nota guardada de cada serie queda igual al promedio de sus temporadas
+  if (!estado.sesion) return [];
+  const por = {}, cambios = [];
+  estado.semillas.forEach(function (x) { if (x.tipo !== 'temporada') return; const q = serieDe(x); if (q) (por[q.id] = por[q.id] || []).push(x); });
+  estado.semillas.forEach(function (b) {
+    if (b.tipo !== 'serie') return;
+    const a = serAuto(b, por[b.id] || []), d = b.datos || {};
+    if (a) { if (b.nota !== a.nota || d.nauto !== '1') { b.nota = a.nota; b.datos = Object.assign({}, d, { nauto: '1' }); cambios.push(b); } }
+    else if (d.nauto === '1') { const nd = Object.assign({}, d); delete nd.nauto; b.nota = null; b.datos = nd; cambios.push(b); }
+  });
+  if (cambios.length) { try { Copia.escribir(claveSem(), estado.semillas); } catch (e) { /* nada */ } cambios.forEach(serPersistir); }
+  return cambios;
+}
+const render_v52 = render;
+render = function () { try { serReconciliar(); } catch (e) { console.error('Promedio de temporadas:', e); } return render_v52.apply(this, arguments); };
+const pcPoner_v41 = pcPoner;
+pcPoner = function (key, n) {   // al calificar una temporada se mueve la nota de la serie al instante
+  pcPoner_v41(key, n);
+  setTimeout(function () {
+    try {
+      const x = fcPorId(String(key).slice(2)); if (!x || x.tipo !== 'temporada') return;
+      const p = serieDe(x); if (!p) return;
+      if (serReconciliar().length) { const m = document.querySelector('.f3-pl'); if (m && document.querySelector('.fc')) f3PintarNota(p); }
+    } catch (e) { /* nada */ }
+  }, 0);
+};
+function f3NotaHTML(b) {
+  const nt = notaDe(b), nv = nt != null ? nivel(nt) : null; if (!nv) return '';
+  const a = b.tipo === 'serie' && (b.datos || {}).nauto === '1' ? serAuto(b) : null;
+  return '<div class="mo-nota fc-pl f3-pl" style="--vc:' + nv.color + '"><span class="fc-pn">' + TL_NUBE + '<b>' + nt.toFixed(1) + '</b></span><small class="vb-pal">' + esc(nv.nombre) + '</small>' +
+    (a ? '<small class="f3-vis">' + a.vistas + ' de ' + a.total + (a.total === 1 ? ' temporada' : ' temporadas') + '</small><small class="f3-vis">visto: ' + a.prom.toFixed(1) + '</small>' : '') + '</div>';
+}
+function f3PintarNota(b) {
+  const e = document.querySelector('.f3-pl'), h = f3NotaHTML(b); if (!e) return;
+  const t = document.createElement('div'); t.innerHTML = h; if (t.firstElementChild) { e.replaceWith(t.firstElementChild); const f = document.querySelector('.fc'); if (f) f.style.setProperty('--vc', nivel(notaDe(b)).color); }
+}
+
+/* ---------- La ficha ---------- */
+const F3_LOCK = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.2"/><path d="M8.500 11V8a3.500 3.500 0 017 0v3"/></svg>';
+const F3_GLOBO = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c2.600 2.800 2.600 14.200 0 17M12 3.500c-2.600 2.800-2.600 14.200 0 17"/></svg>';
+peSinHTML = function (b) {
+  const t = String((b.datos || {}).sinopsis || '').trim(); if (!t) return '';
+  const larga = t.length > 120;
+  return '<div class="fc-sin' + (larga ? ' larga' : '') + '"><p>' + esc(t) + '</p>' + (larga ? '<button type="button" class="fc-sin-m" data-action="pe-sin-mas" aria-expanded="false">más</button>' : '') + '</div>';
+};
+fcHeroHTML = function (b, t, tj, dueno) {
+  const u = fichaImgUrl(b, true), d = b.datos || {};
+  const atras = b.tipo === 'persona' ? ['#tejido-' + (perRol(b) === 'actor' ? 'actores' : 'directores'), perRol(b) === 'actor' ? 'Actores' : 'Directores'] : ['#tejido-' + tj.id, tj.nombre];
+  const chips = [];
+  if (b.tipo === 'persona') chips.push(perRolTxt(b));
+  String(d.pais || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 3).forEach(function (x) { chips.push(x); });
+  (b.etiquetas || []).slice(0, 3).forEach(function (x) { chips.push(x); });
+  const cand = dueno ? '<span class="f3-lock" role="img" aria-label="' + (b.publica ? 'Pública' : 'Privada') + '" title="' + (b.publica ? 'Pública' : 'Privada') + '">' + (b.publica ? F3_GLOBO : F3_LOCK) + '</span>' : '';
+  const larga = peEdadTxt(b);
+  return '<header class="fc-hero f3' + (u ? '' : ' sin') + '">' +
+    (u ? '<button type="button" class="f3-img" data-f3="ver" data-src="' + esc(u) + '" aria-label="Ver la imagen completa"><img src="' + esc(u) + '" alt="' + esc(b.titulo) + '"></button>' : '') +
+    '<div class="fc-bar"><a class="volver fc-btn" href="' + atras[0] + '"><span class="vh">' + esc(atras[1]) + '</span>' + FC_I.atras + '</a>' + (dueno ? fcMenuHTML(b, tj) : '') + '</div>' +
+    '<h1 class="mo-h fc-h f3-h">' + esc(b.titulo || 'Sin título') + '</h1>' +
+    '<div class="f3-fila"><div class="f3-fes">' + f3FechasHTML(b) + '</div>' + f3NotaHTML(b) + '</div>' +
+    peSinHTML(b) +
+    (chips.length || cand ? '<p class="fc-sub fc-pills f3-chips">' + chips.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + cand + '</p>' : '') +
+    fcExtrasHTML(b, t) + recLineaHTML(b) +
+    (larga ? '<details class="f3-det"><summary>Fechas completas</summary><p>' + esc(larga) + '</p></details>' : '') + '</header>';
+};
+/* la barrita de arriba (mini) sale cuando el título ya se fue */
+fcScrollHero = function () {
+  fcRafH = 0;
+  const fc = document.querySelector('.fc'); if (!fc) { document.body.classList.remove('fc-mini-on'); return; }
+  const y = Math.max(0, window.pageYOffset || document.documentElement.scrollTop || 0), h = fc.querySelector('.fc-h');
+  const lim = h ? h.getBoundingClientRect().bottom + y - 60 : 240;
+  document.body.classList.toggle('fc-mini-on', y > lim);
+};
+/* tocar la imagen: se ve completa */
+document.addEventListener('click', function (e) {
+  const b = e.target.closest && e.target.closest('[data-f3="ver"]'); if (!b) return;
+  e.preventDefault();
+  const ov = document.createElement('div'); ov.className = 'f3-vis-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Imagen completa');
+  ov.innerHTML = '<img src="' + esc(b.dataset.src) + '" alt=""><button type="button" class="f3-vis-x" aria-label="Cerrar">' + ICO_X + '</button>';
+  const cerrar = function () { document.removeEventListener('keydown', tecla, true); ov.remove(); };
+  const tecla = function (k) { if (k.key === 'Escape') { k.stopPropagation(); cerrar(); } };
+  ov.addEventListener('click', cerrar); document.addEventListener('keydown', tecla, true);
+  document.body.appendChild(ov);
+});
+
+/* ---------- La Plantilla Edición ---------- */
+const PE3_NOTA = { pelicula: 1, serie: 1, libro: 1, juego: 1, album: 1, temporada: 1 };
+function p3Construir(c, s) {
+  const hero = c.querySelector('.pe-hero'), zt = hero && hero.querySelector('.pe-tit'); if (!zt || zt.querySelector('.p3-fila')) return;
+  const fila = document.createElement('div'); fila.className = 'p3-fila';
+  fila.innerHTML = '<div class="p3-fes"></div>' + (tipoDe(s.tipo).nota && !tipoDe(s.tipo).sueno ? '<button type="button" class="p3-pt" id="p3-pt" data-f3="nota" aria-label="Ir a los plones"></button>' : '');
+  const ti = zt.querySelector('.pe-ti'); if (ti) ti.after(fila); else zt.prepend(fila);
+  const fes = fila.querySelector('.p3-fes');
+  c.querySelectorAll('.pe-fecha').forEach(function (g) { fes.appendChild(g); });
+  if (!fes.children.length) fes.remove();
+  p3Nota();
+}
+function p3Nota() {
+  const s = estado.sem, e = document.getElementById('p3-pt'); if (!s || !e) return;
+  const n = s.nota, nv = n == null ? null : nivel(n);
+  e.style.setProperty('--vc', nv ? nv.color : 'var(--ink-faint)');
+  e.classList.toggle('vacio', !nv);
+  e.innerHTML = nv ? '<span class="fc-pn">' + TL_NUBE + '<b>' + Number(n).toFixed(1) + '</b></span><small>' + esc(nv.nombre) + '</small>' : '<span class="fc-pn">' + TL_NUBE + '<b>–</b></span><small>sin plones</small>';
+}
+const peConstruir_v48 = peConstruir;
+peConstruir = function (h, c, s) { peConstruir_v48(h, c, s); try { p3Construir(c, s); } catch (e) { console.error('Plantilla v53:', e); } };
+['pointerup', 'pointermove', 'input', 'change', 'keyup', 'click'].forEach(function (ev) {
+  document.addEventListener(ev, function () { if (document.getElementById('p3-pt')) requestAnimationFrame(p3Nota); }, true);
+});
+document.addEventListener('click', function (e) {
+  const b = e.target.closest && e.target.closest('[data-f3="nota"]'); if (!b) return;
+  const n = document.getElementById('s-nota'); if (n) { try { n.scrollIntoView({ behavior: reducido() ? 'auto' : 'smooth', block: 'center' }); } catch (x) { /* nada */ } }
+});
+/* en una serie con temporadas calificadas, la nota se calcula sola */
+const notaSecHTML_v47 = notaSecHTML;
+notaSecHTML = function () {
+  const s = estado.sem;
+  if (s && s.tipo === 'serie' && s.base && (s.base.datos || {}).nauto === '1') {
+    const b = fcPorId(s.id), a = b && serAuto(b);
+    if (a) return '<h2 class="mod-t">Plones</h2><p class="ayuda">La nota de la serie se calcula con tus temporadas: ' + a.vistas + ' de ' + a.total + ' vistas (visto: ' + a.prom.toFixed(1) + '; las que no has visto valen 1). Cámbiala calificando las temporadas.</p>';
+  }
+  return notaSecHTML_v47();
+};
+
+/* ---------- Buscar una serie: también trae sus temporadas ---------- */
+const btDetalle_v46 = btDetalle;
+btDetalle = async function (tipo, it) {
+  const d = await btDetalle_v46(tipo, it);
+  if (tipo !== 'serie') return d;
+  try {
+    const m = await btTmdb('/tv/' + it.id), hoy = new Date().toISOString().slice(0, 10);
+    const sea = (m.seasons || []).filter(function (x) { return x.season_number >= 1 && x.air_date && x.air_date <= hoy; });
+    d.temporadas = sea.map(function (x) { return { n: x.season_number, nombre: String(x.name || ''), fecha: btFechaPartes(x.air_date), sinopsis: String(x.overview || '').trim(), poster: x.poster_path ? BT_IMG + 'w500' + x.poster_path : '', eps: x.episode_count || 0 }; });
+    d.ttotal = d.temporadas.length || 0;
+    d.tmdbid = it.id;
+  } catch (e) { /* sin temporadas: la serie se guarda igual */ }
+  return d;
+};
+const btAplicar_v46 = btAplicar;
+btAplicar = async function (s, d) {
+  if (d && s.tipo === 'serie' && d.ttotal && (!s.base || !s.datos.ttotal)) s.datos.ttotal = String(d.ttotal);
+  await btAplicar_v46(s, d);
+  if (d && d.temporadas && d.temporadas.length && s.trae) s.trae.temporadas = d.temporadas;
+};
+async function serTraerTemporadas(id, temps) {
+  const b = fcPorId(id); if (!b || !sb || !estado.sesion) return;
+  const uid = estado.sesion.id, tj = tipoDe('temporada').tejido || 'capitulo', ya = {};
+  serHijas(b, 'temporada', true).forEach(function (x) { ya[serNum(x)] = 1; });
+  const pend = temps.filter(function (t) { return !ya[t.n]; }); if (!pend.length) return;
+  toast('Trayendo ' + pend.length + (pend.length === 1 ? ' temporada' : ' temporadas') + ' de «' + (b.titulo || 'la serie') + '»…');
+  const filas = [], subidas = [];
+  for (let i = 0; i < pend.length; i++) {
+    const t = pend[i], sid = nuevoId(), datos = { serie: b.titulo || '', serieid: b.id, temporada: String(t.n) };
+    if (t.nombre && !/^(temporada|season)\s*\d+$/i.test(t.nombre.trim())) datos.nombre = t.nombre.slice(0, 80);
+    if (t.fecha) { datos.estreno = t.fecha.y; if (t.fecha.m) datos.estreno_m = t.fecha.m; if (t.fecha.d) datos.estreno_d = t.fecha.d; }
+    if (t.poster) {
+      try { const blob = await btFoto(t.poster); if (blob) { const r = await e39Subir(sid, blob); datos.img = r.img; datos.thumb = r.thumb; subidas.push(r.img, r.thumb); } } catch (e) { /* sin imagen: usa la de la serie */ }
+    }
+    filas.push({ id: sid, tipo: 'temporada', titulo: ((b.titulo || 'Serie') + ' · Temporada ' + t.n).slice(0, 200), contenido: t.sinopsis.slice(0, 30000), nota: null, publica: !!b.publica && !tejidoDe(tj).privado, tejido: tj, datos: datos, etiquetas: [], fecha: null });
+    if (pend.length > 3 && (i + 1) % 3 === 0 && i + 1 < pend.length) toast('Temporada ' + (i + 1) + ' de ' + pend.length + '…');
+  }
+  try {
+    const r = await sb.from('semillas').insert(filas); if (r.error) throw r.error;
+    try { await cargarSemillas(); } catch (e) { /* se verá al recargar */ }
+    toast('Agregué ' + filas.length + (filas.length === 1 ? ' temporada' : ' temporadas') + ': califica las que veas.');
+    try { render(false); } catch (e) { /* nada */ }
+  } catch (e) {
+    console.error('Temporadas:', e);
+    if (subidas.length) { try { sb.storage.from(BUCKET).remove(subidas); } catch (x) { /* nada */ } }
+    toast('Guardé la serie, pero no pude traer las temporadas. Revisa tu internet.');
+  }
+}
+const guardarSemilla_v50 = guardarSemilla;
+guardarSemilla = async function () {
+  const s0 = estado.sem, temps = s0 && s0.tipo === 'serie' && s0.trae && s0.trae.temporadas, id = s0 && s0.id;
+  await guardarSemilla_v50();
+  if (!temps || !temps.length || estado.sem === s0 || !estado.sesion) return;   // si no se guardó, no se crea nada
+  serTraerTemporadas(id, temps);
+};
 
 
 /* =====================================================================
