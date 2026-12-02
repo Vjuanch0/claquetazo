@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#05181c">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="manifest" href="manifest.webmanifest?v=48">
-<link rel="icon" href="favicon.svg?v=48" type="image/svg+xml">
-<link rel="icon" href="favicon.ico?v=48" sizes="48x48">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=48">
+<link rel="manifest" href="manifest.webmanifest?v=50">
+<link rel="icon" href="favicon.svg?v=50" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=50" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=50">
 <style>:root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}img{max-width:100%}</style>
 <title>Aluna</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1975,6 +1975,9 @@ a.pcap:hover,a.pcap:focus-visible,button.pcap:hover{border-color:rgba(240,163,94
 .pcap-go{flex:none;color:var(--ink-faint);font-size:1.3rem;line-height:1}
 .pcap-cr{flex:none;font:600 .72rem var(--ui);color:var(--plon-on);padding:4px 10px;border:1px solid var(--plon-on);border-radius:999px}
 .pcap-n{border-style:dashed}
+/* v50 */
+.ds-nota{display:flex;align-items:center;gap:10px;justify-content:space-between;margin:10px 16px 0;padding:10px 12px;border:1px solid rgba(240,163,94,.35);border-radius:14px;background:rgba(240,163,94,.1);font-size:.82rem;line-height:1.35;color:var(--ink)}
+.ds-nota button{flex:none;border:0;background:transparent;color:var(--plon-on);font:600 .8rem var(--ui);padding:6px 4px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -11456,7 +11459,7 @@ function tsPintar(items) {
 async function tsBuscar() {
   const s = estado.sem, i = document.getElementById('s-titulo'); if (!tsOk(s) || !i) return;
   const q = i.value.trim(); if (q.length < 2) { tsMostrar(false); return; }
-  if (!btKey()) { const r = document.getElementById('ts-res'); if (r) { tsMostrar(true); r.innerHTML = btKeyHTML(); } return; }
+  if (s.tipo !== 'banda' && !btKey()) { const r = document.getElementById('ts-res'); if (r) { tsMostrar(true); r.innerHTML = btKeyHTML(); } return; }
   const n = ++tsSeq; tsMsg('Buscando…');
   try { const res = await tsBuscarTipo(s.tipo, q); if (n !== tsSeq || estado.sem !== s) return; s.tsRes = res; tsPintar(res); }
   catch (e) { if (n === tsSeq) tsMsg(btMensaje(e)); }
@@ -11529,6 +11532,90 @@ fcGenteHTML = function (b, dueno) { const l = pcapListaHTML(b, dueno); return l 
 perGenteHTML = function (b) {
   const l = pcapListaHTML(b, !!estado.sesion); if (!l) return '';
   return '<section class="per-gente" aria-label="Dirección y reparto"><h2 class="sec">' + (b.tipo === 'pelicula' ? 'Dirección y reparto' : 'Reparto') + '</h2>' + l + '</section>';
+};
+
+/* =====================================================================
+   v50 · BANDAS: BUSCAR DESDE EL NOMBRE Y TRAER LA DISCOGRAFÍA
+   Escribes el nombre de la banda arriba y salen las coincidencias (MusicBrainz; si no
+   responde, iTunes). Eliges una: se llenan el nombre, el año de formación, el año en que
+   se separó y la foto (si hay en Wikimedia). Al guardar, se abre sola la hoja de
+   «Discografía» que ya tenías, con la banda elegida, para que marques los álbumes.
+   No pide llave.
+   ===================================================================== */
+TS_TIPOS.banda = 1;
+const tsBuscarTipo_v48 = tsBuscarTipo;
+tsBuscarTipo = async function (tipo, q) { return tipo === 'banda' ? dsBuscarBanda(q) : tsBuscarTipo_v48(tipo, q); };
+async function dsBuscarBanda(q) {
+  let l = [], fallo = false;
+  try { l = await DC.buscar('mb', q); } catch (e) { fallo = true; }
+  if (!l.length) { try { l = await DC.buscar('it', q); fallo = false; } catch (e) { fallo = true; } }
+  if (!l.length && fallo) throw new Error('red');
+  return l.map(function (a) {
+    return { id: a.id, titulo: a.nombre, ano: a.desde || '', miniatura: '', art: a,
+      extra: [DC_PAISES[a.pais] || a.pais, a.hasta ? 'hasta ' + a.hasta : '', a.nota, a.tipo].filter(Boolean).join(' · ') };
+  });
+}
+async function dsFotoBanda(a) {   // foto de Wikimedia Commons, si MusicBrainz enlaza a Wikidata; si algo falla, sin foto
+  if (!a || a.fuente !== 'mb') return '';
+  try {
+    const d = await DC.mb('artist/' + a.id + '?inc=url-rels');
+    const rel = (d.relations || []).find(function (r) { return r.type === 'wikidata'; }), m = rel && /\/(Q\d+)/.exec((rel.url && rel.url.resource) || '');
+    if (!m) return '';
+    const w = await DC.json('https://www.wikidata.org/w/api.php?action=wbgetclaims&entity=' + m[1] + '&property=P18&format=json&origin=*');
+    const c = w.claims && w.claims.P18 && w.claims.P18[0], f = c && c.mainsnak && c.mainsnak.datavalue && c.mainsnak.datavalue.value;
+    return f ? 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(f) + '?width=800' : '';
+  } catch (e) { return ''; }
+}
+async function dsAplicarBanda(s, it) {
+  const a = it.art, vacio = !!s.base;
+  if (!vacio || !s.titulo) s.titulo = a.nombre || s.titulo;
+  if (a.desde) btPonerFecha(s, 'fundacion', { y: a.desde, m: '', d: '' }, vacio);
+  if (a.hasta) btPonerFecha(s, 'fin', { y: a.hasta, m: '', d: '' }, vacio);
+  const sinImg = await tsImagen(s, await dsFotoBanda(a), vacio); if (estado.sem !== s) return;
+  s.disco = { art: a }; s.trae = null;
+  s.tocado = true; s.refrescarPop = true; marcarSem(); abrirPop();
+  toast(sinImg ? 'Traje los datos de la banda; la foto no pude bajarla.' : 'Listo: al guardar escoges los álbumes.');
+}
+const tsElegir_v48 = tsElegir;
+tsElegir = async function (i) {
+  const s = estado.sem, it = s && s.tsRes && s.tsRes[i];
+  if (!s || s.tipo !== 'banda' || !it) return tsElegir_v48(i);
+  tsMsg('Trayendo los datos de «' + it.titulo + '»…'); s.tsOff = true;
+  try { await dsAplicarBanda(s, it); } catch (e) { console.error(e); tsMsg('No pude traer los datos. Intenta otra vez.'); }
+};
+/* texto de la caja y aviso de discografía */
+const abrirPop_v48 = abrirPop;
+abrirPop = function () {
+  abrirPop_v48();
+  try {
+    const s = estado.sem; if (!s || s.tipo !== 'banda') return;
+    const pie = document.querySelector('#ts .bt-pie'); if (pie) pie.textContent = 'Datos de MusicBrainz (o iTunes si no responde). Portadas de Cover Art Archive; foto de Wikimedia Commons si hay.';
+    const n = document.getElementById('ds-nota'); if (n) n.remove();
+    if (!s.disco) return;
+    const ref = document.getElementById('ts'); if (!ref) return;
+    const p = document.createElement('div'); p.className = 'ds-nota'; p.id = 'ds-nota';
+    p.innerHTML = '<span>Al guardar te muestro la discografía de <b>' + esc(s.disco.art.nombre || s.titulo || '') + '</b> para que escojas los álbumes.</span><button type="button" data-action="ds-quitar">No traer</button>';
+    ref.after(p);
+  } catch (e) { console.error('Discografía:', e); }
+};
+document.addEventListener('click', function (e) {
+  const b = e.target.closest && e.target.closest('[data-action="ds-quitar"]'); if (!b) return;
+  const s = estado.sem; if (s) { s.disco = null; marcarSem(); } const n = document.getElementById('ds-nota'); if (n) n.remove();
+});
+/* abrir la hoja de discografía con la banda ya elegida (sin repetir la búsqueda) */
+function dcAbrirCon(id, art) {
+  const b = fcPorId(id); if (!b || !estado.sesion) return;
+  estado.dc = { banda: id, paso: 'buscar', q: b.titulo || '', arts: [art], err: '', fuente: art.fuente || 'mb', albs: [], tipos: { estudio: true, ep: false, vivo: false, recop: false, otro: false }, sel: {}, pistas: true, ok: {}, prog: '', pct: 0, cargando: false };
+  const h = abrirHoja('hoja-disco', '<div class="hoja-c pop dc">' + dcHTML() + '</div>'); h.classList.add('hoja-pop'); h.setAttribute('aria-label', 'Traer discografía');
+  dcElegir(0);
+}
+const guardarSemilla_v48 = guardarSemilla;
+guardarSemilla = async function () {
+  const s0 = estado.sem, disco = s0 && s0.tipo === 'banda' && s0.disco ? s0.disco : null, id = s0 && s0.id;
+  await guardarSemilla_v48();
+  if (!disco || !id || estado.sem === s0 || !estado.sesion) return;   // si no se guardó, no se abre nada
+  let intentos = 0;
+  (function esperar() { if (fcPorId(id)) { dcAbrirCon(id, disco.art); return; } if (++intentos < 12) setTimeout(esperar, 400); })();
 };
 
 
