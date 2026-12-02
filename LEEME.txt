@@ -1,3 +1,13 @@
+NOVEDAD v52 - La reseña se escribe ahi mismo, en la ficha (sin SQL, solo subir archivos):
+ - En "Mi reseña" de pelicula, serie, persona, banda, libro y juego, si todavia no hay reseña ya salen el campo "Titulo de la reseña" y el editor, listos para escribir. Se acabo el boton "+ Escribir reseña" que te sacaba de la pantalla.
+ - La barra de formato (negrita, cursiva, subrayado, titulo, centrar, lista, cita, quitar formato) aparece cuando tocas el editor.
+ - El boton "Guardar reseña" (y "Descartar") solo salen cuando escribes o cambias algo. Al guardar, la reseña se ve en la ficha con su formato, sin cambiar de pantalla.
+ - Si ya tienes reseña, el lapiz de "Mi reseña" la vuelve editable en el mismo sitio, con el cursor listo. Si no cambias nada sale "Cerrar". "Descartar" pide un segundo toque para confirmar.
+ - Borrador automatico: mientras escribes, el texto se guarda solo en este celular. Si sales de la app o de la pantalla sin guardar, al volver te lo recupera (con un aviso). A la nube solo va cuando tocas "Guardar reseña".
+ - La Plantilla Edicion (editar semilla / semilla nueva) sigue teniendo su seccion "Tu reseña" y guarda lo mismo.
+ - Mi dia, Comida, Momento y Lugar siguen igual. Si una ficha tiene hoja (cuaderno), no se toca.
+ - Probado en simulacion (23 pruebas nuevas + todas las anteriores). Falta probarlo en tu Tecno: sobre todo que el teclado se abra al tocar el lapiz y que la barra no se tape.
+
 NOVEDAD v51 - Reseña escrita dentro de la Plantilla Edicion (sin SQL, solo subir archivos):
  - En pelicula, serie, persona, banda, libro y juego, abajo de los plones sale "Tu reseña": un campo "Titulo de reseña" y un editor para escribir normal con el teclado. Ya no sale "¿Escribir reseña?" ni "Guardar y escribir reseña".
  - Barra del editor: Negrita, Cursiva, Subrayado | Titulo, Centrar, Lista, Cita | Quitar formato. Se queda pegada arriba mientras escribes.

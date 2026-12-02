@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#05181c">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="manifest" href="manifest.webmanifest?v=51">
-<link rel="icon" href="favicon.svg?v=51" type="image/svg+xml">
-<link rel="icon" href="favicon.ico?v=51" sizes="48x48">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=51">
+<link rel="manifest" href="manifest.webmanifest?v=52">
+<link rel="icon" href="favicon.svg?v=52" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=52" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=52">
 <style>:root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}img{max-width:100%}</style>
 <title>Aluna</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -2006,6 +2006,17 @@ a.pcap:hover,a.pcap:focus-visible,button.pcap:hover{border-color:rgba(240,163,94
 .rs-cm blockquote.ctr,.prosa blockquote.ctr{border-left:0;padding-left:0}
 .rs-cnt{margin:0;min-height:1em;text-align:right;font-size:.74rem;color:var(--ink-faint)}
 .rs-hoja{margin:0}
+/* ===== v52 · la reseña en la ficha ===== */
+.fc-rsi .rsi{display:grid;gap:10px}
+.rsi-rec{margin:0;padding:8px 12px;border-radius:12px;background:rgba(255,154,60,.1);color:var(--ink-dim);font-size:.84rem}
+.fc-rsi .rs-bar{position:static;border-radius:18px 18px 0 0;transition:max-height .18s ease,opacity .18s ease;max-height:60px}
+.fc-rsi .rsi:not(:focus-within):not(.sucio) .rs-bar{max-height:0;opacity:0;padding-top:0;padding-bottom:0;border-bottom-width:0;overflow:hidden}
+.fc-rsi .rs-cm{min-height:120px}
+.fc-rsi .rs-cnt{margin-top:-4px}
+.rsi-acc{display:flex;flex-wrap:wrap;gap:8px}
+.rsi-acc .btn{min-height:44px}
+.rsi-acc .rsi-g{flex:1 1 auto}
+@media (prefers-reduced-motion:reduce){.fc-rsi .rs-bar{transition:none}}
 </style>
 </head>
 <body>
@@ -11719,15 +11730,22 @@ function rsPonerContenido(s) {
   const h = String((s.datos || {}).rhtml || ''); cm.innerHTML = (h ? (rsLimpiar(h) || rsDePlano(s.contenido)) : rsDePlano(s.contenido)) || '<p><br></p>';
   rsContar();
 }
-function rsContar() {
-  const cm = document.getElementById('rs-cm'), n = document.getElementById('rs-cnt'); if (!cm || !n) return;
+function rsContar(cm) {
+  cm = cm || document.getElementById('rs-cm'); const w = cm && cm.closest('.rs,.rsi'), n = w && w.querySelector('.rs-cnt'); if (!cm || !n) return;
   const t = (cm.innerText || '').trim(), p = t ? t.split(/\s+/).length : 0;
   n.textContent = p ? p + (p === 1 ? ' palabra' : ' palabras') : '';
   cm.classList.toggle('vacio', !t);
 }
-let rsRaf = 0;
+let rsRaf = 0, rsUlt = null;
+function rsCm() {   // el editor donde está el cursor (hay uno en la plantilla y otro en la ficha)
+  const a = document.activeElement;
+  if (a && a.classList && a.classList.contains('rs-cm')) return a;
+  const sel = window.getSelection(), n = sel && sel.anchorNode, el = n && (n.nodeType === 1 ? n : n.parentElement), c = el && el.closest && el.closest('.rs-cm');
+  return c || document.getElementById('rs-cm') || document.getElementById('rsi-cm');
+}
 function rsSincronizar() {
   rsRaf = 0;
+  if (rsUlt && rsUlt.id === 'rsi-cm') { rsiCambio(rsUlt); return; }
   const s = estado.sem, cm = document.getElementById('rs-cm'); if (!s || !cm) return;
   const html = rsLimpiar(cm.innerHTML), plano = rsPlano(html);
   if (html.length > RS_MAX_HTML || plano.length > 29000) { toast('La reseña ya es muy larga. Recorta un poco para poder guardarla.'); }
@@ -11735,15 +11753,15 @@ function rsSincronizar() {
   marcarSem(); rsContar();
 }
 function rsEstado() {
-  const cm = document.getElementById('rs-cm'); if (!cm) return;
+  const cm = rsCm(); if (!cm) return;
   const sel = window.getSelection(); if (!sel || !sel.anchorNode || !cm.contains(sel.anchorNode)) return;
   const q = function (c) { try { return document.queryCommandState(c); } catch (e) { return false; } };
   let blk = ''; try { blk = String(document.queryCommandValue('formatBlock') || '').toLowerCase().replace(/[<>]/g, ''); } catch (e) { /* nada */ }
   const on = { bold: q('bold'), italic: q('italic'), underline: q('underline'), ul: q('insertUnorderedList'), center: q('justifyCenter'), h3: /^h[1-4]$/.test(blk), quote: blk === 'blockquote' };
-  document.querySelectorAll('.rs-b').forEach(function (b) { const k = b.dataset.rs; if (k in on) b.setAttribute('aria-pressed', String(!!on[k])); });
+  (cm.closest('.rs-ed') || document).querySelectorAll('.rs-b').forEach(function (b) { const k = b.dataset.rs; if (k in on) b.setAttribute('aria-pressed', String(!!on[k])); });
 }
-function rsComando(k) {
-  const cm = document.getElementById('rs-cm'); if (!cm) return;
+function rsComando(k, cm) {
+  cm = cm || rsCm(); if (!cm) return;
   cm.focus();
   try { document.execCommand('defaultParagraphSeparator', false, 'p'); } catch (e) { /* nada */ }
   const ex = function (c, v) { try { document.execCommand(c, false, v); } catch (e) { /* nada */ } };
@@ -11758,7 +11776,7 @@ function rsComando(k) {
     case 'ul': ex('insertUnorderedList'); break;
     case 'clear': ex('removeFormat'); ex('formatBlock', 'p'); ex('justifyLeft'); break;
   }
-  rsSincronizar(); rsEstado();
+  rsUlt = cm; rsSincronizar(); rsEstado();
 }
 function rsMontar() {
   const s = estado.sem, h = document.getElementById('hoja-ficha'); if (!s || !h || !RS_TIPOS[s.tipo] || !estado.sesion) return;
@@ -11784,24 +11802,176 @@ abrirPop = function () { abrirPop_v50(); try { rsMontar(); } catch (e) { console
 document.addEventListener('mousedown', function (e) { if (e.target.closest && e.target.closest('.rs-bar')) e.preventDefault(); });
 document.addEventListener('click', function (e) {
   const b = e.target.closest && e.target.closest('.rs-b'); if (!b) return;
-  e.preventDefault(); rsComando(b.dataset.rs);
+  e.preventDefault(); const ed = b.closest('.rs-ed'); rsComando(b.dataset.rs, ed && ed.querySelector('.rs-cm'));
 });
-document.addEventListener('input', function (e) { if (e.target && e.target.id === 'rs-cm' && !rsRaf) rsRaf = requestAnimationFrame(rsSincronizar); });
+document.addEventListener('input', function (e) { if (e.target && e.target.classList && e.target.classList.contains('rs-cm')) { rsUlt = e.target; if (!rsRaf) rsRaf = requestAnimationFrame(rsSincronizar); } });
 document.addEventListener('selectionchange', function () { rsEstado(); });
 document.addEventListener('paste', function (e) {   // lo pegado entra limpio: sin colores, tamaños ni código
-  const cm = e.target.closest && e.target.closest('#rs-cm'); if (!cm) return;
+  const cm = e.target.closest && e.target.closest('.rs-cm'); if (!cm) return;
   e.preventDefault();
   const d = e.clipboardData || window.clipboardData, h = d && d.getData('text/html'), t = d && d.getData('text/plain') || '';
   try { document.execCommand('insertHTML', false, h ? rsLimpiar(h) : esc(t).replace(/\r?\n/g, '<br>')); } catch (x) { /* nada */ }
-  if (!rsRaf) rsRaf = requestAnimationFrame(rsSincronizar);
+  rsUlt = cm; if (!rsRaf) rsRaf = requestAnimationFrame(rsSincronizar);
 });
-document.addEventListener('keydown', function (e) { if (e.target && e.target.id === 'rs-cm' && e.key === 'Enter') { try { document.execCommand('defaultParagraphSeparator', false, 'p'); } catch (x) { /* nada */ } } });
+document.addEventListener('keydown', function (e) { if (e.target && e.target.classList && e.target.classList.contains('rs-cm') && e.key === 'Enter') { try { document.execCommand('defaultParagraphSeparator', false, 'p'); } catch (x) { /* nada */ } } });
 /* el lápiz y «+ Escribir reseña» de la ficha abren la plantilla, en el cuadro de la reseña */
 document.addEventListener('click', function (e) {
   const a = e.target.closest && e.target.closest('[data-action="mod-resena"]'); if (!a) return;
   const b = fcPorId(a.dataset.id); if (!b || !RS_TIPOS[b.tipo]) return;
   estado.pedirResena = null; estado.rsIr = b.id;
 });
+
+/* =====================================================================
+   v52 · la reseña se escribe ahí mismo, en la ficha
+   - Sin reseña: el título y el editor ya están en "Mi reseña".
+   - Con reseña: el lápiz la vuelve editable en el mismo sitio.
+   - "Guardar reseña" solo sale cuando cambias algo. Mientras escribes,
+     el borrador se guarda solo en este celular (no se pierde).
+   ===================================================================== */
+const rsiClave = id => 'resbor-' + (estado.sesion ? estado.sesion.id : 'anon') + '-' + id;
+const rsiSep = '\u0001';
+function rsiHtmlGuardado(b) { const h = String((b.datos || {}).rhtml || ''), t = fcTxt(b); return h ? (rsLimpiar(h) || rsDePlano(t)) : rsDePlano(t); }
+function rsiLlave(rt, html) { return String(rt || '').trim() + rsiSep + (rsPlano(html).trim() ? html : ''); }
+function rsiBase(b) { return rsiLlave((b.datos || {}).rtit, rsiHtmlGuardado(b)); }
+function rsiBorrador(b) {   // lo que quedó escrito sin guardar (solo vale si la reseña guardada no cambió desde entonces)
+  try {
+    const k = rsiClave(b.id), j = JSON.parse(localStorage.getItem(k) || 'null');
+    if (!j) return null;
+    if (j.base !== rsiBase(b)) { localStorage.removeItem(k); return null; }
+    return { rtit: String(j.rtit || ''), html: rsLimpiar(String(j.html || '')) };
+  } catch (e) { return null; }
+}
+let rsiT = 0;
+function rsiGuardarBor() {
+  clearTimeout(rsiT); rsiT = 0;
+  const I = estado.rsIn, b = I && fcPorId(I.id); if (!b) return;
+  try { if (I.sucio) localStorage.setItem(rsiClave(b.id), JSON.stringify({ base: I.base, rtit: I.rtit, html: I.html, t: Date.now() })); else localStorage.removeItem(rsiClave(b.id)); } catch (e) { /* sin espacio: no pasa nada */ }
+}
+function rsiBarra() {
+  return '<div class="rs-bar" role="toolbar" aria-label="Formato del texto">' + RS_BTN.map(function (b) {
+    return b ? '<button type="button" class="rs-b" tabindex="-1" data-rs="' + b[0] + '" aria-pressed="false" aria-label="' + b[2] + '" title="' + b[2] + '">' + b[1] + '</button>' : '<i class="rs-sep" aria-hidden="true"></i>';
+  }).join('') + '</div>';
+}
+const fcResBloque_v51 = fcResBloque;
+fcResBloque = function (b, dueno) {
+  if (!dueno || !RS_TIPOS[b.tipo] || estado.minis[hjClave('semilla', b.id)]) return fcResBloque_v51(b, dueno);
+  const texto = fcTxt(b), base = rsiBase(b);
+  let I = estado.rsIn && estado.rsIn.id === b.id ? estado.rsIn : null;
+  if (I && I.base && I.base !== base) I = null;                      // la reseña guardada cambió por otro lado: este borrador ya no vale
+  const bor = !I ? rsiBorrador(b) : null;
+  if (texto && !(I && I.edit) && !bor) { estado.rsIn = null; return fcResBloque_v51(b, dueno); }   // con reseña y sin editar: se lee como siempre
+  let rtit, html, rec = false;
+  if (I && I.html != null) { rtit = I.rtit; html = I.html; }
+  else if (bor) { rtit = bor.rtit; html = bor.html; rec = true; }
+  else { rtit = String((b.datos || {}).rtit || ''); html = rsiHtmlGuardado(b); }
+  const sucio = rsiLlave(rtit, html) !== base;
+  estado.rsIn = { id: b.id, base: base, edit: true, rtit: rtit, html: html, sucio: sucio, rec: rec };
+  const plano = rsPlano(html).trim(), n = plano ? plano.split(/\s+/).length : 0;
+  return '<section class="fc-res fc-rsi" aria-label="Mi reseña"><div class="fc-res-h"><h2 class="fc-res-t">Mi reseña</h2></div>' +
+    '<div class="rsi' + (sucio ? ' sucio' : '') + '">' +
+    (rec ? '<p class="ayuda rsi-rec">Recuperé lo que tenías escrito sin guardar.</p>' : '') +
+    '<label class="rs-tl"><span class="fi-l">Título de tu reseña</span><input class="in rs-t rsi-t" type="text" maxlength="100" data-rsit="1" placeholder="Título de la reseña" value="' + esc(rtit) + '" autocomplete="off"></label>' +
+    '<div class="rs-ed">' + rsiBarra() + '<div id="rsi-cm" class="rs-cm' + (plano ? '' : ' vacio') + '" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Escribe tu reseña" data-ph="Lo que te dejó… escribe con calma." spellcheck="true" autocapitalize="sentences">' + (html || '<p><br></p>') + '</div></div>' +
+    '<p class="rs-cnt" aria-live="polite">' + (n ? n + (n === 1 ? ' palabra' : ' palabras') : '') + '</p>' +
+    '<div class="rsi-acc"><button type="button" class="btn prim rsi-g" data-rsi-a="guardar"' + (sucio ? '' : ' hidden') + '>Guardar reseña</button>' +
+    '<button type="button" class="btn rsi-d" data-rsi-a="descartar"' + (sucio ? '' : ' hidden') + '>Descartar</button>' +
+    '<button type="button" class="btn rsi-c" data-rsi-a="cerrar"' + (sucio || !texto ? ' hidden' : '') + '>Cerrar</button></div>' +
+    '</div></section>';
+};
+function rsiPintar(id) {
+  const b = fcPorId(id), sec = document.querySelector('.fc-res'); if (!b || !sec) return;
+  const h = fcResBloque(b, !!estado.sesion); if (!h) return;
+  const t = document.createElement('div'); t.innerHTML = h;
+  sec.replaceWith(t.firstElementChild);
+}
+function rsiFoco(fin) {
+  const cm = document.getElementById('rsi-cm'); if (!cm) return;
+  try {
+    cm.focus({ preventScroll: true });
+    if (fin) { const r = document.createRange(); r.selectNodeContents(cm); r.collapse(false); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+  } catch (e) { /* nada */ }
+}
+function rsiCambio() {
+  const I = estado.rsIn, cm = document.getElementById('rsi-cm'), ti = document.querySelector('.rsi-t'); if (!I || !cm) return;
+  const html = rsLimpiar(cm.innerHTML), plano = rsPlano(html);
+  if ((html.length > RS_MAX_HTML || plano.length > 29000) && !I.aviso) { I.aviso = 1; toast('La reseña ya es muy larga. Recorta un poco para poder guardarla.'); }
+  I.html = html; I.rtit = ti ? ti.value : '';
+  I.sucio = rsiLlave(I.rtit, html) !== I.base;
+  const r = cm.closest('.rsi'); if (!r) return;
+  r.classList.toggle('sucio', I.sucio);
+  const tiene = !!fcTxt(fcPorId(I.id) || {});
+  const g = r.querySelector('[data-rsi-a="guardar"]'), d = r.querySelector('[data-rsi-a="descartar"]'), c = r.querySelector('[data-rsi-a="cerrar"]');
+  if (g) g.hidden = !I.sucio; if (d) d.hidden = !I.sucio; if (c) c.hidden = I.sucio || !tiene;
+  rsContar(cm);
+  clearTimeout(rsiT); rsiT = setTimeout(rsiGuardarBor, 350);
+}
+function rsiEditar(id) {
+  estado.rsIn = { id: id, edit: true };
+  rsiPintar(id);
+  rsiFoco(true);   // enseguida, dentro del toque: así el teclado sí se abre en el celular
+  const sec = document.querySelector('.fc-rsi');
+  setTimeout(function () { if (sec) { try { sec.scrollIntoView({ behavior: reducido() ? 'auto' : 'smooth', block: 'start' }); } catch (e) { /* nada */ } } }, 60);
+}
+async function rsiGuardar() {
+  const I = estado.rsIn, b = I && fcPorId(I.id); if (!b) return;
+  if (!sb || !estado.sesion) { toast('Necesitas iniciar sesión para guardar.'); return; }
+  if (estado.guardando) return;
+  rsiCambio();
+  const html = I.html, plano = rsPlano(html).trim(), rt = String(I.rtit || '').trim().slice(0, 100);
+  if (html.length > RS_MAX_HTML || plano.length > 29000) { toast('La reseña es muy larga. Recorta un poco para poder guardarla.'); return; }
+  const g = document.querySelector('[data-rsi-a="guardar"]'); estado.guardando = true;
+  if (g) { g.disabled = true; g.textContent = 'Guardando…'; }
+  try {
+    const datos = Object.assign({}, b.datos);
+    if (rt) datos.rtit = rt; else delete datos.rtit;
+    if (plano) datos.rhtml = html; else delete datos.rhtml;
+    const r = await sb.from('semillas').update({ contenido: plano, datos: datos }).eq('id', b.id); if (r.error) throw r.error;
+    b.datos = datos; b.contenido = plano; try { Copia.escribir(claveSem(), estado.semillas); } catch (e) { /* nada */ }
+    try { localStorage.removeItem(rsiClave(b.id)); } catch (e) { /* nada */ }
+    clearTimeout(rsiT); estado.rsIn = null;
+    rsiPintar(b.id); toast(plano ? 'Reseña guardada' : 'Reseña quitada');
+  } catch (e) {
+    console.error(e); toast('No se pudo guardar. Tu texto sigue aquí; revisa tu internet e intenta otra vez.');
+  } finally {
+    estado.guardando = false; const g2 = document.querySelector('[data-rsi-a="guardar"]'); if (g2) { g2.disabled = false; g2.textContent = 'Guardar reseña'; }
+  }
+}
+function rsiSalir(id) {   // «Cerrar» o «Descartar»: se quita el borrador y se vuelve a ver la reseña guardada
+  try { localStorage.removeItem(rsiClave(id)); } catch (e) { /* nada */ }
+  clearTimeout(rsiT); estado.rsIn = null; rsiPintar(id);
+}
+document.addEventListener('input', function (e) { if (e.target && e.target.dataset && e.target.dataset.rsit) rsiCambio(); });
+document.addEventListener('click', function (e) {
+  const a = e.target.closest && e.target.closest('[data-rsi-a]'); if (!a || !estado.rsIn) return;
+  e.preventDefault();
+  const k = a.dataset.rsiA, id = estado.rsIn.id;
+  if (k === 'guardar') rsiGuardar();
+  else if (k === 'cerrar') rsiSalir(id);
+  else if (k === 'descartar') {
+    if (a.dataset.seguro) { rsiSalir(id); return; }
+    a.dataset.seguro = '1'; a.textContent = 'Toca otra vez para descartar';
+    setTimeout(function () { if (a.isConnected) { delete a.dataset.seguro; a.textContent = 'Descartar'; } }, 3000);
+  }
+});
+/* el lápiz de «Mi reseña» (y «+ Escribir reseña») edita ahí mismo, sin abrir otra pantalla */
+document.addEventListener('click', function (e) {
+  const a = e.target.closest && e.target.closest('[data-action="mod-resena"]'); if (!a) return;
+  const b = fcPorId(a.dataset.id); if (!b || !RS_TIPOS[b.tipo] || !estado.sesion || estado.minis[hjClave('semilla', b.id)]) return;
+  if (!document.querySelector('.fc-res')) return;
+  e.preventDefault(); e.stopPropagation(); rsiEditar(b.id);
+}, true);
+/* si la ficha se vuelve a dibujar mientras escribes, no te quita el teclado */
+const render_v51 = render;
+render = function () {
+  const f = !!(document.activeElement && document.activeElement.id === 'rsi-cm');
+  const r = render_v51.apply(this, arguments);
+  if (f) setTimeout(function () { rsiFoco(true); }, 40);
+  return r;
+};
+/* el borrador se asegura al salir de la app o de la pantalla */
+document.addEventListener('visibilitychange', function () { if (document.hidden && estado.rsIn && estado.rsIn.sucio) { try { rsiCambio(); } catch (e) { /* nada */ } rsiGuardarBor(); } });
+window.addEventListener('pagehide', function () { if (estado.rsIn && estado.rsIn.sucio) { try { rsiCambio(); } catch (e) { /* nada */ } rsiGuardarBor(); } });
+window.addEventListener('hashchange', function () { if (estado.rsIn && estado.rsIn.sucio) rsiGuardarBor(); });
 
 
 /* =====================================================================
