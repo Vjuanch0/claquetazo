@@ -1,3 +1,18 @@
+NOVEDAD v56 - NADA SE PIERDE (sin SQL)
+- Arreglo importante: Supabase (plan gratis) entrega maximo 1000 filas por consulta y la app no pedia mas.
+  Al pasar de 1000 semillas se quedaban afuera las MAS VIEJAS (por eso desaparecian Taxi Driver y los albumes viejos).
+  Ahora la app las trae todas, de a 1000. Tus datos nunca se borraron.
+- Cuerdas: si hay albumes/canciones de una banda que no tiene su propia semilla, sale un aviso arriba
+  con un boton para crear esas semillas de banda de un toque.
+
+NOVEDAD v55 - Recomendaciones nuevas: secciones que se pliegan, portada y sinopsis (sin SQL, solo subir archivos):
+ - SECCIONES QUE SE PLIEGAN: toca el encabezado de Peliculas, Series, Libros... para plegarlo o abrirlo. Lo plegado muestra miniaturas de portadas. "Plegar todo / Abrir todo" arriba a la derecha. La app recuerda lo que dejaste plegado en ese aparato.
+ - SOLO 3 FILAS A LA VEZ: cada seccion muestra 3 y un boton "Ver las N restantes" (y "Ver menos"). Ya no hay que hacer tanto scroll.
+ - FILAS CON PORTADA Y SINOPSIS: la sinopsis sale en 2 lineas; si es larga aparece "Ver mas" que la agranda y "Ver menos" que la reduce.
+ - AGREGAR (boton "+" naranja arriba a la derecha): escribes el nombre y aparecen candidatos con portada y sinopsis; tocas el correcto y se guarda con su portada, sinopsis y ano. Peliculas y series usan TMDB (necesita tu llave, la misma de siempre); libros usan Open Library (sin llave). Juegos, bandas, canciones y albumes se anotan solo con el nombre (aun no tienen buscador). Si no eliges ninguno, se anota igual sin portada.
+ - La portada se guarda como enlace a la imagen (no se copia a tu Supabase, no gasta espacio). Si TMDB algun dia cambia el enlace, la fila muestra la letra de colores.
+ - Se quitaron el boton flotante "+" y las fichas de "Anotar rapido": ahora todo entra por el "+" de arriba.
+
 NOVEDAD v54 - Tejidos nuevo, Recomendaciones con su propia pestaña, Cuerdas = bandas, canciones favoritas, comentario (sin SQL, solo subir archivos):
  - TEJIDOS: cada tejido es una tarjeta grande con su barra, el numero de semillas, "Ultimo: ... hace N dias" y el promedio ("Prom. 8.1"). Abajo: "Recien tejido" (las 6 ultimas, en una fila que se desliza de lado) y "Lo mejor calificado" (top 5 de Escena, Capitulo, Partida, Paginas y Cuerdas). En tablet y PC las tarjetas se acomodan en varias columnas. Ya no sale la tira de recomendaciones ahi.
  - CUERDAS = BANDAS: el tejido cuenta y lista solo bandas. Los albumes y las canciones siguen dentro de cada banda (en su ficha) y en Ranking. Con "+ Sembrar" en Cuerdas se crea una banda.
