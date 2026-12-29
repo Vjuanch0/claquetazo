@@ -2146,16 +2146,21 @@ a.pcap:hover,a.pcap:focus-visible,button.pcap:hover{border-color:rgba(240,163,94
 .r54-gi{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:color-mix(in srgb,var(--tc) 25%,transparent);color:var(--tc)}
 .r54-gh b{flex:1;font:600 1.1rem var(--display)}
 .r54-gn{min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:var(--tc);color:#05181c;font:700 .8rem/24px var(--ui);text-align:center}
-.r54-r{display:flex;align-items:center;gap:8px;min-height:62px;padding:8px 8px 8px 14px;border-top:1px solid rgba(255,255,255,.07)}
+.r54-r{display:flex;align-items:center;gap:8px;border-top:1px solid rgba(255,255,255,.07)}
 .r54-x{flex:1;min-width:0;display:grid;gap:3px}
 .r54-x strong{font-weight:600;font-size:.95rem;line-height:1.2;overflow-wrap:anywhere}
 .r54-s{display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-size:.76rem;color:var(--ink-dim)}
 .r54-s .t54-av{width:20px;height:20px;font-size:.62rem}
 .r54-pt{opacity:.5}
-.r54-v{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 10px;border-radius:22px;border:1.5px solid var(--lilac);background:transparent;color:#ffc98f;font:600 .82rem var(--ui)}
-.r54-v svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.r54-v:hover,.r54-v:focus-visible{background:rgba(255,154,60,.16)}
-.r54-del{flex:none;width:44px;height:44px;color:var(--ink-faint)}
+.r54-r{min-height:60px;padding:8px 6px 8px 14px;gap:6px}
+.r54-v{flex:none;position:relative;display:inline-flex;align-items:center;height:32px;padding:0 13px;border-radius:16px;border:1px solid rgba(255,255,255,.2);background:transparent;color:var(--ink-dim);font:500 .78rem var(--ui);white-space:nowrap}
+.r54-v::after{content:"";position:absolute;inset:-6px -2px}
+.r54-v svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.r54-v:hover,.r54-v:focus-visible{border-color:rgba(255,255,255,.4);color:var(--ink);background:rgba(255,255,255,.05)}
+.r54-del{position:relative;flex:none;width:34px;height:34px;min-height:0;padding:0;border:0;border-radius:50%;background:transparent;color:var(--ink-faint);display:grid;place-items:center}
+.r54-del::after{content:"";position:absolute;inset:-5px}
+.r54-del .ic{width:16px;height:16px}
+.r54-del:hover,.r54-del:focus-visible{background:rgba(255,255,255,.08);color:var(--ink)}
 .r54-q{display:flex;gap:8px;flex:none}
 .r54-hh{padding-right:6px}
 .r54-in{flex:1;min-width:0;display:flex;align-items:center;gap:12px;color:inherit}
@@ -2199,6 +2204,11 @@ a.r54-in:hover strong{color:var(--lilac)}
 .f54-com{margin:14px 0 4px;padding:12px 16px;border-left:3px solid var(--lilac);border-radius:0 12px 12px 0;background:rgba(255,154,60,.07)}
 .f54-com p{margin:0;font-size:.95rem;line-height:1.5}
 .f54-com .f54-ey{margin-bottom:4px;font:600 .64rem var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint)}
+
+.r54-tag{display:flex;width:fit-content;max-width:calc(100% - 24px);align-items:center;gap:7px;margin:10px 12px;padding:6px 12px 6px 9px;border-radius:14px;background:rgba(255,154,60,.12);border:1px solid rgba(255,154,60,.28);color:var(--ink);font-size:.8rem}
+.r54-tag svg{width:15px;height:15px;fill:none;stroke:#ffb25e;stroke-width:2;stroke-linejoin:round;flex:none}
+.mo-rec{display:inline-block;margin:6px 0 4px;padding:5px 12px;border-radius:14px;background:rgba(255,154,60,.12);border:1px solid rgba(255,154,60,.28);color:var(--ink);font-size:.8rem}
+.mo-rec b{color:#ffb25e}
 </style>
 </head>
 <body>
@@ -12500,14 +12510,14 @@ document.addEventListener('change', function (e) {
 
 /* ---------- Recomendaciones: sección propia, agrupada por formato ---------- */
 const R54_GRUPOS = [['pelicula', 'Películas'], ['serie', 'Series'], ['juego', 'Juegos'], ['libro', 'Libros'], ['banda', 'Bandas'], ['album', 'Álbumes'], ['cancion', 'Canciones']];
-const R54_VERBO = { pelicula: 'Visto', serie: 'Visto', juego: 'Jugado', libro: 'Leído', banda: 'Escuchado', album: 'Escuchado', cancion: 'Escuchado' };
+const R54_VERBO = { pelicula: 'Ya la vi', serie: 'Ya la vi', juego: 'Ya lo jugué', libro: 'Ya lo leí', banda: 'Ya la escuché', album: 'Ya lo escuché', cancion: 'Ya la escuché' };
 const R54_BOOK = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10a1 1 0 011 1v15l-6-4-6 4V5a1 1 0 011-1z"/></svg>';
 function r54Fila(s) {
-  const d = s.datos || {}, fm = recFmt(s), c = recFmtColor(fm), v = R54_VERBO[fm] || 'Visto';
+  const d = s.datos || {}, fm = recFmt(s), c = recFmtColor(fm), v = R54_VERBO[fm] || 'Ya lo vi';
   const sub = '<span class="r54-s">' + (d.quien ? t54Av(d.quien, 20) + '<span>' + esc(d.quien) + '</span>' : '<span>Sin nombre</span>') + '<span class="r54-pt">·</span><span>' + esc(hace(s.creado)) + '</span>' + (d.banda ? '<span class="r54-pt">·</span><span>' + esc(d.banda) + '</span>' : '') + '</span>';
   const fin = estado.recQ === s.id
     ? '<span class="r54-q"><button type="button" class="btn peligro" data-action="rec-borrar-si" data-id="' + s.id + '">Quitar</button><button type="button" class="btn" data-action="rec-borrar-no">No</button></span>'
-    : '<button type="button" class="r54-v" data-action="rec-check" data-id="' + s.id + '" aria-label="Marcar como ' + v.toLowerCase() + ': ' + esc(s.titulo) + '">' + ICO_CHECK + '<span>' + v + '</span></button>' +
+    : '<button type="button" class="r54-v" data-action="rec-check" data-id="' + s.id + '" aria-label="' + v + ': ' + esc(s.titulo) + '"><span>' + v + '</span></button>' +
       '<button type="button" class="ib r54-del" data-action="rec-borrar" data-id="' + s.id + '" aria-label="Quitar «' + esc(s.titulo) + '» de la lista">' + ICO_X + '</button>';
   return '<div class="r54-r" style="--tc:' + c + '"><span class="r54-x"><strong>' + esc(s.titulo) + '</strong>' + sub + '</span>' + fin + '</div>';
 }
@@ -12535,7 +12545,7 @@ function vistaRecs() {
   if (estado.cargando && !estado.semillas.length) cuerpo = '<div class="vacio-box"><strong>Cargando…</strong></div>';
   else if (tab === 'pend') {
     const gs = R54_GRUPOS.map(function (g) { const l = p.filter(function (s) { return recFmt(s) === g[0]; }); return l.length ? r54Grupo(g[0], g[1], l) : ''; }).join('');
-    cuerpo = p.length ? '<p class="r54-nota">Toca <b>Visto, Jugado, Leído o Escuchado</b> cuando la termines: se abre la semilla ya llenita para calificarla y pasa a su tejido.</p><div class="r54-gs">' + gs + '</div>'
+    cuerpo = p.length ? '<p class="r54-nota">Cuando ya la hayas visto, jugado, leído o escuchado, toca <b>«Ya la vi»</b> (o el que corresponda): se abre la semilla ya llenita para calificarla y pasa a su tejido.</p><div class="r54-gs">' + gs + '</div>'
       : '<div class="vacio-box"><strong>No tienes nada pendiente.</strong><span>Cuando alguien te recomiende algo, toca «+ Me recomendaron» y queda aquí.</span></div>';
   } else {
     cuerpo = h.length ? '<div class="r54-g r54-gh2" style="--tc:' + REC_COLOR + '">' + h.map(r54Hecha).join('') + '</div>' : '<div class="vacio-box"><strong>Todavía no has marcado ninguna.</strong><span>Las que vayas terminando aparecen aquí con la fecha.</span></div>';
@@ -12616,13 +12626,26 @@ document.addEventListener('input', function (e) {
   s.datos.comentario = t.value.slice(0, R54_COM_MAX); cmAuto(t); marcarSem();
 });
 const abrirPop_v53 = abrirPop;
-abrirPop = function () { abrirPop_v53(); try { cmMontar(); rsPlegar(); } catch (e) { console.error('Comentario:', e); } };
+abrirPop = function () {
+  abrirPop_v53();
+  try { cmMontar(); rsPlegar(); } catch (e) { console.error('Comentario:', e); }
+  try {   // viene de «Visto / Jugado / Leído»: busca solo el título para traer portada y datos (tú eliges el correcto)
+    const s = estado.sem;
+    if (s && !s.base && s.datos && s.datos.recid && !s.r54buscado && !s.tsOff && tsOk(s) && String(s.titulo || '').trim().length >= 2 && document.getElementById('ts')) { s.r54buscado = true; tsBuscar(); }
+  } catch (e) { console.error('Búsqueda automática:', e); }
+};
 /* en la ficha, el comentario sale debajo de lo de arriba */
 const fcHeroHTML_v53 = fcHeroHTML;
 fcHeroHTML = function (b, t, tj, dueno) {
   const h = fcHeroHTML_v53(b, t, tj, dueno), c = String((b.datos || {}).comentario || '').trim();
   return c ? h + '<blockquote class="f54-com"><p class="f54-ey">Mi comentario</p><p>' + esc(c).replace(/\n/g, '<br>') + '</p></blockquote>' : h;
 };
+
+/* ---- v54: etiqueta clara «Recomendada por …» en la edición ---- */
+function recNotaHTML(s) {
+  const d = (s && s.datos) || {}; if (!d.recid) return '';
+  return '<p class="pop-rec r54-tag">' + R54_BOOK + '<span>Recomendada' + (d.recpor ? ' por <b>' + esc(d.recpor) + '</b>' : ' · de tu lista de recomendaciones') + (d.recdia ? ' · ' + esc(fechaFicha(d.recdia)) : '') + '</span></p>';
+}
 
 
 /* =====================================================================
