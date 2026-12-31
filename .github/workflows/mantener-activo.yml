@@ -1,0 +1,23 @@
+# Mantiene despierto tu proyecto de Supabase (el plan gratis se pausa tras ~7 dias sin uso).
+# Cada 3 dias hace una consulta de lectura minima. No usa claves secretas: lee del index.html
+# la direccion y la llave PUBLICA que la app ya usa.
+name: Mantener Supabase despierto
+on:
+  schedule:
+    - cron: '23 14 */3 * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tocar la base de datos
+        run: |
+          URL=$(grep -oE "https://[a-z0-9]+\.supabase\.co" index.html | head -1)
+          KEY=$(grep -oE "sb_publishable_[A-Za-z0-9_-]+" index.html | head -1)
+          echo "Proyecto: $URL"
+          CODE=$(curl -s -o /dev/null -w "%{http_code}" "$URL/rest/v1/semillas?select=id&limit=1" -H "apikey: $KEY" -H "Authorization: Bearer $KEY")
+          echo "Respuesta: $CODE"
+          test "$CODE" = "200"

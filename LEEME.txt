@@ -1,3 +1,17 @@
+NOVEDAD v57 (sin SQL)
+- Albumes sin canciones: traer discografia ya NO trae canciones (se quito la casilla). Las canciones las agregas tu a mano.
+  Para limpiar lo que ya tienes: en la banda (o el album), menu de los tres puntos -> "Quitar canciones sin calificar".
+  Solo quita las que no tienen nota, comentario ni resena; antes pregunta.
+- Menu de abajo: Recomendaciones ya no muestra el numero.
+- Ranking nuevo: los tipos son botones que se deslizan, buscador arriba, orden en botones y los filtros viven detras del
+  boton "Filtros" (hoja desde abajo con botones grandes, sugerencias al escribir y "Ver N resultados"). Lo mismo en cada tejido.
+- Ajustes: arriba tu cuenta y "Copia de tus datos" (descarga TODO, avisa hace cuantos dias fue la ultima); el SQL quedo
+  guardado en "Configuracion avanzada".
+- Inicio: "Otras cosas para sembrar" muestra 4 y "Ver N mas". Tejidos en PC: grupos en dos columnas.
+- Recomendaciones: "Pegar varias de una vez" (una por linea, busca portada y sinopsis de cada una).
+- Anti-pausa de Supabase (opcional): carpeta .github/workflows/mantener-activo.yml. Cada 3 dias toca la base de datos.
+  Al subir el zip con GitHub Desktop debe subirse esa carpeta tambien. Luego, en GitHub: Actions -> habilitar -> correr una vez a mano.
+
 NOVEDAD v56 - NADA SE PIERDE (sin SQL)
 - Arreglo importante: Supabase (plan gratis) entrega maximo 1000 filas por consulta y la app no pedia mas.
   Al pasar de 1000 semillas se quedaban afuera las MAS VIEJAS (por eso desaparecian Taxi Driver y los albumes viejos).
