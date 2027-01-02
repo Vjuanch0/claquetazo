@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#05181c">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="manifest" href="manifest.webmanifest?v=61">
-<link rel="icon" href="favicon.svg?v=61" type="image/svg+xml">
-<link rel="icon" href="favicon.ico?v=61" sizes="48x48">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=61">
+<link rel="manifest" href="manifest.webmanifest?v=62">
+<link rel="icon" href="favicon.svg?v=62" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=62" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=62">
 <style>:root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}img{max-width:100%}</style>
 <title>Aluna</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -2635,6 +2635,66 @@ body.r60-on .nav-i[aria-current="page"]{background:rgba(176,140,255,.16);color:#
 .r61-toast .tt2{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .r61-toast button{position:relative;height:30px;padding:0 10px;border:0;border-radius:8px;background:none;font:700 .82rem var(--ui);color:#ff9a86}
 .r61-toast button::after{content:"";position:absolute;inset:-6px -2px}
+/* --- v62: póster que abre la sinopsis + comparar deslizando + barra de persona --- */
+.r61-r{padding:4px 6px 4px 4px;gap:11px;cursor:default}
+.r62-pb0{position:relative;flex:none;border:0;background:none;padding:0;border-radius:7px}
+.r62-pb0::after{content:"";position:absolute;inset:-6px -4px}
+.r62-i{position:absolute;right:-5px;bottom:-5px;width:17px;height:17px;border-radius:50%;display:grid;place-items:center;font:700 10px/1 var(--display);color:#1a1030;background:#cdb6ff;border:2px solid #17112a;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.r61-rm{flex:1;min-width:0;align-self:stretch;display:flex;align-items:center;gap:10px;border:0;background:none;padding:0;color:inherit;text-align:left}
+.r61-r:hover{background:none}
+.r61-r:has(.r61-rm:hover){background:rgba(176,140,255,.08)}
+.r61-ql{margin-bottom:7px;font:700 .62rem var(--ui);letter-spacing:.13em;text-transform:uppercase;color:#8d83a8}
+.r62-bar{display:flex;align-items:center;gap:8px;padding-top:6px}
+.r62-bk{display:flex;align-items:center;gap:3px;height:34px;padding:0 12px 0 6px;border:0;border-radius:99px;background:rgba(255,255,255,.07);font:600 .8rem var(--ui);color:#d9d1ea}
+.r62-bk .r61-i{transform:rotate(180deg);width:15px;height:15px}
+.r62-pos{flex:1;text-align:right;font:600 .78rem var(--ui);color:#b7aed0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r62-th{display:flex;gap:10px;padding:12px 2px 6px;overflow-x:auto;scrollbar-width:none}
+.r62-th::-webkit-scrollbar{display:none}
+.r62-t{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;border:0;background:none;padding:0;color:inherit}
+.r62-t .r55-po{border:2px solid transparent;opacity:.55;transition:.18s}
+.r62-t.on .r55-po{opacity:1;border-color:#b08cff;box-shadow:0 0 0 3px rgba(176,140,255,.25),0 6px 16px rgba(0,0,0,.45)}
+.r62-t .yy{font:600 .68rem var(--ui);color:#9a90b4;max-width:56px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.r62-t.on .yy{color:#fff}
+.r62-cm{position:relative;display:flex;gap:12px;margin-top:8px;padding:12px;border-radius:16px;background:rgba(176,140,255,.08);border:1px solid rgba(176,140,255,.3);animation:r62-in .2s}
+@keyframes r62-in{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.r62-cm{animation:none}}
+.r62-ci{flex:1;min-width:0}
+.r62-ti{margin:0 0 4px;font:600 1.12rem/1.2 var(--display);color:#fff}
+.r62-sy{margin:10px 0 0;font-size:.85rem;line-height:1.5;color:#d9d1ea}
+.r62-en{color:#9a90b4;font-size:.76rem}
+.r62-nosin{color:#9a90b4}
+.r62-cg{display:flex;align-items:center;gap:8px;color:#9a90b4}
+.r62-nv{position:absolute;top:50%;width:32px;height:32px;margin-top:-16px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(190,160,255,.4);background:rgba(13,10,22,.88);color:#d9d1ea;z-index:2;padding:0}
+.r62-nv::after{content:"";position:absolute;inset:-6px}
+.r62-nv.l{left:-8px}.r62-nv.r{right:-8px}
+.r62-nv.l .r61-i{transform:rotate(180deg)}
+.r62-nv .r61-i{width:15px;height:15px}
+.r62-nv:disabled{opacity:.22;pointer-events:none}
+.r62-low{margin-top:14px}
+.r62-px{display:flex;align-items:center;gap:8px;height:44px;padding:0 6px 0 11px;border-radius:11px;background:rgba(255,255,255,.05);border:1.5px solid rgba(190,160,255,.3);color:#8d83a8;transition:.18s}
+.r62-px.f{border-color:#b08cff;box-shadow:0 0 0 3px rgba(176,140,255,.14);color:#b08cff}
+.r62-px.has{border-color:rgba(176,140,255,.55);background:rgba(176,140,255,.1)}
+.r62-px input{flex:1;min-width:0;height:42px;min-height:0;padding:0;border:0;outline:0;background:none;box-shadow:none;font-size:1rem;color:#fff}
+.r62-px input::placeholder{color:#8d83a8}
+.r62-ch{display:flex;align-items:center;gap:8px;flex:1;min-width:0;font:600 .92rem var(--ui);color:#fff}
+.r62-ch .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.r62-x{position:relative;flex:none;width:28px;height:28px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(255,255,255,.08);color:#cfc6e6}
+.r62-x::after{content:"";position:absolute;inset:-8px}
+.r62-x .r61-i{width:13px;height:13px}
+.r62-sug{margin-top:6px;border-radius:12px;background:#221a3b;border:1px solid rgba(190,160,255,.35);box-shadow:0 10px 28px rgba(0,0,0,.5);overflow:hidden}
+.r62-sg{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 10px;border:0;border-bottom:1px solid rgba(255,255,255,.06);background:none;color:inherit;text-align:left}
+.r62-sg:last-child{border-bottom:0}
+.r62-sg:hover{background:rgba(176,140,255,.1)}
+.r62-sg .sn{flex:1;min-width:0;font:600 .92rem var(--ui);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.r62-sg .sc{font-size:.72rem;color:#9a90b4}
+.r62-sg.nw .sn{color:#d3c0ff}
+.r62-pl{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1.5px dashed rgba(190,160,255,.6);color:#c5aeff;font-size:1rem}
+.r62-qk{display:flex;align-items:center;gap:6px;margin-top:9px;overflow-x:auto;scrollbar-width:none}
+.r62-qk::-webkit-scrollbar{display:none}
+.r62-qkl{flex:none;font-size:.7rem;color:#8d83a8;margin-right:2px}
+.r62-qc{flex:none;display:flex;align-items:center;gap:5px;min-height:30px;padding:2px 11px 2px 3px;border-radius:99px;border:1px solid rgba(255,255,255,.14);background:none;font:500 .78rem var(--ui);color:#d9d1ea}
+.r62-gow{margin-top:12px}
+.r62-gow:empty{display:none}
 
 </style>
 </head>
@@ -14462,11 +14522,10 @@ render = function (c) {
 };
 
 /* =====================================================================
-   v61 · Agregar recomendación en 2 pasos (búsqueda unificada) + personas nuevas
-   Paso 1: escribes lo que te recomendaron y la app dice si es peli, serie, juego, libro o música.
-   Paso 2: eliges quién te la recomendó (o una persona nueva) y anotas.
+   v62 · Tocar el póster abre la sinopsis (vista «comparar deslizando») + «quién te la recomendó» con autocompletado
+   Sin paso 2: todo en la misma hoja. Búsqueda, anotar y deshacer vienen de la v61.
    ===================================================================== */
-const R61 = { paso: 1, q: '', l: [], est: 'idle', av: [], sel: null, quien: '', form: false, nn: '', nh: 330, manual: false, fm: 'pelicula', banda: '', seq: 0, tm: 0, cache: {}, ult: null, tt: 0 };
+const R61 = { paso: 1, cmp: false, cmpL: [], cmpI: 0, man: false, pick: '', pq: '', pf: false, q: '', l: [], est: 'idle', av: [], sel: null, quien: '', form: false, nn: '', nh: 330, manual: false, fm: 'pelicula', banda: '', seq: 0, tm: 0, cache: {}, ult: null, tt: 0 };
 const R61_HUES = [330, 150, 210, 40, 270, 190];
 const R61_GENTE = 'aluna_r61_gente';
 const R61_IC = {
@@ -14554,14 +14613,15 @@ async function r61Buscar() {
   if (l.length || !av.length) R61.cache[k] = { l: l, av: av };
   r61Cuerpo();
 }
-/* ---------- piezas de pantalla ---------- */
+/* ---------- v62: resultados con póster que abre la sinopsis ---------- */
 function r61Fila(it, i) {
   const rep = r61Repe(it), cal = !rep && r61Calif(it), col = recFmtColor(it.fm);
   const dato = [it.ano, it.fm === 'banda' ? '' : it.extra].filter(Boolean).join(' · ');
   const marca = rep ? '<span class="r61-m dup">Ya la tienes · ' + esc(r61Hace(rep.creado)) + '</span>' : (cal ? '<span class="r61-m cal">Ya la calificaste · ' + esc(Number(cal.nota).toFixed(1).replace(/\.0$/, '')) + '</span>' : '');
-  return '<button type="button" class="r61-r' + (rep ? ' off' : '') + '" data-r61="pick" data-i="' + i + '"' + (rep ? ' aria-disabled="true"' : '') + ' style="--tc:' + col + '">' + r55Po(it.titulo, it.portada, it.fm, 40, 58) +
-    '<span class="r61-b"><span class="r61-t">' + esc(it.titulo) + '</span><span class="r61-s"><i class="r61-d"></i>' + esc(recFmtNombre(it.fm)) + (dato ? ' · ' + esc(dato) : '') + '</span>' + marca + '</span>' + (rep ? '' : R61_IC.chev) + '</button>';
+  return '<div class="r61-r' + (rep ? ' off' : '') + '" style="--tc:' + col + '"><button type="button" class="r62-pb0" data-r62="ver" data-i="' + i + '" aria-label="Ver la sinopsis de ' + esc(it.titulo) + '">' + r55Po(it.titulo, it.portada, it.fm, 40, 58) + '<span class="r62-i" aria-hidden="true">i</span></button>' +
+    '<button type="button" class="r61-rm" data-r62="ver" data-i="' + i + '"><span class="r61-b"><span class="r61-t">' + esc(it.titulo) + '</span><span class="r61-s"><i class="r61-d"></i>' + esc(recFmtNombre(it.fm)) + (dato ? ' · ' + esc(dato) : '') + '</span>' + marca + '</span></button></div>';
 }
+
 function r61Recientes() {
   const l = estado.semillas.filter(esRec).sort(function (a, b) { return (b.creado || 0) - (a.creado || 0); }).slice(0, 5);
   if (!l.length) return '';
@@ -14610,57 +14670,122 @@ function r61ManualHTML() {
     '<button type="button" class="r61-go" data-r61="seguir">Seguir</button>';
 }
 function r61Cuerpo() { const c = document.getElementById('r61-cuerpo'); if (c) c.innerHTML = r61CuerpoHTML(); }
-/* ---------- paso 2 ---------- */
-function r61Nombre() {   // ¿quién está elegido? (nombre tal cual)
-  return R61.quien;
+
+/* ---------- vista comparar ---------- */
+function r62Item() { return R61.cmpL[R61.cmpI] || null; }
+function r62SinHTML(it) {
+  if (it.sinopsis) return esc(it.sinopsis) + (it.sinEn ? ' <em class="r62-en">(en inglés)</em>' : '');
+  if (it.cargando) return '<span class="r62-cg"><span class="r61-pt"></span>Buscando la sinopsis…</span>';
+  return '<span class="r62-nosin">Sin sinopsis disponible. Te quedan el año y los datos de arriba para reconocerla.</span>';
 }
-function r61Paso2() {
-  const it = R61.sel, gente = r61Gente(), sel = norm(R61.quien);
-  let h = '<div class="r61-card" style="--tc:' + recFmtColor(it.fm) + '">' + r55Po(it.titulo, it.portada, it.fm, 46, 66) +
-    '<span class="r61-b"><span class="r61-t">' + esc(it.titulo) + '</span><span class="r61-s"><i class="r61-d"></i>' + esc(recFmtNombre(it.fm)) + (it.ano ? ' · ' + esc(it.ano) : '') + '</span></span>' +
-    '<button type="button" class="r61-cam" data-r61="cambiar">Cambiar</button></div>';
-  h += '<div class="r61-pr2" role="radiogroup" aria-label="Quién te la recomendó">' +
-    '<button type="button" class="r61-pn" data-r61="nueva" aria-expanded="' + R61.form + '"><span class="r61-pc">' + R61_IC.mas + '</span><span class="r61-pnm">Persona nueva</span></button>';
-  if (R61.form) {
-    h += '<div class="r61-nf2"><span class="r61-ft">PERSONA NUEVA</span><div class="r61-fr"><span id="r61-pv">' + r61Av(R61.nn, R61.nh, 40) + '</span><input id="r61-nn" class="r61-in" maxlength="40" autocomplete="off" placeholder="¿Cómo se llama?" value="' + esc(R61.nn) + '"></div>' +
-      '<div class="r61-cols" role="radiogroup" aria-label="Color">' + R61_HUES.map(function (x) { return '<button type="button" class="r61-col" role="radio" aria-checked="' + (x === R61.nh) + '" data-r61="col" data-h="' + x + '" style="--h:' + x + '" aria-label="Color"></button>'; }).join('') + '</div>' +
-      '<p class="r61-dup" id="r61-dup" hidden>Ya tienes a alguien con ese nombre</p>' +
-      '<div class="r61-fb"><button type="button" class="r61-sec" data-r61="nn-cancel">Cancelar</button><button type="button" class="r61-go r61-go2" id="r61-nn-ok" data-r61="nn-ok" disabled>Guardar y elegir</button></div></div>';
+async function r62Carga(it) {
+  if (!it || it.sinopsis || it.cargado) return;
+  it.cargado = true; it.cargando = true;
+  try {
+    if (it.rawg && it.fm === 'juego') await k58DetalleJuego(it);
+    if (!it.sinopsis && it.tmdb) {
+      const m = await btTmdb((it.tmdb === 'serie' ? '/tv/' : '/movie/') + it.id, { language: 'en-US' });
+      const sy = String((m && m.overview) || '').trim(); if (sy) { it.sinopsis = sy; it.sinEn = true; }
+    }
+  } catch (e) { /* se queda sin sinopsis */ }
+  it.cargando = false;
+  const el = document.getElementById('r62-sy'); if (el && r62Item() === it) el.innerHTML = r62SinHTML(it);
+}
+function r62PbHTML() {
+  const a = R61.pick ? { n: R61.pick, h: (r61Gente().filter(function (p) { return p.k === norm(R61.pick); })[0] || {}).h } : null;
+  return '<div class="r62-pb"><div class="r61-ql">¿Quién te la recomendó?</div><div class="r62-px' + (R61.pf ? ' f' : '') + (a ? ' has' : '') + '" id="r62-px">' + r62PxHTML() + '</div><div id="r62-sug">' + r62SugHTML() + '</div></div><div id="r62-go" class="r62-gow">' + r62GoHTML() + '</div>';
+}
+function r62PxHTML() {
+  if (R61.pick) {
+    const g = r61Gente().filter(function (p) { return p.k === norm(R61.pick); })[0];
+    return '<span class="r62-ch">' + r61Av(R61.pick, g ? g.h : null, 24) + '<span class="n">' + esc(R61.pick) + '</span></span><button type="button" class="r62-x" data-r62="quitar" aria-label="Quitar a ' + esc(R61.pick) + '">' + R61_IC.x + '</button>';
   }
-  h += gente.map(function (p) {
-    const on = p.k === sel;
-    return '<button type="button" class="r61-p" role="radio" aria-checked="' + on + '" data-r61="persona" data-n="' + esc(p.n) + '">' + r61Av(p.n, p.h, 34) + '<span class="r61-pnm">' + esc(p.n) + '<small>' + (p.c === 1 ? '1 recomendación' : p.c + ' recomendaciones') + '</small></span><span class="r61-rd">' + R61_IC.ok + '</span></button>';
-  }).join('') + '</div>';
-  h += '<button type="button" class="r61-go" id="r61-anotar" data-r61="anotar"' + (R61.form ? ' disabled' : '') + '>' + r61TxtAnotar() + '</button>';
-  return h + r61Recientes();
+  return '<svg class="r61-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg><input id="r62-q" type="text" enterkeyhint="done" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="60" placeholder="Escribe un nombre…" value="' + esc(R61.pq) + '" aria-label="Quién te la recomendó">';
 }
-function r61TxtAnotar() { return R61.quien ? 'Anotar · de ' + esc(R61.quien.length > 22 ? R61.quien.slice(0, 21) + '…' : R61.quien) : 'Anotar'; }
+function r62Lista() {   // personas que coinciden con lo escrito
+  const nq = norm(R61.pq).trim(), todas = r61Gente();
+  const l = nq ? todas.filter(function (p) { return p.k.indexOf(nq) >= 0; }) : todas;
+  return { l: l.slice(0, 4), crear: !!nq && !todas.some(function (p) { return p.k === nq; }), todas: todas };
+}
+function r62SugHTML() {
+  if (R61.pick) return '';
+  const L = r62Lista();
+  if (R61.pf && (L.l.length || L.crear)) {
+    return '<div class="r62-sug" role="listbox">' + L.l.map(function (p) {
+      return '<button type="button" class="r62-sg" role="option" data-r62="persona" data-n="' + esc(p.n) + '">' + r61Av(p.n, p.h, 28) + '<span class="sn">' + esc(p.n) + '</span><span class="sc">' + (p.c === 1 ? '1 recomendación' : p.c + ' recomendaciones') + '</span></button>';
+    }).join('') + (L.crear ? '<button type="button" class="r62-sg nw" data-r62="crear"><span class="r62-pl">+</span><span class="sn">Crear «' + esc(r61Cap(R61.pq)) + '»</span></button>' : '') + '</div>';
+  }
+  if (!R61.pf && L.todas.length) {
+    const q = L.todas.slice().sort(function (a, b) { return b.u - a.u || b.c - a.c; }).slice(0, 3);
+    return '<div class="r62-qk"><span class="r62-qkl">Recientes</span>' + q.map(function (p) { return '<button type="button" class="r62-qc" data-r62="persona" data-n="' + esc(p.n) + '">' + r61Av(p.n, p.h, 20) + esc(p.n) + '</button>'; }).join('') + '</div>';
+  }
+  return '';
+}
+function r62GoHTML() {
+  const it = r62Item(); if (!it) return '';
+  const rep = r61Repe(it), L = r62Lista();
+  if (R61.pf && !R61.pick && (L.l.length || L.crear)) return '';   // mientras eliges de la lista, el botón espera
+  const t = rep ? 'Ya la tienes' : (R61.pick ? 'Anotar · de ' + esc(R61.pick.length > 22 ? R61.pick.slice(0, 21) + '…' : R61.pick) : 'Anotar');
+  return '<button type="button" class="r61-go" id="r61-anotar" data-r62="anotar"' + (rep ? ' disabled' : '') + '>' + t + '</button>';
+}
+function r62Refrescar() {   // solo la parte de abajo: el cursor no se mueve del campo
+  const s = document.getElementById('r62-sug'), g = document.getElementById('r62-go'), p = document.getElementById('r62-px');
+  if (s) s.innerHTML = r62SugHTML(); if (g) g.innerHTML = r62GoHTML();
+  if (p) p.classList.toggle('f', !!R61.pf);
+}
+function r62Comparar() {
+  const it = r62Item(), L = R61.cmpL, n = L.length, i = R61.cmpI, rep = r61Repe(it), col = recFmtColor(it.fm);
+  const dato = [it.extra, it.ano].filter(Boolean).join(' · ');
+  const thumbs = n > 1 ? '<div class="r62-th" id="r62-th">' + L.map(function (x, j) {
+    return '<button type="button" class="r62-t' + (j === i ? ' on' : '') + '" data-r62="ir" data-i="' + j + '" aria-label="Ver ' + esc(x.titulo) + (x.ano ? ' ' + esc(x.ano) : '') + '" aria-pressed="' + (j === i) + '" style="--tc:' + recFmtColor(x.fm) + '">' + r55Po(x.titulo, x.portada, x.fm, 54, 80) + '<span class="yy">' + esc(x.ano || recFmtNombre(x.fm)) + '</span></button>';
+  }).join('') + '</div>' : '';
+  return '<div class="r62-bar"><button type="button" class="r62-bk" data-r62="lista">' + R61_IC.chev + (R61.man ? 'Volver' : 'Resultados') + '</button>' + (n > 1 ? '<span class="r62-pos">«' + esc(R61.q.trim().length > 18 ? R61.q.trim().slice(0, 17) + '…' : R61.q.trim()) + '» · ' + (i + 1) + ' de ' + n + '</span>' : '') + '</div>' + thumbs +
+    '<div class="r62-cm" id="r62-cm" style="--tc:' + col + '">' + (n > 1 ? '<button type="button" class="r62-nv l" data-r62="ant" aria-label="Anterior"' + (i === 0 ? ' disabled' : '') + '>' + R61_IC.chev + '</button><button type="button" class="r62-nv r" data-r62="sig" aria-label="Siguiente"' + (i === n - 1 ? ' disabled' : '') + '>' + R61_IC.chev + '</button>' : '') +
+    r55Po(it.titulo, it.portada, it.fm, 92, 136) + '<div class="r62-ci"><h3 class="r62-ti">' + esc(it.titulo) + '</h3><div class="r61-s"><i class="r61-d"></i>' + esc(recFmtNombre(it.fm)) + (dato ? ' · ' + esc(dato) : '') + '</div>' +
+    (rep ? '<div class="r61-m dup">Ya la tienes · ' + esc(r61Hace(rep.creado)) + '</div>' : '') + '<p class="r62-sy" id="r62-sy">' + r62SinHTML(it) + '</p></div></div>' +
+    '<div class="r62-low">' + r62PbHTML() + '</div>' + r61Recientes();
+}
+function r62Pintar(foco) {
+  const c = document.getElementById('r61-cuerpo'); if (!c) return;
+  c.innerHTML = r62Comparar(); r62Carga(r62Item());
+  const on = c.querySelector('.r62-t.on'); if (on && on.scrollIntoView) { try { on.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) { /* nada */ } }
+  if (foco) c.scrollTop = 0;
+}
+function r62Ver(lista, i, man) {
+  R61.cmpL = lista; R61.cmpI = i; R61.man = !!man; R61.cmp = true; R61.pf = false;
+  const x = document.getElementById('r61-q'); if (x) x.blur();
+  r61Pintar(false); r62Carga(r62Item());
+}
+function r62Ir(j) { if (j < 0 || j >= R61.cmpL.length) return; R61.cmpI = j; R61.pq = ''; R61.pf = false; r62Pintar(false); }
+/* ---------- pantalla ---------- */
 function r61Raiz() {
-  const p2 = R61.paso === 2;
-  return '<div class="hoja-c r61" role="document"><header class="r61-hd"><div><p class="r61-st">Paso ' + R61.paso + ' de 2</p><h2 class="r61-ti">' + (p2 ? '¿Quién te la recomendó?' : '¿Qué te recomendaron?') + '</h2></div><button type="button" class="r61-x" data-r61="cerrar" aria-label="Cerrar">' + R61_IC.x + '</button></header>' +
-    (p2 ? '' : '<div class="r61-sbw"><label class="r61-sb">' + R61_IC.lupa + '<input id="r61-q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="sentences" spellcheck="false" maxlength="120" placeholder="Mario Kart, Dune, Radiohead…" value="' + esc(R61.q) + '" aria-label="Qué te recomendaron"><button type="button" class="r61-cl" data-r61="limpiar" aria-label="Borrar" ' + (R61.q ? '' : 'hidden') + '>' + R61_IC.x + '</button></label></div>') +
-    '<div class="r61-cu" id="r61-cuerpo">' + (p2 ? r61Paso2() : r61CuerpoHTML()) + '</div></div>';
+  const c = R61.cmp;
+  return '<div class="hoja-c r61" role="document"><header class="r61-hd"><div><h2 class="r61-ti">¿Qué te recomendaron?</h2></div><button type="button" class="r61-x" data-r61="cerrar" aria-label="Cerrar">' + R61_IC.x + '</button></header>' +
+    (c ? '' : '<div class="r61-sbw"><label class="r61-sb">' + R61_IC.lupa + '<input id="r61-q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="sentences" spellcheck="false" maxlength="120" placeholder="Mario Kart, Dune, Radiohead…" value="' + esc(R61.q) + '" aria-label="Qué te recomendaron"><button type="button" class="r61-cl" data-r61="limpiar" aria-label="Borrar" ' + (R61.q ? '' : 'hidden') + '>' + R61_IC.x + '</button></label></div>') +
+    '<div class="r61-cu" id="r61-cuerpo">' + (c ? r62Comparar() : r61CuerpoHTML()) + '</div></div>';
 }
 function r61Pintar(foco) {
   const h = document.getElementById('hoja-rec'); if (!h) return;
   h.innerHTML = r61Raiz();
+  if (R61.cmp) { const c = document.getElementById('r61-cuerpo'); if (c) c.scrollTop = 0; const on = h.querySelector('.r62-t.on'); if (on && on.scrollIntoView) { try { on.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) { /* nada */ } } }
   if (foco) { const x = document.getElementById('r61-q'); if (x) { try { x.focus({ preventScroll: true }); } catch (e) { /* nada */ } } }
 }
 function r61Abrir() {
   clearTimeout(R61.tm);
-  R61.paso = 1; R61.q = ''; R61.l = []; R61.est = 'idle'; R61.av = []; R61.sel = null; R61.quien = r61Ultimo(); R61.form = false; R61.nn = ''; R61.nh = 330; R61.manual = false; R61.fm = 'pelicula'; R61.banda = ''; R61.seq++;
+  R61.paso = 1; R61.q = ''; R61.l = []; R61.est = 'idle'; R61.av = []; R61.sel = null; R61.quien = ''; R61.cmp = false; R61.cmpL = []; R61.cmpI = 0; R61.man = false; R61.pick = ''; R61.pq = ''; R61.pf = false; R61.manual = false; R61.fm = 'pelicula'; R61.banda = ''; R61.seq++;
   estado.recF = { formato: 'pelicula', titulo: '', quien: '', banda: '', r61: true };
   const h = abrirHoja('hoja-rec', r61Raiz()); h.classList.add('hoja-r61'); h.setAttribute('aria-label', 'Me recomendaron');
   const x = document.getElementById('r61-q'); if (x) { try { x.focus({ preventScroll: true }); } catch (e) { /* nada */ } }
 }
-/* los viejos nombres siguen apuntando aquí */
 function recAbrir() { r61Abrir(); }
-function recFormato(id) { if (!document.querySelector('.hoja-r61')) return; R61.fm = id; R61.manual = true; R61.paso = 1; r61Pintar(false); }
+function recFormato(id) { if (!document.querySelector('.hoja-r61')) return; R61.fm = id; R61.manual = true; R61.cmp = false; r61Pintar(false); }
 function r61Viejo(lote) {   // el formulario de antes, solo para «pegar varias»
   estado.recF = { formato: 'pelicula', titulo: '', quien: '', banda: '' };
   const h = abrirHoja('hoja-rec', recHojaHTML()); h.classList.add('hoja-pop'); h.setAttribute('aria-label', 'Me recomendaron');
   if (lote) { estado.recF.lote = true; estado.recF.sel = null; try { k57Repintar(); } catch (e) { /* nada */ } setTimeout(function () { const x = $('#rec-lote'); if (x) x.focus({ preventScroll: true }); }, 30); }
 }
+function r61TxtAnotar() { return R61.pick ? 'Anotar · de ' + esc(R61.pick) : 'Anotar'; }
+
 /* ---------- anotar ---------- */
 function r61Toast(msg, id) {
   let t = document.getElementById('r61-toast');
@@ -14669,7 +14794,7 @@ function r61Toast(msg, id) {
   t.classList.add('on'); clearTimeout(R61.tt); R61.tt = setTimeout(function () { t.classList.remove('on'); R61.ult = null; }, 6000);
 }
 async function r61Anotar() {
-  const it = R61.sel; if (!it || estado.guardando) return;
+  const it = r62Item(); if (!it || estado.guardando) return; R61.sel = it; R61.quien = R61.pick;
   if (!estado.sesion || !sb) { toast('Necesitas iniciar sesión para guardar.'); return; }
   if (estado.semTabla === false || estado.semColumnas === false) { toast('Falta un paso en Supabase. Mira Ajustes.'); return; }
   const btn = document.getElementById('r61-anotar'); estado.guardando = true; if (btn) { btn.disabled = true; btn.textContent = 'Anotando…'; }
@@ -14694,7 +14819,7 @@ async function r61Anotar() {
     if (r.error) throw r.error;
     try { await cargarSemillas(); } catch (e3) { /* se verá al recargar */ }
     R61.ult = id;
-    R61.paso = 1; R61.q = ''; R61.l = []; R61.est = 'idle'; R61.sel = null; R61.manual = false; R61.banda = ''; R61.form = false; R61.seq++;
+    R61.paso = 1; R61.q = ''; R61.l = []; R61.est = 'idle'; R61.sel = null; R61.manual = false; R61.banda = ''; R61.cmp = false; R61.cmpL = []; R61.man = false; R61.pick = ''; R61.pq = ''; R61.pf = false; R61.seq++;
     r61Toast('«' + (titulo.length > 28 ? titulo.slice(0, 27) + '…' : titulo) + '» anotada' + (quien ? ' · de ' + quien : ''), id);
     if (document.getElementById('hoja-rec')) r61Pintar(true);
     render(false);
@@ -14714,34 +14839,67 @@ async function r61Deshacer() {
   if (document.getElementById('hoja-rec')) { const c = document.getElementById('r61-cuerpo'); if (c && R61.paso === 1) c.innerHTML = r61CuerpoHTML(); }
   render(false);
 }
-/* ---------- persona nueva ---------- */
-function r61Valida() {
-  const v = R61.nn.trim(), k = norm(v), dup = !!k && r61Gente().some(function (p) { return p.k === k; });
-  const w = document.getElementById('r61-dup'); if (w) w.hidden = !dup;
-  const b = document.getElementById('r61-nn-ok'); if (b) b.disabled = !k || dup;
-  const pv = document.getElementById('r61-pv'); if (pv) pv.innerHTML = r61Av(v, R61.nh, 40);
-}
-/* ---------- toques y teclado ---------- */
+
+/* ---------- toques, teclado y deslizar ---------- */
 document.addEventListener('input', function (e) {
   const t = e.target; if (!t) return;
   if (t.id === 'r61-q') {
     R61.q = t.value; R61.manual = false; const c = document.querySelector('.r61-cl'); if (c) c.hidden = !t.value;
     clearTimeout(R61.tm); R61.seq++;
     if (R61.q.trim().length < 3) { R61.est = 'idle'; r61Cuerpo(); return; }
-    const k = norm(R61.q.trim());
-    if (R61.cache[k]) { r61Buscar(); return; }
+    if (R61.cache[norm(R61.q.trim())]) { r61Buscar(); return; }
     R61.tm = setTimeout(r61Buscar, 600);
-  } else if (t.id === 'r61-nn') { R61.nn = r61Cap(t.value); r61Valida(); }
+  } else if (t.id === 'r62-q') { R61.pq = t.value; R61.pf = true; r62Refrescar(); }
   else if (t.id === 'r61-banda') R61.banda = t.value;
+});
+document.addEventListener('focusin', function (e) { if (e.target && e.target.id === 'r62-q') { R61.pf = true; r62Refrescar(); } });
+document.addEventListener('focusout', function (e) {
+  if (!e.target || e.target.id !== 'r62-q') return;
+  setTimeout(function () { const a = document.activeElement; if (a && a.id === 'r62-q') return; R61.pf = false; r62Refrescar(); }, 150);
+});
+document.addEventListener('pointerdown', function (e) {   // tocar una sugerencia no le quita el teclado al campo
+  const b = e.target && e.target.closest ? e.target.closest('.r62-sg') : null; if (b) e.preventDefault();
 });
 document.addEventListener('keydown', function (e) {
   if (e.key === 'Enter' && e.target && e.target.id === 'r61-q') { e.preventDefault(); clearTimeout(R61.tm); r61Buscar(); try { e.target.blur(); } catch (x) { /* nada */ } }
-  else if (e.key === 'Enter' && e.target && e.target.id === 'r61-nn') { e.preventDefault(); const b = document.getElementById('r61-nn-ok'); if (b && !b.disabled) b.click(); }
+  else if (e.key === 'Enter' && e.target && e.target.id === 'r62-q') {
+    e.preventDefault(); const L = r62Lista();
+    if (L.l.length === 1 && !L.crear) r62Elegir(L.l[0].n); else if (L.crear && !L.l.length) r62Crear(); else if (L.l.length && norm(L.l[0].n) === norm(R61.pq.trim())) r62Elegir(L.l[0].n);
+    else if (L.l.length) r62Elegir(L.l[0].n);
+  }
+  else if (document.querySelector('.hoja-r61') && R61.cmp && (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !(e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName))) { r62Ir(R61.cmpI + (e.key === 'ArrowRight' ? 1 : -1)); }
 });
+/* Escape: se atiende antes que el cierre viejo de la hoja, para que primero cierre lo de adentro */
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape' || !document.querySelector('.hoja-r61')) return;
+  e.preventDefault(); e.stopPropagation();
+  if (R61.cmp && R61.pf) { const a = document.activeElement; if (a && a.blur) a.blur(); R61.pf = false; r62Refrescar(); }
+  else if (R61.cmp) { R61.cmp = false; r61Pintar(true); }
+  else { estado.recF = null; cerrarHoja('hoja-rec'); }
+}, true);
+function r62Elegir(n) { R61.pick = n; R61.pq = ''; R61.pf = false; const p = document.getElementById('r62-px'); if (p) { p.className = 'r62-px has'; p.innerHTML = r62PxHTML(); } r62Refrescar(); const a = document.activeElement; if (a && a.blur && a.id === 'r62-q') a.blur(); }
+function r62Crear() {
+  const n = r61Cap(R61.pq.trim()); if (!n) return;
+  const ya = r61Gente().filter(function (p) { return p.k === norm(n); })[0]; if (ya) { r62Elegir(ya.n); return; }
+  const g = r61Leer(); g.push({ n: n, h: r61HueDe(n) }); r61Poner(g); r62Elegir(n);
+}
 document.addEventListener('click', function (e) {
   if (e.target && e.target.id === 'hoja-rec' && document.querySelector('.hoja-r61')) { estado.recF = null; cerrarHoja('hoja-rec'); return; }
-  const b = e.target && e.target.closest ? e.target.closest('[data-r61]') : null; if (!b || !document.querySelector('.hoja-r61') && b.dataset.r61 !== 'deshacer') return;
-  const a = b.dataset.r61;
+  const b = e.target && e.target.closest ? e.target.closest('[data-r61],[data-r62]') : null; if (!b) return;
+  if (!document.querySelector('.hoja-r61') && b.dataset.r61 !== 'deshacer') return;
+  const a = b.dataset.r61, c2 = b.dataset.r62;
+  if (c2) {
+    if (c2 === 'ver') { const it = R61.l[Number(b.dataset.i)]; if (it) r62Ver(R61.l.slice(), Number(b.dataset.i), false); return; }
+    if (c2 === 'lista') { R61.cmp = false; R61.pf = false; r61Pintar(!R61.man); if (R61.man) { R61.manual = true; r61Pintar(false); } return; }
+    if (c2 === 'ir') { r62Ir(Number(b.dataset.i)); return; }
+    if (c2 === 'ant') { r62Ir(R61.cmpI - 1); return; }
+    if (c2 === 'sig') { r62Ir(R61.cmpI + 1); return; }
+    if (c2 === 'persona') { r62Elegir(b.dataset.n); return; }
+    if (c2 === 'crear') { r62Crear(); return; }
+    if (c2 === 'quitar') { R61.pick = ''; R61.pq = ''; R61.pf = true; const p = document.getElementById('r62-px'); if (p) { p.className = 'r62-px f'; p.innerHTML = r62PxHTML(); } r62Refrescar(); const x = document.getElementById('r62-q'); if (x) x.focus(); return; }
+    if (c2 === 'anotar') { r61Anotar(); return; }
+    return;
+  }
   if (a === 'cerrar') { estado.recF = null; cerrarHoja('hoja-rec'); return; }
   if (a === 'deshacer') { r61Deshacer(); return; }
   if (a === 'limpiar') { R61.q = ''; R61.l = []; R61.est = 'idle'; R61.manual = false; R61.seq++; const x = document.getElementById('r61-q'); if (x) { x.value = ''; x.focus(); } b.hidden = true; r61Cuerpo(); return; }
@@ -14751,30 +14909,21 @@ document.addEventListener('click', function (e) {
   if (a === 'fm') { R61.fm = b.dataset.k; r61Cuerpo(); return; }
   if (a === 'seguir') {
     const q = R61.q.trim(); if (!q) return;
-    R61.sel = { id: 'm:' + Date.now(), titulo: r61Cap(q).slice(0, 200), fm: R61.fm, manual: true, ano: '', portada: '', sinopsis: '' };
-    if (r61Repe(R61.sel)) { toast('Ya la tienes en Recomendaciones.'); return; }
-    R61.paso = 2; R61.form = false; r61Pintar(false); return;
+    const m = { id: 'm:' + Date.now(), titulo: r61Cap(q).slice(0, 200), fm: R61.fm, manual: true, ano: '', portada: '', sinopsis: '', extra: '' };
+    if (r61Repe(m)) { toast('Ya la tienes en Recomendaciones.'); return; }
+    R61.manual = false; r62Ver([m], 0, true); return;
   }
-  if (a === 'pick') {
-    const it = R61.l[Number(b.dataset.i)]; if (!it || r61Repe(it)) return;
-    R61.sel = it; R61.paso = 2; R61.form = false;
-    if (!it.sinopsis && it.tmdb) it.p = btTmdb((it.tmdb === 'serie' ? '/tv/' : '/movie/') + it.id, { language: 'en-US' }).then(function (m) { const s = String((m && m.overview) || '').trim(); if (s) it.sinopsis = s; }).catch(function () { /* sin sinopsis */ });
-    const x = document.getElementById('r61-q'); if (x) x.blur();
-    r61Pintar(false); const c = document.getElementById('r61-cuerpo'); if (c) c.scrollTop = 0; return;
-  }
-  if (a === 'cambiar') { R61.paso = 1; R61.sel = null; R61.form = false; r61Pintar(true); return; }
-  if (a === 'persona') { R61.quien = norm(R61.quien) === norm(b.dataset.n) ? '' : b.dataset.n; R61.form = false; r61Pintar(false); return; }
-  if (a === 'nueva') { R61.form = !R61.form; r61Pintar(false); if (R61.form) { const x = document.getElementById('r61-nn'); if (x) { try { x.focus({ preventScroll: true }); } catch (e2) { /* nada */ } } r61Valida(); } return; }
-  if (a === 'nn-cancel') { R61.form = false; R61.nn = ''; r61Pintar(false); return; }
-  if (a === 'col') { R61.nh = Number(b.dataset.h); document.querySelectorAll('.r61-col').forEach(function (c) { c.setAttribute('aria-checked', String(c === b)); }); r61Valida(); return; }
-  if (a === 'nn-ok') {
-    const n = r61Cap(R61.nn.trim()); if (!n || r61Gente().some(function (p) { return p.k === norm(n); })) return;
-    const g = r61Leer(); g.push({ n: n, h: R61.nh }); r61Poner(g);
-    R61.quien = n; R61.form = false; R61.nn = ''; r61Pintar(false); return;
-  }
-  if (a === 'anotar') { r61Anotar(); return; }
 });
-document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.querySelector('.hoja-r61')) { e.preventDefault(); estado.recF = null; cerrarHoja('hoja-rec'); } });
+/* deslizar el póster hacia los lados para pasar de una versión a otra */
+(function () {
+  let x0 = null, y0 = 0;
+  document.addEventListener('touchstart', function (e) { const c = e.target && e.target.closest ? e.target.closest('#r62-cm') : null; if (!c || !e.touches[0]) { x0 = null; return; } x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (x0 == null || !e.changedTouches[0]) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) r62Ir(R61.cmpI + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+})();
 
 /* =====================================================================
    8. ARRANQUE

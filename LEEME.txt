@@ -1,3 +1,16 @@
+NOVEDAD v62 (sin SQL)
+- Agregar una recomendación, ahora en UNA sola hoja (ya no hay "paso 2"):
+  En los resultados toca el PÓSTER (tiene una "i" lila) o la fila: se abre la vista "comparar" con la sinopsis.
+  Arriba ves en fila los pósters de TODOS los resultados con su año; pasas de uno a otro con las flechas ‹ ›, tocando
+  el póster chiquito o deslizando la tarjeta hacia los lados. Así no te confundes entre versiones (película 2026,
+  serie 2022, documental 1974...). "Resultados" te devuelve a la lista.
+- Sinopsis: TMDB (si no hay en español se busca en inglés y lo avisa), RAWG, Google Books. Música y artistas casi
+  nunca traen; en ese caso dice "Sin sinopsis disponible" y te deja el año y los datos para reconocerla.
+- Debajo de la tarjeta: "¿Quién te la recomendó?". Escribes y salen tus personas (Jordi Wild...) con cuántas recomendaciones
+  llevan; si es alguien nuevo sale "Crear «Nombre»". Al elegir queda como etiqueta con ✕ y el botón dice
+  "Anotar · de Jordi Wild". También puedes anotar sin persona. "Recientes" te deja escoger con un toque.
+- Anotar te deja en la búsqueda, con aviso y "Deshacer". Si la ya tienes, el botón dice "Ya la tienes".
+
 NOVEDAD v61 (sin SQL)
 - Botones naranja "Relieve": con borde grueso abajo (como una tecla), se hunden al tocarlos y la letra es blanca.
   El naranja queda SOLO para botones y acciones (el +, Ya la vi, Anotar). Los filtros de detalle (Drama, Indie, casillas,
