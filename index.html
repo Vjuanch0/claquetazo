@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#05181c">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="manifest" href="manifest.webmanifest?v=62">
-<link rel="icon" href="favicon.svg?v=62" type="image/svg+xml">
-<link rel="icon" href="favicon.ico?v=62" sizes="48x48">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=62">
+<link rel="manifest" href="manifest.webmanifest?v=63">
+<link rel="icon" href="favicon.svg?v=63" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=63" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=63">
 <style>:root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}img{max-width:100%}</style>
 <title>Aluna</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -2497,16 +2497,20 @@ body.r60-on .r55-mas,body.r60-on .r55-ver,body.r60-on .r55-hint a{color:#ff9a86}
 .r60-toast button::after{content:"";position:absolute;inset:-6px -2px}
 @media (min-width:860px){.r60-bl{max-height:190px}.r60-bl2{max-height:150px}.r60-toast{left:calc(50% + 46px)}}
 
-/* v61 · Botones «Relieve» con letra blanca · filtros otra vez en lila · «Artistas» sin cortar · agregar en 2 pasos */
-:root{--r61-or:#e2391f;--r61-edge:#9c2410;--r61-hi:rgba(255,205,190,.6)}
-/* --- 1. Relieve: el naranja SOLO en botones --- */
-.r60-or,body.r60-on .btn.prim,.r60-tb[aria-pressed="true"],.r61-go{color:#fff!important;font-weight:700;border:0;background:var(--r61-or)!important;text-shadow:0 1px 1px rgba(90,14,0,.45);
-  box-shadow:inset 0 1px 0 var(--r61-hi),0 3px 0 var(--r61-edge),0 8px 16px rgba(255,75,51,.32);transition:transform .08s,box-shadow .08s,filter .2s}
-.r60-or:hover,body.r60-on .btn.prim:hover,.r61-go:hover{filter:brightness(1.06)}
-.r60-or:active,body.r60-on .btn.prim:active,.r61-go:active{transform:translateY(2px);box-shadow:inset 0 1px 0 var(--r61-hi),0 1px 0 var(--r61-edge)}
-.r60-tb[aria-pressed="true"]{box-shadow:inset 0 1px 0 var(--r61-hi),0 2px 0 var(--r61-edge),0 5px 10px rgba(255,75,51,.3)}
+/* v63 · Botones «Atardecer» (naranja rojizo → coral-frambuesa, sin amarillo) · naranja también en la línea de paradas · filtros de detalle en lila */
+:root{--r63-at:linear-gradient(100deg,#ee4a22 0%,#e43a36 52%,#d92c52 100%);--r63-atsh:inset 0 1px 0 rgba(255,200,205,.5),0 5px 18px rgba(233,52,74,.45);--r63-hi:rgba(255,200,205,.5)}
+/* --- 1. Atardecer: botones y acciones --- */
+.r60-or,body.r60-on .btn.prim,.r60-tb[aria-pressed="true"],.r61-go{color:#fff!important;font-weight:700;border:0;background:var(--r63-at)!important;text-shadow:0 1px 1px rgba(90,14,20,.4);
+  box-shadow:var(--r63-atsh);transition:transform .1s,box-shadow .15s,filter .2s}
+.r60-or:hover,body.r60-on .btn.prim:hover,.r61-go:hover{filter:brightness(1.07) saturate(1.05)}
+.r60-or:active,body.r60-on .btn.prim:active,.r61-go:active{transform:scale(.97);filter:brightness(.95);box-shadow:inset 0 1px 0 var(--r63-hi),0 2px 8px rgba(233,52,74,.4)}
+.r60-tb[aria-pressed="true"]{box-shadow:inset 0 1px 0 var(--r63-hi),0 3px 10px rgba(233,52,74,.4)}
 .r60-plus::before{display:none}
-.r60-ck:hover,.r60-ck:focus-visible{color:#fff;background:var(--r61-or);box-shadow:inset 0 1px 0 var(--r61-hi),0 2px 0 var(--r61-edge)}
+.r60-ck:hover,.r60-ck:focus-visible{color:#fff;background:var(--r63-at);box-shadow:inset 0 1px 0 var(--r63-hi),0 3px 10px rgba(233,52,74,.4)}
+/* --- 1b. el naranja también resalta: la línea de paradas (Todo · Semana · Mes…) --- */
+.r60-st:hover .dot{border-color:#ff9f8a}
+.r60-st.on .dot{background:linear-gradient(135deg,#ff6a3a,#f0345a);border-color:#1a1430;transform:scale(1.2);animation:r63-pulso 2.8s ease-in-out infinite}
+@keyframes r63-pulso{0%,100%{box-shadow:0 0 0 2px rgba(255,140,150,.75),0 0 12px rgba(240,52,90,.7)}50%{box-shadow:0 0 0 2px rgba(255,150,160,.9),0 0 20px rgba(240,52,90,.95)}}
 /* los chips escogidos y las marcas de selección son lila, no naranja */
 body.r60-on{--lilac:#b08cff;--accent:#ff4b33}
 body.r60-on .chip[aria-pressed="true"]{background:rgba(176,140,255,.2);border-color:#b08cff;color:#efeaf8;box-shadow:none;font-weight:600}
@@ -2519,9 +2523,6 @@ body.r60-on .nav-i[aria-current="page"]{background:rgba(176,140,255,.16);color:#
 .r60-gb:hover,.r60-tb:hover,.r60-strip:hover,.r60-bt.g:hover{border-color:rgba(190,160,255,.5)}
 .r60-strip .sm.on{color:#d6c6ff}
 .r60-strip .nb{color:#1a1030;background:linear-gradient(180deg,#cdb6ff,#a683f5);box-shadow:0 0 8px rgba(176,140,255,.5)}
-.r60-st:hover .dot{border-color:#cdb6ff}
-.r60-st.on .dot{background:linear-gradient(180deg,#cdb6ff,#a683f5);animation:r61-pulso 2.8s ease-in-out infinite}
-@keyframes r61-pulso{0%,100%{box-shadow:0 0 0 2px rgba(190,160,255,.6),0 0 10px rgba(176,140,255,.55)}50%{box-shadow:0 0 0 2px rgba(200,175,255,.8),0 0 18px rgba(176,140,255,.85)}}
 .r60-sr:focus-within{border-color:rgba(190,160,255,.65);color:#cdb6ff}
 .r60-pr.on .bar{background:linear-gradient(90deg,rgba(176,140,255,.40),rgba(176,140,255,.08))}
 .r60-pr.on .chk{background:linear-gradient(180deg,#cdb6ff,#a683f5);color:#1a1030;box-shadow:0 0 8px rgba(176,140,255,.5)}
@@ -2616,7 +2617,7 @@ body.r60-on .nav-i[aria-current="page"]{background:rgba(176,140,255,.16);color:#
 .r61-sec{flex:none;min-height:42px;padding:0 14px;border-radius:11px;border:1px solid rgba(255,255,255,.16);background:none;color:#cfc6e6;font:600 .88rem var(--ui)}
 .r61-go{display:block;width:100%;min-height:48px;padding:0 16px;border-radius:13px;font-size:1rem;cursor:pointer}
 .r61-go2{flex:1;min-height:42px;font-size:.9rem;border-radius:11px}
-.r61-go:disabled{opacity:.45;filter:saturate(.6);box-shadow:inset 0 1px 0 var(--r61-hi),0 3px 0 var(--r61-edge);cursor:not-allowed}
+.r61-go:disabled{opacity:.45;filter:saturate(.6);box-shadow:none;cursor:not-allowed}
 /* a mano */
 .r61-back{display:inline-flex;align-items:center;gap:4px;min-height:32px;margin-top:6px;border:0;background:none;color:#c5aeff;font:600 .82rem var(--ui)}
 .r61-back .r61-i{transform:rotate(180deg);width:15px;height:15px}

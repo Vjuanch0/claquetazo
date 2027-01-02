@@ -1,3 +1,9 @@
+NOVEDAD v63 (sin SQL)
+- Botones en estilo ATARDECER: degradado de naranja rojizo a coral-frambuesa, sin nada de amarillo, con brillo suave
+  (ya no hay el relieve tipo tecla). Aplica al "+", "Ya la vi", "Anotar · de ...", el botón del formato escogido (Todo, Películas...).
+- El naranja vuelve a resaltar la línea de paradas de "Hace cuánto" (Todo · Semana · Mes...), con el mismo degradado.
+- Los filtros de detalle (géneros como Drama/Indie, casillas, barras) siguen en lila.
+
 NOVEDAD v62 (sin SQL)
 - Agregar una recomendación, ahora en UNA sola hoja (ya no hay "paso 2"):
   En los resultados toca el PÓSTER (tiene una "i" lila) o la fila: se abre la vista "comparar" con la sinopsis.
