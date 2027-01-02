@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#05181c">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="manifest" href="manifest.webmanifest?v=58">
-<link rel="icon" href="favicon.svg?v=58" type="image/svg+xml">
-<link rel="icon" href="favicon.ico?v=58" sizes="48x48">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=58">
+<link rel="manifest" href="manifest.webmanifest?v=59">
+<link rel="icon" href="favicon.svg?v=59" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=59" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=59">
 <style>:root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}img{max-width:100%}</style>
 <title>Aluna</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -2331,6 +2331,19 @@ a.r54-in:hover strong{color:var(--lilac)}
 .bt-key ol{padding-left:20px}
 /* el panel viejo «Buscar y traer» sobra: la búsqueda ya va pegada al título */
 .hoja-c.pe #bt{display:none!important}
+/* v59 · Recomendaciones con filtros */
+.r59-q{margin:14px 0 2px}
+.r59-ks{margin-top:10px}
+.r59-ctl .k57-fila{margin:0 0 12px}
+.r59-n{margin:4px 2px 10px;font-size:.82rem;color:var(--ink-dim)}
+.r59-tl{display:flex;justify-content:flex-end;margin:-2px 0 4px}
+.r59-g{margin:2px 0 0;font-size:.76rem;letter-spacing:.02em;color:var(--ink-dim)}
+.r59-hc.r59-v1{color:#ffb266}
+.r59-hc.r59-v2{color:#ff9a3c;font-weight:600}
+.r59-hc.r59-v3{color:#ff7a59;font-weight:700}
+.r59-g2 .r54-gh{cursor:default}
+.k57-ks{scroll-padding:0 16px}
+@media(min-width:720px){.k57-ks{scroll-padding:0}}
 
 </style>
 </head>
@@ -12961,6 +12974,10 @@ async function recGuardar() {
       const u = r55Url(sel.portada); if (u) datos.portada = u;
       if (sel.sinopsis) datos.sinopsis = String(sel.sinopsis).trim().slice(0, 700);
       if (sel.ano) datos.ano = String(sel.ano).slice(0, 4);
+      if (sel.genero) datos.genero = String(sel.genero).slice(0, 80);
+      if (sel.autor && f.formato === 'libro') datos.autor = String(sel.autor).slice(0, 120);
+      if (sel.plataforma) datos.plataforma = String(sel.plataforma).slice(0, 60);
+      if (sel.pais) datos.pais = String(sel.pais).slice(0, 60);
     }
     const r = await sb.from('semillas').insert({ id: nuevoId(), tipo: 'recomendacion', titulo: titulo, contenido: '', publica: false, tejido: 'recomendaciones', datos: datos, etiquetas: [], fecha: null });
     if (r.error) throw r.error;
@@ -13336,8 +13353,8 @@ async function k57Lote() {
       if (busca) {
         try {
           const it = await k57Buscar1(f.formato, titulo, ano);
-          if (it) { const u = r55Url(it.portada); if (u) { datos.portada = u; conPortada++; } if (it.sinopsis) datos.sinopsis = String(it.sinopsis).trim().slice(0, 700); if (it.ano) datos.ano = String(it.ano).slice(0, 4); }
-        } catch (e) { const mm = e && e.message; if (mm === 'sin-llave' || mm === 'llave') { busca = false; aviso = mm === 'llave' ? 'TMDB no aceptó tu llave' : 'falta tu llave de TMDB'; } }
+          if (it) { const u = r55Url(it.portada); if (u) { datos.portada = u; conPortada++; } if (it.sinopsis) datos.sinopsis = String(it.sinopsis).trim().slice(0, 700); if (it.ano) datos.ano = String(it.ano).slice(0, 4); if (it.genero) datos.genero = String(it.genero).slice(0, 80); if (it.autor && f.formato === 'libro') datos.autor = String(it.autor).slice(0, 120); if (it.plataforma) datos.plataforma = String(it.plataforma).slice(0, 60); if (it.pais) datos.pais = String(it.pais).slice(0, 60); }
+        } catch (e) { const mm = e && e.message; if (mm === 'sin-llave' || mm === 'llave' || mm === 'sin-llave-rawg') { busca = false; aviso = mm === 'llave' ? 'la llave no fue aceptada' : (mm === 'sin-llave-rawg' ? 'falta tu llave de RAWG' : 'falta tu llave de TMDB'); } }
       }
       filas.push({ id: nuevoId(), tipo: 'recomendacion', titulo: titulo.slice(0, 200), contenido: '', publica: false, tejido: 'recomendaciones', datos: datos, etiquetas: [], fecha: null });
     }
@@ -13402,18 +13419,35 @@ const k58Texto = h => { try { return (new DOMParser().parseFromString('<body>' +
 const k58Img = (u, z) => String(u || '').replace(/^http:\/\//i, 'https://').replace(/&edge=curl/g, '').replace(/zoom=\d/, 'zoom=' + (z || 2));
 
 /* ---------- libros ---------- */
+const K58_CAT = { fiction: 'Ficción', 'juvenile fiction': 'Juvenil', 'young adult fiction': 'Juvenil', 'biography & autobiography': 'Biografía', history: 'Historia', poetry: 'Poesía', 'self-help': 'Autoayuda', science: 'Ciencia', philosophy: 'Filosofía', 'business & economics': 'Economía', 'comics & graphic novels': 'Cómic', 'literary criticism': 'Crítica', 'literary collections': 'Literatura', psychology: 'Psicología', religion: 'Religión', 'political science': 'Política', 'social science': 'Ciencias sociales', cooking: 'Cocina', art: 'Arte', travel: 'Viajes', drama: 'Teatro', humor: 'Humor', computers: 'Tecnología', fantasy: 'Fantasía', mystery: 'Misterio', 'mystery & detective': 'Misterio', thrillers: 'Suspenso', thriller: 'Suspenso', romance: 'Romance', 'science fiction': 'Ciencia ficción', horror: 'Terror', 'historical': 'Histórica', 'true crime': 'Crimen', 'crime': 'Crimen', 'family & relationships': 'Familia', 'health & fitness': 'Salud', 'education': 'Educación', 'music': 'Música', 'nature': 'Naturaleza', 'sports & recreation': 'Deportes', 'language arts & disciplines': 'Lengua', 'foreign language study': 'Idiomas', 'body, mind & spirit': 'Espiritualidad', 'philosophy ': 'Filosofía', 'essays': 'Ensayo', 'short stories': 'Cuentos', 'magical realism': 'Realismo mágico', 'classics': 'Clásicos', 'action & adventure': 'Aventura', 'war & military': 'Bélica', 'political': 'Política' };
+function k58Generos(cats) {
+  const out = [];
+  (cats || []).forEach(function (c) { String(c).split('/').forEach(function (t) { const k = String(t).trim().toLowerCase(), v = K58_CAT[k]; if (v && out.indexOf(v) < 0) out.push(v); }); });
+  return out.slice(0, 3);
+}
+const k58Tokens = a => norm(String((a || []).join(' '))).split(/\s+/).filter(function (x) { return x.length > 2; });
 async function k58Libros(q) {
   let l = [];
   try {
-    const j = await k58Json('https://www.googleapis.com/books/v1/volumes?' + new URLSearchParams({ q: q, maxResults: '10', printType: 'books', fields: 'items(id,volumeInfo(title,subtitle,authors,publishedDate,description,imageLinks,language))' }).toString());
-    const visto = {};
+    const j = await k58Json('https://www.googleapis.com/books/v1/volumes?' + new URLSearchParams({ q: q, maxResults: '20', printType: 'books', fields: 'items(id,volumeInfo(title,subtitle,authors,publishedDate,description,imageLinks,language,categories,industryIdentifiers))' }).toString());
     (j.items || []).forEach(function (x) {
       const v = x.volumeInfo || {}; if (!v.title) return;
-      const tit = String(v.title + (v.subtitle ? ': ' + v.subtitle : '')).slice(0, 200), aut = (v.authors || []).slice(0, 3), k = norm(tit) + '|' + norm(aut[0] || '');
-      if (visto[k]) return; visto[k] = 1;
+      const tit = String(v.title + (v.subtitle ? ': ' + v.subtitle : '')).slice(0, 200), aut = (v.authors || []).slice(0, 3), nt = norm(v.title), ta = k58Tokens(aut);
       const im = v.imageLinks || {}, port = im.thumbnail || im.smallThumbnail || '';
-      l.push({ id: 'gb:' + x.id, titulo: tit, ano: k58Ano(v.publishedDate), extra: aut.slice(0, 2).join(', '), autor: aut.join(', ').slice(0, 200), sinopsis: k58Texto(v.description).slice(0, 1500), portada: port ? k58Img(port, 1) : '', poster: port ? k58Img(port, 3) : '' });
+      const isbn = ((v.industryIdentifiers || []).filter(function (i) { return i.type === 'ISBN_13'; })[0] || (v.industryIdentifiers || [])[0] || {}).identifier || '';
+      const it = { id: 'gb:' + x.id, titulo: tit, ano: k58Ano(v.publishedDate), extra: aut.slice(0, 2).join(', '), autor: aut.join(', ').slice(0, 200), sinopsis: k58Texto(v.description).slice(0, 1500), portada: port ? k58Img(port, 1) : '', poster: port ? k58Img(port, 3) : '', genero: k58Generos(v.categories).join(', '), isbn: isbn, _nt: nt, _ta: ta };
+      // la misma obra en otra edición: se junta en una sola fila (con lo mejor de cada una)
+      const dup = l.filter(function (o) { return o._nt === nt && (!o._ta.length || !ta.length || o._ta.some(function (w) { return ta.indexOf(w) >= 0; })); })[0];
+      if (dup) {
+        if (!dup.portada && it.portada) { dup.portada = it.portada; dup.poster = it.poster; }
+        if (!dup.sinopsis && it.sinopsis) dup.sinopsis = it.sinopsis;
+        if (!dup.genero && it.genero) dup.genero = it.genero;
+        if (!dup.isbn && it.isbn) dup.isbn = it.isbn;
+        if (!dup.ano && it.ano) dup.ano = it.ano;
+      } else l.push(it);
     });
+    // sin portada en Google: se intenta la portada por ISBN en Open Library (si no existe, la fila queda con la inicial)
+    l.forEach(function (o) { if (!o.portada && o.isbn) { o.portada = 'https://covers.openlibrary.org/b/isbn/' + o.isbn + '-M.jpg?default=false'; o.poster = 'https://covers.openlibrary.org/b/isbn/' + o.isbn + '-L.jpg?default=false'; } });
     l.sort(function (a, b) { return (b.portada ? 1 : 0) - (a.portada ? 1 : 0); });   // primero los que traen portada (el orden de Google se mantiene entre iguales)
     l = l.slice(0, 6);
   } catch (e) { l = []; }
@@ -13421,7 +13455,7 @@ async function k58Libros(q) {
   const j2 = await k58Json('https://openlibrary.org/search.json?' + new URLSearchParams({ q: q, limit: '6', fields: 'key,title,author_name,first_publish_year,cover_i' }).toString());
   return (j2.docs || []).slice(0, 6).map(function (d) {
     const p = d.cover_i ? 'https://covers.openlibrary.org/b/id/' + d.cover_i + '-M.jpg' : '';
-    return { id: d.key, titulo: String(d.title || '').slice(0, 200), ano: d.first_publish_year ? String(d.first_publish_year) : '', extra: (d.author_name || []).slice(0, 2).join(', '), autor: (d.author_name || []).slice(0, 3).join(', ').slice(0, 200), sinopsis: '', portada: p, poster: p ? p.replace('-M.jpg', '-L.jpg') : '' };
+    return { id: d.key, titulo: String(d.title || '').slice(0, 200), ano: d.first_publish_year ? String(d.first_publish_year) : '', extra: (d.author_name || []).slice(0, 2).join(', '), autor: (d.author_name || []).slice(0, 3).join(', ').slice(0, 200), sinopsis: '', portada: p, poster: p ? p.replace('-M.jpg', '-L.jpg') : '', genero: '' };
   });
 }
 
@@ -13442,9 +13476,21 @@ async function k58Musica(tipo, q) {
   });
   return out.slice(0, 8);
 }
+const K58_TAGS = { 'heavy metal': 'Metal', 'death metal': 'Metal', 'black metal': 'Metal', 'thrash metal': 'Metal', 'power metal': 'Metal', 'progressive metal': 'Metal', 'melodic death metal': 'Metal', 'hard rock': 'Rock', 'rock': 'Rock', 'alternative rock': 'Rock', 'indie rock': 'Rock', 'punk rock': 'Punk', 'punk': 'Punk', 'pop': 'Pop', 'pop rock': 'Pop', 'hip hop': 'Hip hop', 'rap': 'Hip hop', 'electronic': 'Electrónica', 'electronica': 'Electrónica', 'house': 'Electrónica', 'techno': 'Electrónica', 'dance': 'Electrónica', 'jazz': 'Jazz', 'blues': 'Blues', 'folk': 'Folk', 'reggae': 'Reggae', 'ska': 'Ska', 'latin': 'Latina', 'salsa': 'Salsa', 'cumbia': 'Cumbia', 'vallenato': 'Vallenato', 'reggaeton': 'Reguetón', 'classical': 'Clásica', 'country': 'Country', 'r&b': 'R&B', 'soul': 'Soul', 'funk': 'Funk', 'indie': 'Indie', 'alternative': 'Alternativo', 'metal': 'Metal', 'grunge': 'Grunge', 'progressive rock': 'Rock progresivo', 'psychedelic rock': 'Psicodélico', 'new wave': 'New wave', 'gothic': 'Gótico', 'singer-songwriter': 'Cantautor', 'bolero': 'Bolero', 'tango': 'Tango', 'bossa nova': 'Bossa nova', 'trap': 'Trap', 'dubstep': 'Dubstep', 'ambient': 'Ambiental', 'experimental': 'Experimental', 'hardcore': 'Hardcore', 'emo': 'Emo', 'soundtrack': 'Banda sonora' };
 async function k58Banda(q) {
-  const l = await dsBuscarBanda(q);
-  return l.slice(0, 8).map(function (x) { return { id: 'mb:' + x.id, titulo: x.titulo, ano: x.ano, extra: x.extra, portada: '', art: x.art }; });
+  let l = [];
+  try {
+    const d = await DC.mb('artist/?query=' + encodeURIComponent(q) + '&limit=8');
+    l = (d.artists || []).filter(function (a) { return (a.score || 0) >= 40; }).slice(0, 8).map(function (a) {
+      const gens = []; (a.tags || []).slice().sort(function (x, y) { return (y.count || 0) - (x.count || 0); }).forEach(function (t) { const v = K58_TAGS[String(t.name || '').toLowerCase()]; if (v && gens.indexOf(v) < 0) gens.push(v); });
+      const pais = a.country || (a.area && a.area['iso-3166-1-codes'] && a.area['iso-3166-1-codes'][0]) || '', pn = DC_PAISES[pais] || pais;
+      const desde = DC.anio(a['life-span'] && a['life-span'].begin);
+      return { id: 'mb:' + a.id, titulo: a.name, ano: desde || '', extra: [pn, gens.slice(0, 2).join(', ') || a.disambiguation || '', a.type || ''].filter(Boolean).join(' · '), portada: '', genero: gens.slice(0, 2).join(', '), pais: pn };
+    });
+  } catch (e) { l = []; }
+  if (l.length) return l;
+  const f = await dsBuscarBanda(q);
+  return f.slice(0, 8).map(function (x) { return { id: 'mb:' + x.id, titulo: x.titulo, ano: x.ano, extra: x.extra, portada: '', art: x.art, genero: '', pais: (x.art && (DC_PAISES[x.art.pais] || x.art.pais)) || '' }; });
 }
 
 /* ---------- juegos (RAWG) ---------- */
@@ -13466,19 +13512,31 @@ async function k58SyncRawg() {
 const cargarSemillas_v57 = cargarSemillas;
 cargarSemillas = async function () { await cargarSemillas_v57(); k58SyncRawg(); };
 const K58_PLAT = { 'PC': 'PC', 'PlayStation 5': 'PS5', 'PlayStation 4': 'PS4', 'PlayStation 3': 'PS3', 'PlayStation 2': 'PS2', 'PlayStation': 'PS1', 'Xbox One': 'Xbox One', 'Xbox Series S/X': 'Xbox Series', 'Xbox 360': 'Xbox 360', 'Nintendo Switch': 'Switch', 'iOS': 'iOS', 'Android': 'Android', 'macOS': 'Mac', 'Linux': 'Linux' };
+const K58_GJ = { Action: 'Acción', Adventure: 'Aventura', 'Role-playing (RPG)': 'RPG', RPG: 'RPG', Strategy: 'Estrategia', Sports: 'Deportes', Indie: 'Indie', Shooter: 'Disparos', Racing: 'Carreras', Puzzle: 'Puzles', Platformer: 'Plataformas', Simulation: 'Simulación', Fighting: 'Lucha', Arcade: 'Arcade', Casual: 'Casual', Family: 'Familiar', 'Board Games': 'Juegos de mesa', Educational: 'Educativo', Card: 'Cartas', 'Massively Multiplayer': 'Multijugador' };
 const K58_GEN = { Action: 'Acción', Adventure: 'Aventura', 'Role-playing (RPG)': 'RPG', RPG: 'RPG', Strategy: 'Estrategia', Sports: 'Deportes', Indie: 'Indie', Shooter: 'Acción', Racing: 'Deportes', Massively: 'Cooperativo' };
 async function k58Juegos(q) {
   const k = k58KeyRawg(); if (!k) throw new Error('sin-llave-rawg');
   const j = await k58Json('https://api.rawg.io/api/games?' + new URLSearchParams({ key: k, search: q, page_size: '8', search_precise: 'true' }).toString());
   return (j.results || []).slice(0, 8).map(function (g) {
     const plat = (g.platforms || []).map(function (p) { const n = p.platform && p.platform.name; return K58_PLAT[n] || ''; }).filter(Boolean).filter(function (x, i, a) { return a.indexOf(x) === i; });
-    return { id: 'rw:' + g.id, rawg: g.id, titulo: String(g.name || '').slice(0, 200), ano: k58Ano(g.released), fecha: g.released || '', extra: plat.slice(0, 4).join(', '), plataforma: plat.slice(0, 2).join(', '), generos: (g.genres || []).map(function (x) { return K58_GEN[x.name] || ''; }).filter(Boolean), portada: g.background_image || '', poster: g.background_image || '', sinopsis: '' };
+    return { id: 'rw:' + g.id, rawg: g.id, titulo: String(g.name || '').slice(0, 200), ano: k58Ano(g.released), fecha: g.released || '', extra: plat.slice(0, 4).join(', '), plataforma: plat.slice(0, 2).join(', '), generos: (g.genres || []).map(function (x) { return K58_GEN[x.name] || ''; }).filter(Boolean), genero: (g.genres || []).map(function (x) { return K58_GJ[x.name] || ''; }).filter(Boolean).slice(0, 2).join(', '), portada: g.background_image || '', poster: g.background_image || '', sinopsis: '' };
   });
 }
 async function k58DetalleJuego(it) {
   const k = k58KeyRawg(); if (!k || !it.rawg) return it;
   try { const d = await k58Json('https://api.rawg.io/api/games/' + it.rawg + '?' + new URLSearchParams({ key: k }).toString()); it.sinopsis = String(d.description_raw || k58Texto(d.description) || '').slice(0, 1500); } catch (e) { /* sin sinopsis */ }
   return it;
+}
+
+
+/* ---------- películas y series (TMDB) con su género ---------- */
+const K58_TM = { 28: 'Acción', 12: 'Aventura', 16: 'Animación', 35: 'Comedia', 80: 'Crimen', 99: 'Documental', 18: 'Drama', 10751: 'Familia', 14: 'Fantasía', 36: 'Historia', 27: 'Terror', 10402: 'Música', 9648: 'Misterio', 10749: 'Romance', 878: 'Ciencia ficción', 10770: 'Película de TV', 53: 'Suspenso', 10752: 'Bélica', 37: 'Western', 10759: 'Acción y aventura', 10762: 'Infantil', 10763: 'Noticias', 10764: 'Reality', 10765: 'Ciencia ficción', 10766: 'Telenovela', 10767: 'Talk show', 10768: 'Bélica' };
+async function k58Tmdb(fm, q) {
+  const j = await btTmdb(fm === 'serie' ? '/search/tv' : '/search/movie', { query: q, include_adult: 'false' });
+  return (j.results || []).slice(0, 5).map(function (m) {
+    const gens = []; (m.genre_ids || []).forEach(function (i) { const v = K58_TM[i]; if (v && gens.indexOf(v) < 0) gens.push(v); });
+    return { id: m.id, titulo: String(m.title || m.name || '').slice(0, 200), ano: String(m.release_date || m.first_air_date || '').slice(0, 4), extra: gens.slice(0, 2).join(', '), sinopsis: String(m.overview || '').trim(), portada: m.poster_path ? BT_IMG + 'w185' + m.poster_path : '', tmdb: fm, genero: gens.slice(0, 2).join(', ') };
+  });
 }
 
 /* ---------- una sola entrada ---------- */
@@ -13499,7 +13557,7 @@ function k58KeyRawgHTML(aj) {
 /* ---------- Recomendaciones ---------- */
 ['juego', 'album', 'cancion', 'banda'].forEach(function (x) { if (R55_BUSCA.indexOf(x) < 0) R55_BUSCA.push(x); });
 const r55Consulta_v57 = r55Consulta;
-r55Consulta = async function (fm, q) { return fm === 'pelicula' || fm === 'serie' ? r55Consulta_v57(fm, q) : k58Buscar(fm, q); };
+r55Consulta = async function (fm, q) { return fm === 'pelicula' || fm === 'serie' ? k58Tmdb(fm, q) : k58Buscar(fm, q); };
 async function r55Buscar() {
   const f = estado.recF; if (!f) return;
   const q = String(f.titulo || '').trim(), mi = ++r55Seq;
@@ -13624,6 +13682,209 @@ peConstruir = function (h, c, s) {
     }
   } catch (e) { console.error('Sinopsis v58:', e); }
 };
+
+
+/* =====================================================================
+   v59 · Recomendaciones grandes: lo más reciente primero, género al agregar,
+   «Artista» en vez de banda/álbum/canción, y filtros (hace cuánto, quién, género,
+   año, autor, plataforma, país). Lo que ya tenías de álbum/canción no se toca.
+   ===================================================================== */
+REC_FORMATOS[4][1] = 'Artista';
+R54_GRUPOS[4][1] = 'Artistas'; R54_GRUPOS[5][1] = 'Álbumes de antes'; R54_GRUPOS[6][1] = 'Canciones de antes';
+
+/* quitar álbum y canción de las fichas de «¿Qué te recomendaron?» */
+const recHojaHTML_v58 = recHojaHTML;
+recHojaHTML = function () { return recHojaHTML_v58().replace(/<button[^>]*data-f="(?:cancion|album)"[\s\S]*?<\/button>/g, ''); };
+
+/* si una portada no carga, se queda la inicial (en vez de un dibujo roto) */
+function r55Po(titulo, portada, fm, w, h) {
+  const ini = esc(String(titulo || '?').trim().charAt(0).toUpperCase() || '?'), u = r55Url(portada);
+  return '<span class="r55-po" style="--tc:' + recFmtColor(fm) + ';width:' + w + 'px;height:' + h + 'px"><b aria-hidden="true">' + ini + '</b>' +
+    (u ? '<img src="' + esc(u) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' : '') + '</span>';
+}
+
+/* ---------- hace cuánto ---------- */
+const r59Dias = s => Math.max(0, Math.floor((Date.now() - s.creado) / 86400000));
+function r59Hace(s) {
+  const d = r59Dias(s);
+  if (d < 1) return 'hoy'; if (d === 1) return 'ayer';
+  if (d < 7) return 'hace ' + d + ' días';
+  if (d < 30) { const w = Math.floor(d / 7); return 'hace ' + w + (w === 1 ? ' semana' : ' semanas'); }
+  if (d < 365) { const m = Math.max(1, Math.round(d / 30)); return 'hace ' + m + (m === 1 ? ' mes' : ' meses'); }
+  const a = Math.floor(d / 365); return 'hace ' + a + (a === 1 ? ' año' : ' años');
+}
+const r59Clase = s => { const d = r59Dias(s); return d >= 180 ? 'r59-v3' : d >= 90 ? 'r59-v2' : d >= 30 ? 'r59-v1' : ''; };
+const R59_HACE = [['sem', 'Esta semana'], ['mes', 'Este mes'], ['m13', '1 a 3 meses'], ['m3', 'Más de 3 meses'], ['m6', 'Más de 6 meses']];
+function r59Cubo(s, k) {
+  const d = r59Dias(s);
+  return k === 'sem' ? d <= 7 : k === 'mes' ? d <= 30 : k === 'm13' ? d > 30 && d <= 90 : k === 'm3' ? d > 90 : k === 'm6' ? d > 180 : true;
+}
+
+/* la fila: género bajo el título y «hace…» con color cuando lleva mucho */
+const r55Fila_v58 = r55Fila;
+r55Fila = function (s) {
+  let h = r55Fila_v58(s); const d = s.datos || {};
+  const viejo = '<span>' + esc(hace(s.creado)) + '</span>', nuevo = '<span class="r59-hc ' + r59Clase(s) + '">' + esc(r59Hace(s)) + '</span>';
+  h = h.replace(viejo, nuevo);
+  const g = String(d.genero || '').trim();
+  if (g) { const i = h.indexOf('</p>', h.indexOf('r55-t')); if (i > 0) h = h.slice(0, i + 4) + '<p class="r59-g">' + esc(g.split(',').map(function (x) { return x.trim(); }).filter(Boolean).join(' · ')) + '</p>' + h.slice(i + 4); }
+  return h;
+};
+
+/* ---------- estado de los filtros ---------- */
+function r59E() { if (!estado.r59) estado.r59 = { fm: '', q: '', orden: 'rec', hace: '', gen: [], quien: '', plat: '', autor: '', pais: '', ya: '', yb: '', lim: {} }; return estado.r59; }
+const r59Lista = v => String(v || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean);
+function r59Activos(F) { return (F.hace ? 1 : 0) + F.gen.length + (F.quien ? 1 : 0) + (F.plat ? 1 : 0) + (F.autor ? 1 : 0) + (F.pais ? 1 : 0) + (F.ya || F.yb ? 1 : 0); }
+function r59Filtrando(F) { F = F || r59E(); return !!(F.fm || F.q.trim() || r59Activos(F)); }
+function r59Pasa(s, F) {
+  const d = s.datos || {};
+  if (F.fm && recFmt(s) !== F.fm) return false;
+  const q = norm(F.q.trim());
+  if (q && norm([s.titulo, d.quien, d.genero, d.autor, d.banda].join(' ')).indexOf(q) < 0) return false;
+  if (F.hace && !r59Cubo(s, F.hace)) return false;
+  if (F.quien && norm(d.quien) !== norm(F.quien)) return false;
+  if (F.gen.length && !r59Lista(d.genero).some(function (g) { return F.gen.some(function (x) { return norm(x) === norm(g); }); })) return false;
+  if (F.plat && !r59Lista(d.plataforma).some(function (x) { return norm(x) === norm(F.plat); })) return false;
+  if (F.autor && !r59Lista(d.autor).some(function (x) { return norm(x) === norm(F.autor); })) return false;
+  if (F.pais && norm(d.pais) !== norm(F.pais)) return false;
+  if (F.ya || F.yb) { const a = parseInt(d.ano, 10); if (!a) return false; if (F.ya && a < parseInt(F.ya, 10)) return false; if (F.yb && a > parseInt(F.yb, 10)) return false; }
+  return true;
+}
+function r59Ordenar(l, o) {
+  const c = l.slice();
+  if (o === 'ant') c.sort(function (a, b) { return a.creado - b.creado; });
+  else if (o === 'az') c.sort(function (a, b) { return String(a.titulo).localeCompare(String(b.titulo), 'es'); });
+  else c.sort(function (a, b) { return b.creado - a.creado; });
+  return c;
+}
+const r59Filtrados = () => r59Ordenar(recPendientes().filter(function (s) { return r59Pasa(s, r59E()); }), r59E().orden);
+
+/* opciones que se pueden escoger (salen de lo que tienes anotado, solo del formato elegido) */
+function r59Opc(fm) {
+  const base = recPendientes().filter(function (s) { return !fm || recFmt(s) === fm; }), O = { gen: {}, quien: {}, plat: {}, autor: {}, pais: {}, ano: false, hace: {} };
+  R59_HACE.forEach(function (h) { O.hace[h[0]] = base.filter(function (s) { return r59Cubo(s, h[0]); }).length; });
+  base.forEach(function (s) {
+    const d = s.datos || {};
+    r59Lista(d.genero).forEach(function (g) { O.gen[g] = (O.gen[g] || 0) + 1; });
+    if (d.quien) O.quien[d.quien] = (O.quien[d.quien] || 0) + 1;
+    r59Lista(d.plataforma).forEach(function (g) { O.plat[g] = (O.plat[g] || 0) + 1; });
+    r59Lista(d.autor).forEach(function (g) { O.autor[g] = (O.autor[g] || 0) + 1; });
+    if (d.pais) O.pais[d.pais] = (O.pais[d.pais] || 0) + 1;
+    if (parseInt(d.ano, 10)) O.ano = true;
+  });
+  return O;
+}
+const r59Top = (o, n) => Object.keys(o).sort(function (a, b) { return o[b] - o[a] || a.localeCompare(b, 'es'); }).slice(0, n);
+
+/* ---------- la página ---------- */
+function r59Ch(a, v, txt, on, n) { return '<button type="button" class="k57-ch" data-r59="' + a + '" data-v="' + esc(v) + '" data-n="' + esc(norm(v)) + '" aria-pressed="' + !!on + '">' + esc(txt) + (n != null ? ' <small>' + n + '</small>' : '') + '</button>'; }
+function r59CtlHTML() {
+  const F = r59E(), p = recPendientes(), n = r59Activos(F);
+  const cuenta = {}; p.forEach(function (s) { const f = recFmt(s); cuenta[f] = (cuenta[f] || 0) + 1; });
+  const pills = [['', 'Todo', p.length]].concat(R54_GRUPOS.filter(function (g) { return cuenta[g[0]] || g[0] === F.fm; }).map(function (g) { return [g[0], g[1], cuenta[g[0]] || 0]; }));
+  return '<div class="k57-ks r59-ks" role="group" aria-label="Qué formato">' + pills.map(function (x) {
+    return '<button type="button" class="k57-ch k57-k" data-r59="fm" data-v="' + esc(x[0]) + '" aria-pressed="' + (F.fm === x[0]) + '">' + esc(x[1]) + ' <small>' + x[2] + '</small></button>';
+  }).join('') + '</div>' +
+    '<div class="k57-fila"><div class="k57-ord" role="group" aria-label="Orden">' + [['rec', 'Recientes'], ['ant', 'Antiguas'], ['az', 'A–Z']].map(function (o) {
+      return '<button type="button" class="k57-ch" data-r59="orden" data-v="' + o[0] + '" aria-pressed="' + (F.orden === o[0]) + '">' + o[1] + '</button>';
+    }).join('') + '</div><button type="button" class="k57-ch k57-fb" data-r59="abrir">' + K57_AJ + '<span>Filtros</span><b class="fl-act"' + (n ? '' : ' hidden') + '>' + n + '</b></button></div>';
+}
+function r59Grupo(fm, nombre, l) {
+  const F = r59E(), lim = F.lim[fm] || 25, c = recFmtColor(fm);
+  return '<section class="r54-g r55-g r59-g2" style="--tc:' + c + '" aria-label="' + esc(nombre) + '"><header class="r54-gh"><span class="r54-gi">' + t54Ico(fm, 18) + '</span><b>' + esc(nombre) + '</b><span class="r54-gn">' + l.length + '</span></header>' +
+    l.slice(0, lim).map(r55Fila).join('') + (l.length > lim ? '<button type="button" class="r55-ver" data-r59="mas" data-v="' + fm + '">Ver ' + Math.min(25, l.length - lim) + ' más (' + (l.length - lim) + ' sin mostrar)' + R55_CHEV + '</button>' : '') + '</section>';
+}
+function r59ListaHTML() {
+  const F = r59E(), todas = recPendientes(), l = r59Filtrados();
+  if (!r59Filtrando(F)) {
+    const gs = R54_GRUPOS.map(function (g) { return [g[0], g[1], l.filter(function (s) { return recFmt(s) === g[0]; })]; }).filter(function (g) { return g[2].length; });
+    const alguna = gs.some(function (g, i) { return r55Abierta(g[0], i === 0); });
+    return (gs.length > 1 ? '<div class="r59-tl"><button type="button" class="r55-todo" data-action="r55-todo">' + (alguna ? 'Plegar todo' : 'Abrir todo') + '</button></div>' : '') +
+      '<div class="r54-gs r55-gs">' + gs.map(function (g, i) { return r55Grupo(g[0], g[1], g[2], i === 0); }).join('') + '</div>';
+  }
+  if (!l.length) return '<div class="vacio-box"><strong>Nada con esos filtros.</strong><span>Tienes ' + todas.length + (todas.length === 1 ? ' pendiente' : ' pendientes') + ' en total.</span><button type="button" class="btn" data-r59="todo">Ver todo</button></div>';
+  const gs = R54_GRUPOS.map(function (g) { return [g[0], g[1], l.filter(function (s) { return recFmt(s) === g[0]; })]; }).filter(function (g) { return g[2].length; });
+  return '<p class="r59-n">' + (l.length === todas.length ? l.length + (l.length === 1 ? ' resultado' : ' resultados') : l.length + ' de ' + todas.length) + '</p><div class="r54-gs r55-gs">' + gs.map(function (g) { return r59Grupo(g[0], g[1], g[2]); }).join('') + '</div>';
+}
+function r59Pintar() {
+  const a = document.getElementById('r59-ctl'), b = document.getElementById('r59-lista');
+  if (a) { a.innerHTML = r59CtlHTML(); try { k57Centrar(); } catch (e) { /* nada */ } }
+  if (b) b.innerHTML = r59ListaHTML();
+  const v = document.getElementById('r59-ver'); if (v) { const n = r59Filtrados().length; v.textContent = 'Ver ' + n + (n === 1 ? ' resultado' : ' resultados'); }
+  const l = document.getElementById('r59-lim'); if (l) l.hidden = !r59Activos(r59E());
+}
+function vistaRecs() {
+  if (!estado.sesion) return '<a class="volver" href="#tejidos">Tejidos</a><div class="vacio-box"><strong>Esto es solo para ti.</strong><span>Las recomendaciones no se publican.</span>' + (estado.iniciado ? '<a class="btn prim" href="#entrar">Entrar</a>' : '') + '</div>';
+  const p = recPendientes(), h = recHechas(), tab = estado.recTab === 'hechas' ? 'hechas' : 'pend';
+  const chip = function (t, txt, n) { return '<button type="button" class="chip" aria-pressed="' + (tab === t) + '" data-action="rec-tab" data-t="' + t + '">' + txt + ' <small>' + n + '</small></button>'; };
+  const cab = '<header class="tl-cab r54-cab"><div><h1 class="pag">Recomen<span>daciones</span></h1><p class="tl-sub">' + p.length + (p.length === 1 ? ' pendiente' : ' pendientes') + ' · ' + h.length + (h.length === 1 ? ' hecha' : ' hechas') + ' · solo tú</p></div>' +
+    '<button type="button" class="r55-plus" data-action="rec-nueva" aria-label="Anotar algo que me recomendaron">' + R55_PLUS + '</button></header>' + avisosSemillas();
+  let cuerpo;
+  if (estado.cargando && !estado.semillas.length) cuerpo = '<div class="vacio-box"><strong>Cargando…</strong></div>';
+  else if (tab === 'pend') {
+    cuerpo = p.length ? '<div class="k57-q r59-q">' + K57_LUPA + '<input class="in" id="r59-q" type="search" data-r59q="1" value="' + esc(r59E().q) + '" placeholder="Buscar en tus recomendaciones…" autocomplete="off" aria-label="Buscar en tus recomendaciones"></div><div id="r59-ctl" class="r59-ctl">' + r59CtlHTML() + '</div><div id="r59-lista">' + r59ListaHTML() + '</div>'
+      : '<div class="vacio-box"><strong>No tienes nada pendiente.</strong><span>Cuando alguien te recomiende algo, toca el «+» y queda aquí.</span></div>';
+  } else {
+    cuerpo = h.length ? '<div class="r54-g r54-gh2" style="--tc:' + REC_COLOR + '">' + h.map(r54Hecha).join('') + '</div>' : '<div class="vacio-box"><strong>Todavía no has marcado ninguna.</strong><span>Las que vayas terminando aparecen aquí con la fecha.</span></div>';
+  }
+  return '<div class="t54 r54 r55 r59">' + cab + '<div class="tj-fil tl-chips r55-fil" role="group" aria-label="Pendientes o hechas">' + chip('pend', 'Pendientes', p.length) + chip('hechas', 'Hechas', h.length) + '</div>' + cuerpo + '</div>';
+}
+
+/* ---------- la hoja de filtros ---------- */
+function r59Cuerpo() {
+  const F = r59E(), O = r59Opc(F.fm); let h = '';
+  h += k57Sec('Recomendado hace', '<div class="k57-chs">' + R59_HACE.map(function (x) { return r59Ch('hace', x[0], x[1], F.hace === x[0], O.hace[x[0]]); }).join('') + '</div>');
+  const qs = r59Top(O.quien, 12); if (F.quien && qs.indexOf(F.quien) < 0) qs.push(F.quien);
+  if (qs.length) h += k57Sec('Quién te la recomendó', '<div class="k57-chs">' + qs.map(function (x) { return r59Ch('quien', x, x, F.quien === x, O.quien[x] || 0); }).join('') + '</div>');
+  const gs = r59Top(O.gen, 60); F.gen.forEach(function (g) { if (gs.indexOf(g) < 0) gs.push(g); });
+  h += k57Sec('Género', gs.length ? (gs.length > 8 ? '<input class="in k57-bus" type="search" placeholder="Buscar género…" autocomplete="off" aria-label="Buscar género">' : '') + '<div class="k57-chs k57-sc">' + gs.map(function (g) { return r59Ch('gen', g, g, F.gen.indexOf(g) >= 0, O.gen[g] || 0); }).join('') + '</div>'
+    : '<p class="ayuda">Los géneros se guardan al anotar con el buscador. Todavía no hay ninguno.</p>');
+  if (F.fm && O.ano) h += k57Sec('Año', '<div class="k57-rg"><input class="in" type="number" inputmode="numeric" min="1" max="2999" data-r59y="ya" value="' + esc(F.ya) + '" placeholder="Desde" aria-label="Año desde"><span>a</span><input class="in" type="number" inputmode="numeric" min="1" max="2999" data-r59y="yb" value="' + esc(F.yb) + '" placeholder="Hasta" aria-label="Año hasta"></div>');
+  const uno = function (tit, k, o) { const l = r59Top(o, 14); if (F[k] && l.indexOf(F[k]) < 0) l.push(F[k]); return l.length ? k57Sec(tit, '<div class="k57-chs">' + l.map(function (x) { return r59Ch(k, x, x, F[k] === x, o[x] || 0); }).join('') + '</div>') : ''; };
+  if (F.fm === 'libro') h += uno('Autor', 'autor', O.autor);
+  if (F.fm === 'juego') h += uno('Plataforma', 'plat', O.plat);
+  if (F.fm === 'banda') h += uno('País', 'pais', O.pais);
+  return h;
+}
+function r59Abrir() {
+  const n = r59Filtrados().length, a = r59Activos(r59E());
+  const h = abrirHoja('hoja-r59f', '<div class="hoja-c pop k57-hoja"><div class="k57-cab"><h2 class="pop-t">Filtros</h2><div class="k57-cab-b"><button type="button" class="link-b" id="r59-lim" data-r59="limpiar"' + (a ? '' : ' hidden') + '>Limpiar</button>' +
+    '<button type="button" class="pop-x" data-r59="cerrar" aria-label="Cerrar">' + ICO_X + '</button></div></div><div class="fl k57-cuerpo" id="r59-cu">' + r59Cuerpo() + '</div>' +
+    '<div class="pop-pie"><button type="button" class="btn prim pop-g" id="r59-ver" data-r59="cerrar">Ver ' + n + (n === 1 ? ' resultado' : ' resultados') + '</button></div></div>');
+  h.classList.add('hoja-pop'); h.setAttribute('aria-label', 'Filtros');
+}
+function r59RepCuerpo() { const c = document.getElementById('r59-cu'); if (!c) return; const y = c.scrollTop; c.innerHTML = r59Cuerpo(); c.scrollTop = y; }
+document.addEventListener('click', function (e) {
+  const b = e.target && e.target.closest ? e.target.closest('[data-r59]') : null;
+  if (!b) { if (e.target && e.target.id === 'hoja-r59f') cerrarHoja('hoja-r59f'); return; }
+  const a = b.dataset.r59, v = b.dataset.v, F = r59E();
+  if (a === 'abrir') { r59Abrir(); return; }
+  if (a === 'cerrar') { cerrarHoja('hoja-r59f'); return; }
+  if (a === 'fm') { F.fm = v; F.gen = []; F.plat = ''; F.autor = ''; F.pais = ''; F.ya = ''; F.yb = ''; F.lim = {}; }
+  else if (a === 'orden') F.orden = v;
+  else if (a === 'mas') F.lim[v] = (F.lim[v] || 25) + 25;
+  else if (a === 'todo') { F.fm = ''; F.q = ''; F.hace = ''; F.gen = []; F.quien = ''; F.plat = ''; F.autor = ''; F.pais = ''; F.ya = ''; F.yb = ''; F.lim = {}; const q = document.getElementById('r59-q'); if (q) q.value = ''; }
+  else if (a === 'limpiar') { F.hace = ''; F.gen = []; F.quien = ''; F.plat = ''; F.autor = ''; F.pais = ''; F.ya = ''; F.yb = ''; F.lim = {}; }
+  else if (a === 'gen') { const i = F.gen.indexOf(v); if (i >= 0) F.gen.splice(i, 1); else F.gen.push(v); F.lim = {}; }
+  else if (a === 'hace' || a === 'quien' || a === 'plat' || a === 'autor' || a === 'pais') { F[a] = F[a] === v ? '' : v; F.lim = {}; }
+  else return;
+  r59Pintar(); if (document.getElementById('r59-cu') && a !== 'cerrar') r59RepCuerpo();
+});
+document.addEventListener('input', function (e) {
+  const t = e.target; if (!t || !t.dataset) return;
+  if (t.dataset.r59q) { const F = r59E(); F.q = t.value; F.lim = {}; const b = document.getElementById('r59-lista'); if (b) b.innerHTML = r59ListaHTML(); }
+  else if (t.dataset.r59y) { const F = r59E(); F[t.dataset.r59y] = String(t.value || '').replace(/\D/g, '').slice(0, 4); F.lim = {}; r59Pintar(); }
+});
+
+/* centrar la pastilla activa en cada fila deslizable (la primera se queda pegada al borde) */
+function k57Centrar() {
+  document.querySelectorAll('.k57-ks').forEach(function (r) {
+    const a = r.querySelector('.k57-k[aria-pressed="true"]'); if (!a) return;
+    if (a === r.firstElementChild) { r.scrollLeft = 0; return; }
+    const ra = r.getBoundingClientRect(), aa = a.getBoundingClientRect();
+    r.scrollLeft = Math.max(0, r.scrollLeft + (aa.left - ra.left) - (r.clientWidth - aa.width) / 2);
+  });
+}
 
 /* =====================================================================
    8. ARRANQUE

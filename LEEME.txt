@@ -1,3 +1,14 @@
+NOVEDAD v59 (sin SQL)
+- Recomendaciones: lo mas reciente primero (boton "Antiguas" para ver las que llevan mas tiempo, y "A-Z").
+- Al anotar con el buscador se guarda tambien el genero (peliculas, series, libros, juegos y artistas), el autor (libros),
+  la plataforma (juegos) y el pais (artistas). Se ve bajo el titulo.
+- "Banda" ahora es "Artista". Album y cancion ya no se pueden anotar; los que ya tenias se quedan tal cual, en sus grupos "de antes".
+- Buscador y botones de formato arriba (Todo, Peliculas, Series, Juegos, Libros, Artistas) y boton "Filtros":
+  Recomendado hace (esta semana, este mes, 1 a 3 meses, mas de 3, mas de 6), quien te la recomendo, genero, ano y, segun el
+  formato, autor / plataforma / pais. Cada fila dice hace cuanto la anotaste (en naranja cuando lleva mas de un mes).
+- Libros: mejores portadas (si Google no tiene, se busca por ISBN en Open Library) y ya no salen repetidos.
+- Lo anotado antes de la v59 no tiene genero guardado: solo lo nuevo lo trae.
+
 NOVEDAD v58 (sin SQL)
 - Buscar de verdad en todos los formatos, tanto en Recomendaciones como al sembrar (crear una semilla):
   Libros: Google Books (portada + sinopsis en espanol); si no responde usa Open Library. Sin llave.
