@@ -1,3 +1,19 @@
+NOVEDAD v61 (sin SQL)
+- Botones naranja "Relieve": con borde grueso abajo (como una tecla), se hunden al tocarlos y la letra es blanca.
+  El naranja queda SOLO para botones y acciones (el +, Ya la vi, Anotar). Los filtros de detalle (Drama, Indie, casillas,
+  paradas de tiempo, barras) volvieron al lila.
+- Las 6 pastillas de formato (Todo ... Artistas) ahora caben completas; "Artistas" ya no se corta.
+- Agregar una recomendación, en 2 pasos:
+  Paso 1: escribes lo que te recomendaron (Mario Kart, Dune, Radiohead...) SIN elegir sección; la app busca a la vez en
+  TMDB (pelis y series), RAWG (juegos), Google Books/Open Library (libros), iTunes (álbumes y canciones) y MusicBrainz
+  (artistas) y muestra una sola lista diciendo qué es cada cosa. Avisa "Ya la tienes" (no se puede repetir) o "Ya la
+  calificaste". Si no aparece, "Anotarlo a mano" te deja escoger el formato.
+  Paso 2: eliges quién te la recomendó (con cuántas llevas de cada uno) o creas una "Persona nueva" con su color. Al
+  tocar "Anotar · de X" queda guardada, sale un aviso con "Deshacer" y vuelves al paso 1 con "Anotadas hace poco".
+- "Pegar varias de una vez" sigue disponible desde el paso 1.
+- Si no tienes la llave de TMDB o RAWG puesta en Ajustes, la búsqueda sigue con libros y música y te avisa qué falta.
+- Los créditos de TMDB y RAWG aparecen al final de la hoja de agregar.
+
 NOVEDAD v60 (sin SQL)
 - Recomendaciones estrenó diseño nuevo (el "Se pliega al bajar"): violeta noche de fondo, lila en las secciones y tu naranja
   #FF4B33 (con degradado, luz y brillito; nada plano). Esta pantalla ya usa la paleta nueva; el resto de la app se irá
