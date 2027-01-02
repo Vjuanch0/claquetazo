@@ -1,3 +1,21 @@
+NOVEDAD v60 (sin SQL)
+- Recomendaciones estrenó diseño nuevo (el "Se pliega al bajar"): violeta noche de fondo, lila en las secciones y tu naranja
+  #FF4B33 (con degradado, luz y brillito; nada plano). Esta pantalla ya usa la paleta nueva; el resto de la app se irá
+  adaptando poco a poco.
+- Arriba: título con "N en total", botones de formato (Todo, Películas, Series, Juegos, Libros, Artistas) y una franja
+  fina "Filtros" que arranca CERRADA. Al tocarla se abre dentro de la misma pantalla (sin pop-up) y, si bajas por la
+  lista, se pliega sola.
+- Dentro del filtro: "Hace cuánto la recomendaron" en una línea de paradas (Todo, Semana, Mes, 1-3 m, +3 m, +6 m) y
+  los géneros como filas con barra de proporción y contador (todos, con buscador y scroll propio). Cada formato cambia
+  su filtro extra: Películas/Series = Década, Libros = Autor, Juegos = Plataforma, Artistas = País. Lo anotado antes de
+  tener género/autor/etc. sale como "Sin género", "Sin autor"...
+- Se quitó el filtro "quién la recomendó" (la persona se sigue viendo al abrir una fila).
+- Toca una fila: se despliega la sinopsis con "Ya la vi" y "Quitar". "Quitar" pregunta "¿Quitarla de tu lista?" y, al
+  confirmar, avisa con "Deshacer" (5 segundos) antes de borrar de verdad.
+- "Hechas" pasó a un botoncito arriba a la derecha (junto al +).
+- Se quitó el buscador de texto y los botones Recientes/Antiguas/A-Z de la v59 (lo de "antiguas" queda en "Más antiguas
+  primero", abajo dentro del filtro, y en la parada +6 m).
+
 NOVEDAD v59 (sin SQL)
 - Recomendaciones: lo mas reciente primero (boton "Antiguas" para ver las que llevan mas tiempo, y "A-Z").
 - Al anotar con el buscador se guarda tambien el genero (peliculas, series, libros, juegos y artistas), el autor (libros),
