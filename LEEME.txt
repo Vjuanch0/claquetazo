@@ -1,3 +1,15 @@
+NOVEDAD v68 (sin SQL)
+- Nuevos colores en Recomendaciones y en el pop-up de agregar (diseño nº 5 «Terracota»): los botones son de contorno naranja
+  terracota (#C4603C) con letra naranja clara, redondos tipo pastilla (+, Anotar, Todo). El lila ahora es un poco más vivo (#9F7AEA):
+  título «Películas», rayita, pósters con letra blanca, botón «Hechas», borde de «Filtros».
+- Los fondos no cambian.
+
+NOVEDAD v67 (sin SQL)
+- Limpieza grande del código: se sacaron ~90 funciones y ~415 reglas de estilo viejas que ya nadie usaba (pantallas antiguas,
+  versiones repetidas de una misma función). La app pesa ~100 KB menos y se ve y funciona igual.
+- A partir de esta versión, este index.html limpio es la base; ya no se arma pegando parches.
+- En el pop-up de agregar se quitó "Anotadas hace poco": ahora solo buscas y ya.
+
 NOVEDAD v66 (sin SQL)
 - El pop-up de agregar usa EXACTAMENTE el fondo de la pantalla de Recomendaciones (violeta noche con difuminado lila arriba,
   verde azulado arriba a la derecha y un toque naranja abajo).
