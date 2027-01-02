@@ -1,3 +1,10 @@
+NOVEDAD v66 (sin SQL)
+- El pop-up de agregar usa EXACTAMENTE el fondo de la pantalla de Recomendaciones (violeta noche con difuminado lila arriba,
+  verde azulado arriba a la derecha y un toque naranja abajo).
+- El buscador de ese pop-up ya no tiene el borde lila: es gris translúcido y delgado, como la tira "Filtros".
+- Todo lo de adentro se hizo compacto: el botón "Anotar" (ahora chiquito, a la derecha), la barra de "¿Quién te la recomendó?",
+  las sugerencias, los atajos y el texto de la sinopsis. Nada pasa de ~40 px de alto.
+
 NOVEDAD v65 (sin SQL)
 - El pop-up de agregar recomendación ya no es plano: usa el mismo fondo difuminado de la pantalla (lila suave arriba,
   coral suave abajo a la derecha). Ese fondo queda como estándar ("--aluna-fondo") para las demás hojas y pantallas.

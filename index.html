@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#05181c">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="manifest" href="manifest.webmanifest?v=65">
-<link rel="icon" href="favicon.svg?v=65" type="image/svg+xml">
-<link rel="icon" href="favicon.ico?v=65" sizes="48x48">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=65">
+<link rel="manifest" href="manifest.webmanifest?v=66">
+<link rel="icon" href="favicon.svg?v=66" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=66" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=66">
 <style>:root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}img{max-width:100%}</style>
 <title>Aluna</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -2712,6 +2712,41 @@ body.r60-on .nav-i[aria-current="page"]{background:rgba(176,140,255,.16);color:#
 :root{--aluna-fondo:radial-gradient(95% 300px at 50% -70px,rgba(160,120,255,.34),transparent 72%) no-repeat,radial-gradient(80% 360px at 108% 102%,rgba(255,106,84,.17),transparent 72%) no-repeat,radial-gradient(60% 240px at -8% 58%,rgba(140,100,255,.10),transparent 72%) no-repeat,linear-gradient(180deg,#1a1430 0%,#120e22 100%)}
 .hoja-c.r61{background:var(--aluna-fondo)}
 .r61-hd{background:none}
+/* --- v66: fondo «igual que la pantalla» (opción 1) + TODO compacto en la hoja de agregar --- */
+:root{--aluna-fondo:radial-gradient(90% 420px at 50% -60px,rgba(160,120,255,.22),transparent 70%) no-repeat,radial-gradient(80% 50% at 94% -6%,rgba(18,118,120,.46),transparent 72%) no-repeat,radial-gradient(60% 36% at -6% 104%,rgba(255,106,19,.10),transparent 70%) no-repeat,#0d0a16}
+.hoja-c.r61{background:var(--aluna-fondo)}
+/* títulos y cierre más discretos */
+.r61-hd{padding:12px 16px 2px}
+.r61-ti{font-size:1.08rem}
+.r61-x{width:30px;height:30px}
+/* buscador: gris translúcido delgado, como la tira «Filtros» (nada de borde lila) */
+.r61-sbw{padding:8px 16px 6px}
+.r61-sb{height:36px;border-radius:9px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);box-shadow:none;color:#b08cff}
+.r61-sb:focus-within{border-color:rgba(190,160,255,.42);box-shadow:none}
+.r61-sb input{height:34px;font-size:.92rem}
+.r61-cl{width:24px;height:24px}
+/* botones y campos compactos (máx. 36–40 px) */
+.r61-go{display:inline-flex;align-items:center;justify-content:center;width:auto;min-height:0;height:34px;padding:0 20px;border-radius:10px;font-size:.84rem}
+.r61-go2{min-height:0;height:34px;font-size:.84rem;border-radius:10px}
+.r62-gow{display:flex;justify-content:flex-end;margin-top:10px}
+.r62-px{height:36px;padding:0 5px 0 10px;border-radius:9px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04)}
+.r62-px.f{border-color:rgba(190,160,255,.42);box-shadow:none}
+.r62-px.has{border-color:rgba(176,140,255,.45);background:rgba(176,140,255,.08)}
+.r62-px input{height:34px;font-size:.9rem}
+.r62-ch{font-size:.84rem}
+.r62-x{width:24px;height:24px}
+.r62-sg{min-height:40px}
+.r62-sg .sn{font-size:.86rem}
+.r62-qc{min-height:26px;font-size:.74rem}
+.r62-qk{margin-top:7px}
+.r64-ex .r62-sy,.r62-sy{font-size:.78rem;line-height:1.45}
+.r64-ex .r62-low{margin-top:10px}
+.r61-ql{margin-bottom:6px;font-size:.6rem}
+.r61-nf{min-height:38px;font-size:.84rem}
+.r61-sec{min-height:34px;font-size:.82rem;border-radius:9px}
+.r61-in{height:36px;font-size:.9rem}
+.r61-fm{min-height:40px}
+.r61-toast{height:38px}
 
 </style>
 </head>
