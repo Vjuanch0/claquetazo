@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#05181c">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="manifest" href="manifest.webmanifest?v=57">
-<link rel="icon" href="favicon.svg?v=57" type="image/svg+xml">
-<link rel="icon" href="favicon.ico?v=57" sizes="48x48">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=57">
+<link rel="manifest" href="manifest.webmanifest?v=58">
+<link rel="icon" href="favicon.svg?v=58" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=58" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=58">
 <style>:root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}img{max-width:100%}</style>
 <title>Aluna</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -2326,6 +2326,12 @@ a.r54-in:hover strong{color:var(--lilac)}
 .k57-av>summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--ink-dim);border-bottom:2px solid var(--ink-dim);transform:rotate(45deg);margin-left:auto;margin-right:2px;flex:none;transition:transform .2s}
 .k57-av[open]>summary::after{transform:rotate(-135deg)}
 .k57-av>summary small{margin-left:8px}
+/* v58 */
+.r55-hint a,.bt-pie a{color:#ff9a3c}
+.bt-key ol{padding-left:20px}
+/* el panel viejo «Buscar y traer» sobra: la búsqueda ya va pegada al título */
+.hoja-c.pe #bt{display:none!important}
+
 </style>
 </head>
 <body>
@@ -13372,6 +13378,252 @@ render = function (cambioDeRuta) {
   } catch (e) { /* nada */ }
 };
 
+
+
+/* =====================================================================
+   v58: una sola búsqueda para todo (Recomendaciones y Sembrar)
+   - Libros: Google Books (portada + sinopsis en español), con Open Library de respaldo. Sin llave.
+   - Álbumes y canciones: iTunes (portada, banda, año). Bandas: MusicBrainz. Sin llave.
+   - Juegos: RAWG (necesita una llave gratis, se pega una vez en Ajustes).
+   - Libro, juego y canción pasan a la Plantilla Edición, igual que película y serie.
+   ===================================================================== */
+const K58_HOSTS = /^https:\/\/(image\.tmdb\.org|covers\.openlibrary\.org|books\.google\.com|books\.googleusercontent\.com|[a-z0-9-]+\.mzstatic\.com|media\.rawg\.io|coverartarchive\.org)\//;
+function r55Url(u) { u = String(u || '').replace(/^http:\/\//i, 'https://'); return K58_HOSTS.test(u) ? u : ''; }
+
+async function k58Json(url, ms) {
+  const c = typeof AbortController === 'function' ? new AbortController() : null, t = c ? setTimeout(function () { c.abort(); }, ms || 10000) : 0;
+  let r; try { r = await fetch(url, c ? { signal: c.signal } : undefined); } catch (e) { throw new Error('red'); } finally { if (t) clearTimeout(t); }
+  if (r.status === 401 || r.status === 403) throw new Error('llave');
+  if (!r.ok) throw new Error('http' + r.status);
+  return r.json();
+}
+const k58Ano = v => { const m = /(\d{4})/.exec(String(v || '')); return m ? m[1] : ''; };
+const k58Texto = h => { try { return (new DOMParser().parseFromString('<body>' + String(h || '').replace(/<br\s*\/?>/gi, '\n').replace(/<\/p>/gi, '\n') + '</body>', 'text/html').body.textContent || '').replace(/\n{3,}/g, '\n\n').trim(); } catch (e) { return String(h || '').replace(/<[^>]+>/g, ''); } };
+const k58Img = (u, z) => String(u || '').replace(/^http:\/\//i, 'https://').replace(/&edge=curl/g, '').replace(/zoom=\d/, 'zoom=' + (z || 2));
+
+/* ---------- libros ---------- */
+async function k58Libros(q) {
+  let l = [];
+  try {
+    const j = await k58Json('https://www.googleapis.com/books/v1/volumes?' + new URLSearchParams({ q: q, maxResults: '10', printType: 'books', fields: 'items(id,volumeInfo(title,subtitle,authors,publishedDate,description,imageLinks,language))' }).toString());
+    const visto = {};
+    (j.items || []).forEach(function (x) {
+      const v = x.volumeInfo || {}; if (!v.title) return;
+      const tit = String(v.title + (v.subtitle ? ': ' + v.subtitle : '')).slice(0, 200), aut = (v.authors || []).slice(0, 3), k = norm(tit) + '|' + norm(aut[0] || '');
+      if (visto[k]) return; visto[k] = 1;
+      const im = v.imageLinks || {}, port = im.thumbnail || im.smallThumbnail || '';
+      l.push({ id: 'gb:' + x.id, titulo: tit, ano: k58Ano(v.publishedDate), extra: aut.slice(0, 2).join(', '), autor: aut.join(', ').slice(0, 200), sinopsis: k58Texto(v.description).slice(0, 1500), portada: port ? k58Img(port, 1) : '', poster: port ? k58Img(port, 3) : '' });
+    });
+    l.sort(function (a, b) { return (b.portada ? 1 : 0) - (a.portada ? 1 : 0); });   // primero los que traen portada (el orden de Google se mantiene entre iguales)
+    l = l.slice(0, 6);
+  } catch (e) { l = []; }
+  if (l.length) return l;
+  const j2 = await k58Json('https://openlibrary.org/search.json?' + new URLSearchParams({ q: q, limit: '6', fields: 'key,title,author_name,first_publish_year,cover_i' }).toString());
+  return (j2.docs || []).slice(0, 6).map(function (d) {
+    const p = d.cover_i ? 'https://covers.openlibrary.org/b/id/' + d.cover_i + '-M.jpg' : '';
+    return { id: d.key, titulo: String(d.title || '').slice(0, 200), ano: d.first_publish_year ? String(d.first_publish_year) : '', extra: (d.author_name || []).slice(0, 2).join(', '), autor: (d.author_name || []).slice(0, 3).join(', ').slice(0, 200), sinopsis: '', portada: p, poster: p ? p.replace('-M.jpg', '-L.jpg') : '' };
+  });
+}
+
+/* ---------- música ---------- */
+async function k58Musica(tipo, q) {
+  const ent = tipo === 'album' ? 'album' : 'song';
+  const j = await k58Json('https://itunes.apple.com/search?' + new URLSearchParams({ term: q, media: 'music', entity: ent, limit: '12', lang: 'es_es' }).toString());
+  const visto = {}, out = [];
+  (j.results || []).forEach(function (r) {
+    const art = r.artworkUrl100 || r.artworkUrl60 || '', p = art ? art.replace(/\/\d+x\d+(bb)?\./, '/200x200bb.') : '', g = art ? art.replace(/\/\d+x\d+(bb)?\./, '/800x800bb.') : '';
+    if (tipo === 'album') {
+      if (!r.collectionName) return; const k = norm(r.collectionName) + '|' + norm(r.artistName); if (visto[k]) return; visto[k] = 1;
+      out.push({ id: 'it:' + r.collectionId, titulo: String(r.collectionName).replace(/\s+-\s+(Single|EP)$/i, '').slice(0, 200), ano: k58Ano(r.releaseDate), banda: String(r.artistName || '').slice(0, 80), extra: [r.artistName, r.trackCount ? r.trackCount + ' canciones' : ''].filter(Boolean).join(' · '), portada: p, poster: g });
+    } else {
+      if (!r.trackName) return; const k = norm(r.trackName) + '|' + norm(r.artistName) + '|' + norm(r.collectionName || ''); if (visto[k]) return; visto[k] = 1;
+      out.push({ id: 'it:' + r.trackId, titulo: String(r.trackName).slice(0, 200), ano: k58Ano(r.releaseDate), banda: String(r.artistName || '').slice(0, 80), album: String(r.collectionName || '').replace(/\s+-\s+(Single|EP)$/i, '').slice(0, 120), extra: [r.artistName, r.collectionName].filter(Boolean).join(' · '), portada: p, poster: g });
+    }
+  });
+  return out.slice(0, 8);
+}
+async function k58Banda(q) {
+  const l = await dsBuscarBanda(q);
+  return l.slice(0, 8).map(function (x) { return { id: 'mb:' + x.id, titulo: x.titulo, ano: x.ano, extra: x.extra, portada: '', art: x.art }; });
+}
+
+/* ---------- juegos (RAWG) ---------- */
+const k58KeyRawg = () => { try { return (localStorage.getItem('aluna_rawg') || '').trim(); } catch (e) { return ''; } };
+function k58GuardarRawg(v) { try { v = String(v || '').trim(); if (v) localStorage.setItem('aluna_rawg', v); else localStorage.removeItem('aluna_rawg'); } catch (e) { /* nada */ } k58SubirRawg(v); }
+async function k58SubirRawg(v) {
+  if (!sb || !estado.sesion || estado.llaveSql === false) return;
+  try { if (v) await sb.from('aluna_ajustes').upsert({ user_id: estado.sesion.id, clave: 'rawg', valor: v }, { onConflict: 'user_id,clave' }); else await sb.from('aluna_ajustes').delete().eq('clave', 'rawg'); } catch (e) { /* queda en este aparato */ }
+}
+async function k58SyncRawg() {
+  if (!sb || !estado.sesion || estado.rawgVista || estado.llaveSql === false) return;
+  try {
+    const r = await sb.from('aluna_ajustes').select('valor').eq('clave', 'rawg'); if (r.error) return; estado.rawgVista = true;
+    const remota = r.data && r.data[0] ? String(r.data[0].valor || '').trim() : '', local = k58KeyRawg();
+    if (remota && remota !== local) { try { localStorage.setItem('aluna_rawg', remota); } catch (e) { /* nada */ } }
+    else if (local && !remota) k58SubirRawg(local);
+  } catch (e) { /* luego */ }
+}
+const cargarSemillas_v57 = cargarSemillas;
+cargarSemillas = async function () { await cargarSemillas_v57(); k58SyncRawg(); };
+const K58_PLAT = { 'PC': 'PC', 'PlayStation 5': 'PS5', 'PlayStation 4': 'PS4', 'PlayStation 3': 'PS3', 'PlayStation 2': 'PS2', 'PlayStation': 'PS1', 'Xbox One': 'Xbox One', 'Xbox Series S/X': 'Xbox Series', 'Xbox 360': 'Xbox 360', 'Nintendo Switch': 'Switch', 'iOS': 'iOS', 'Android': 'Android', 'macOS': 'Mac', 'Linux': 'Linux' };
+const K58_GEN = { Action: 'Acción', Adventure: 'Aventura', 'Role-playing (RPG)': 'RPG', RPG: 'RPG', Strategy: 'Estrategia', Sports: 'Deportes', Indie: 'Indie', Shooter: 'Acción', Racing: 'Deportes', Massively: 'Cooperativo' };
+async function k58Juegos(q) {
+  const k = k58KeyRawg(); if (!k) throw new Error('sin-llave-rawg');
+  const j = await k58Json('https://api.rawg.io/api/games?' + new URLSearchParams({ key: k, search: q, page_size: '8', search_precise: 'true' }).toString());
+  return (j.results || []).slice(0, 8).map(function (g) {
+    const plat = (g.platforms || []).map(function (p) { const n = p.platform && p.platform.name; return K58_PLAT[n] || ''; }).filter(Boolean).filter(function (x, i, a) { return a.indexOf(x) === i; });
+    return { id: 'rw:' + g.id, rawg: g.id, titulo: String(g.name || '').slice(0, 200), ano: k58Ano(g.released), fecha: g.released || '', extra: plat.slice(0, 4).join(', '), plataforma: plat.slice(0, 2).join(', '), generos: (g.genres || []).map(function (x) { return K58_GEN[x.name] || ''; }).filter(Boolean), portada: g.background_image || '', poster: g.background_image || '', sinopsis: '' };
+  });
+}
+async function k58DetalleJuego(it) {
+  const k = k58KeyRawg(); if (!k || !it.rawg) return it;
+  try { const d = await k58Json('https://api.rawg.io/api/games/' + it.rawg + '?' + new URLSearchParams({ key: k }).toString()); it.sinopsis = String(d.description_raw || k58Texto(d.description) || '').slice(0, 1500); } catch (e) { /* sin sinopsis */ }
+  return it;
+}
+
+/* ---------- una sola entrada ---------- */
+function k58Buscar(tipo, q) {
+  if (tipo === 'libro') return k58Libros(q);
+  if (tipo === 'album' || tipo === 'cancion') return k58Musica(tipo, q);
+  if (tipo === 'banda') return k58Banda(q);
+  if (tipo === 'juego') return k58Juegos(q);
+  return Promise.resolve([]);
+}
+const K58_QUIEN = { libro: 'Datos de Google Books (o Open Library).', album: 'Datos e imágenes de iTunes.', cancion: 'Datos e imágenes de iTunes.', juego: 'Datos de RAWG.', banda: 'Datos de MusicBrainz (o iTunes si no responde).' };
+function k58KeyRawgHTML(aj) {
+  return '<div class="bt-key"><p><b>Para buscar juegos falta tu llave gratis de RAWG</b> (una sola vez):</p>' +
+    '<ol><li>Crea una cuenta gratis en <a href="https://rawg.io/signup" target="_blank" rel="noopener">rawg.io</a>.</li><li>Entra a <a href="https://rawg.io/apidocs" target="_blank" rel="noopener">rawg.io/apidocs</a>, toca «Get API Key» y llena el formulario corto.</li><li>Copia la llave y pégala aquí.</li></ol>' +
+    '<div class="bt-fila"><input id="rw-key' + (aj ? '-aj' : '') + '" class="in" type="text" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="Pega tu llave de RAWG"><button type="button" class="btn prim" data-action="rw-guardar"' + (aj ? ' data-aj="1"' : '') + '>Guardar llave</button></div></div>';
+}
+
+/* ---------- Recomendaciones ---------- */
+['juego', 'album', 'cancion', 'banda'].forEach(function (x) { if (R55_BUSCA.indexOf(x) < 0) R55_BUSCA.push(x); });
+const r55Consulta_v57 = r55Consulta;
+r55Consulta = async function (fm, q) { return fm === 'pelicula' || fm === 'serie' ? r55Consulta_v57(fm, q) : k58Buscar(fm, q); };
+async function r55Buscar() {
+  const f = estado.recF; if (!f) return;
+  const q = String(f.titulo || '').trim(), mi = ++r55Seq;
+  if (R55_BUSCA.indexOf(f.formato) < 0) { f.res = { e: 'nobusca', l: [] }; r55Pintar(); return; }
+  if (q.length < 2) { f.res = { e: 'idle', l: [] }; r55Pintar(); return; }
+  f.res = { e: 'cargando', l: [] }; r55Pintar();
+  try {
+    const l = await r55Consulta(f.formato, q);
+    if (mi !== r55Seq || estado.recF !== f) return;
+    f.res = { e: l.length ? 'ok' : 'vacio', l: l };
+  } catch (err) {
+    if (mi !== r55Seq || estado.recF !== f) return;
+    const m = err && err.message;
+    f.res = { e: m === 'sin-llave' ? 'sinllave' : (m === 'sin-llave-rawg' ? 'rawgsin' : (m === 'llave' ? (f.formato === 'juego' ? 'rawgmala' : 'llavemala') : 'error')), l: [] };
+  }
+  r55Pintar();
+}
+const r55ResHTML_v57 = r55ResHTML;
+r55ResHTML = function () {
+  const f = estado.recF, r = f && f.res; if (!r) return r55ResHTML_v57();
+  if (r.e === 'rawgsin') return k58KeyRawgHTML(false);
+  if (r.e === 'rawgmala') return '<p class="r55-aviso">RAWG no aceptó tu llave. Revísala en Ajustes. Puedes anotarlo igual.</p>';
+  return r55ResHTML_v57();
+};
+const r55Pick_v57 = r55Pick;
+r55Pick = function (i) {
+  r55Pick_v57(i);
+  const f = estado.recF; if (!f || !f.sel) return;
+  if (f.sel.rawg && !f.sel.sinopsis && !f.sel.p) f.sel.p = k58DetalleJuego(f.sel);   // la sinopsis del juego se trae aparte
+  if (!f.sel.banda) return;
+  if (!String(f.banda || '').trim()) { f.banda = f.sel.banda; const b = document.getElementById('rec-banda'); if (b && !b.value.trim()) b.value = f.sel.banda; }
+};
+
+/* ---------- Sembrar: libro, juego, canción y álbum pasan a la Plantilla Edición y buscan ---------- */
+Object.assign(PE_TIPOS, { libro: 1, juego: 1, cancion: 1 });
+Object.assign(PE_FECHAS, { libro: [['estreno', 'Publicado']], juego: [['estreno', 'Salió']] });
+Object.assign(F3_FECHAS, { libro: [['estreno', 'Publicado']], juego: [['estreno', 'Salió']] });
+['libro', 'juego', 'cancion', 'album'].forEach(function (x) { TS_TIPOS[x] = 1; });
+const tsBuscarTipo_v57 = tsBuscarTipo;
+tsBuscarTipo = async function (tipo, q) {
+  if (tipo !== 'libro' && tipo !== 'juego' && tipo !== 'cancion' && tipo !== 'album') return tsBuscarTipo_v57(tipo, q);
+  return (await k58Buscar(tipo, q)).map(function (x) { return Object.assign({}, x, { miniatura: x.portada || '' }); });
+};
+async function tsBuscar() {
+  const s = estado.sem, i = document.getElementById('s-titulo'); if (!tsOk(s) || !i) return;
+  const q = i.value.trim(); if (q.length < 2) { tsMostrar(false); return; }
+  const tmdb = s.tipo === 'pelicula' || s.tipo === 'serie' || s.tipo === 'persona';
+  if (tmdb && !btKey()) { const r = document.getElementById('ts-res'); if (r) { tsMostrar(true); r.innerHTML = btKeyHTML(); } return; }
+  if (s.tipo === 'juego' && !k58KeyRawg()) { const r = document.getElementById('ts-res'); if (r) { tsMostrar(true); r.innerHTML = k58KeyRawgHTML(false); } return; }
+  const n = ++tsSeq; tsMsg('Buscando…');
+  try { const res = await tsBuscarTipo(s.tipo, q); if (n !== tsSeq || estado.sem !== s) return; s.tsRes = res; tsPintar(res); }
+  catch (e) { if (n === tsSeq) tsMsg((e && e.message) === 'llave' && s.tipo === 'juego' ? 'RAWG no aceptó tu llave. Revísala en Ajustes.' : btMensaje(e)); }
+}
+async function k58Aplicar(s, it) {
+  const vacio = !!s.base, poner = function (k, v, max) { if (v && (!vacio || !s.datos[k])) s.datos[k] = String(v).slice(0, max || 200); };
+  if (s.tipo === 'juego') it = await k58DetalleJuego(it);
+  if (estado.sem !== s) return;
+  if (!vacio || !s.titulo) s.titulo = it.titulo || s.titulo;
+  poner('sinopsis', it.sinopsis, 1500);
+  if (s.tipo === 'libro') poner('autor', it.autor);
+  if (s.tipo === 'juego') { poner('plataforma', it.plataforma); (it.generos || []).forEach(function (g) { if (s.etiquetas.indexOf(g) < 0 && s.etiquetas.length < 24) s.etiquetas.push(g); }); }
+  if (s.tipo === 'album' || s.tipo === 'cancion') { poner('banda', it.banda, 80); if (s.tipo === 'cancion') poner('album', it.album, 120); }
+  if (s.tipo !== 'cancion') { const f = it.fecha ? btFechaPartes(it.fecha) : (it.ano ? { y: it.ano, m: '', d: '' } : null); if (f) btPonerFecha(s, 'estreno', f, vacio); }
+  const sinImg = await tsImagen(s, it.poster || it.portada, vacio); if (estado.sem !== s) return;
+  s.trae = null; s.tocado = true; s.refrescarPop = true; marcarSem(); abrirPop();
+  toast(sinImg ? 'Traje los datos, pero no pude bajar la imagen.' : 'Listo: revisa y toca Guardar.');
+}
+const tsElegir_v57 = tsElegir;
+tsElegir = async function (i) {
+  const s = estado.sem, it = s && s.tsRes && s.tsRes[i];
+  if (!s || !it || ['libro', 'juego', 'cancion', 'album'].indexOf(s.tipo) < 0) return tsElegir_v57(i);
+  tsMsg('Trayendo los datos de «' + it.titulo + '»…'); s.tsOff = true;
+  try { await k58Aplicar(s, it); } catch (e) { console.error(e); tsMsg('No pude traer los datos. Intenta otra vez.'); }
+};
+const abrirPop_v57 = abrirPop;
+abrirPop = function () {
+  abrirPop_v57();
+  try {
+    const s = estado.sem; if (!s || !K58_QUIEN[s.tipo] || s.tipo === 'banda') return;
+    const pie = document.querySelector('#ts .bt-pie'); if (!pie) return;
+    pie.innerHTML = esc(K58_QUIEN[s.tipo]) + (s.tipo === 'juego' ? ' <a href="https://rawg.io" target="_blank" rel="noopener">rawg.io</a>' : '');
+  } catch (e) { console.error('Buscar en sembrar:', e); }
+};
+
+/* ---------- la llave de RAWG: en el lugar donde se pide y en Ajustes ---------- */
+const vistaAjustes_v57 = vistaAjustes;
+vistaAjustes = function () {
+  let h = vistaAjustes_v57(); if (!estado.sesion) return h;
+  h = h.replace('Los libros usan Open Library y no piden llave.', 'Los libros usan Google Books y no piden llave.');
+  const k = k58KeyRawg();
+  const bloque = '<div class="ajuste"><h2>Buscar juegos (RAWG)</h2><p>' + (k ? 'Tu llave de RAWG está guardada.' : 'Para buscar juegos por su nombre pega tu llave gratis de RAWG. Pégala una sola vez.') + '</p>' +
+    (k ? '<div class="barra-g"><button type="button" class="btn" data-action="rw-quitar">Quitar la llave de este aparato</button></div>' : k58KeyRawgHTML(true).replace(/^<div class="bt-key"><p><b>[^<]*<\/b>[^<]*<\/p>/, '<div class="bt-key">')) +
+    '<p class="ayuda">Datos de <a href="https://rawg.io" target="_blank" rel="noopener">RAWG</a>. Los libros usan Google Books, la música usa iTunes y no piden llave.</p></div>';
+  const i = h.indexOf('<div class="ajuste"><h2>Copia de tus datos');
+  const j = h.indexOf('<h2>Buscar y traer (TMDB)');
+  if (j >= 0) { const r = /<div class="ajuste"|<details/g; r.lastIndex = j; const m = r.exec(h); return m ? h.slice(0, m.index) + bloque + h.slice(m.index) : h + bloque; }
+  return i >= 0 ? h.slice(0, i) + bloque + h.slice(i) : h + bloque;
+};
+document.addEventListener('click', function (e) {
+  const b = e.target.closest && e.target.closest('[data-action="rw-guardar"], [data-action="rw-quitar"]'); if (!b) return;
+  if (b.dataset.action === 'rw-quitar') { k58GuardarRawg(''); toast('Llave quitada de este aparato.'); render(false); return; }
+  const i = document.getElementById(b.dataset.aj ? 'rw-key-aj' : 'rw-key'), v = i ? i.value.trim() : '';
+  if (v.length < 20) { toast('Esa llave se ve muy corta. Cópiala completa.'); return; }
+  k58GuardarRawg(v); toast('Llave guardada.');
+  if (b.dataset.aj) { render(false); return; }
+  if (estado.recF && estado.recF.formato === 'juego') r55Buscar(); else if (estado.sem && estado.sem.tipo === 'juego') tsBuscar();
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Enter' && e.target && (e.target.id === 'rw-key' || e.target.id === 'rw-key-aj')) { e.preventDefault(); const b = e.target.parentNode.querySelector('[data-action="rw-guardar"]'); if (b) b.click(); }
+});
+
+/* libro y juego también llevan sinopsis en la Plantilla Edición */
+const peConstruir_v58 = peConstruir;
+peConstruir = function (h, c, s) {
+  peConstruir_v58(h, c, s);
+  try {
+    if ((s.tipo === 'libro' || s.tipo === 'juego') && !c.querySelector('#pe-sin')) {
+      const zt = c.querySelector('.pe-hero .pe-tit'); if (!zt) return;
+      const ta = document.createElement('textarea'); ta.className = 'pe-sin'; ta.id = 'pe-sin'; ta.rows = 2; ta.maxLength = 1500; ta.dataset.sin = '1';
+      ta.placeholder = 'Sinopsis: de qué trata'; ta.setAttribute('aria-label', 'Sinopsis'); ta.value = s.datos.sinopsis || '';
+      zt.appendChild(ta); peAutoTam();
+    }
+  } catch (e) { console.error('Sinopsis v58:', e); }
+};
 
 /* =====================================================================
    8. ARRANQUE

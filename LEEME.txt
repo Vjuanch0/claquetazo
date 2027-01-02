@@ -1,3 +1,12 @@
+NOVEDAD v58 (sin SQL)
+- Buscar de verdad en todos los formatos, tanto en Recomendaciones como al sembrar (crear una semilla):
+  Libros: Google Books (portada + sinopsis en espanol); si no responde usa Open Library. Sin llave.
+  Albumes y canciones: iTunes (portada, banda, ano). Sin llave.
+  Bandas: MusicBrainz (como antes).
+  Juegos: RAWG. Necesita una llave gratis UNA sola vez: rawg.io/apidocs -> Get API Key. Se pega donde la app la pide o en Ajustes.
+- Libro, juego y cancion ahora usan la misma plantilla de edicion que pelicula y serie (portada arriba, sinopsis, fecha "Publicado"/"Salio").
+- Ya no queda el hueco vacio en Recomendaciones: si algo no busca, te lo dice.
+
 NOVEDAD v57 (sin SQL)
 - Albumes sin canciones: traer discografia ya NO trae canciones (se quito la casilla). Las canciones las agregas tu a mano.
   Para limpiar lo que ya tienes: en la banda (o el album), menu de los tres puntos -> "Quitar canciones sin calificar".
