@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#05181c">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="manifest" href="manifest.webmanifest?v=64">
-<link rel="icon" href="favicon.svg?v=64" type="image/svg+xml">
-<link rel="icon" href="favicon.ico?v=64" sizes="48x48">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=64">
+<link rel="manifest" href="manifest.webmanifest?v=65">
+<link rel="icon" href="favicon.svg?v=65" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=65" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=65">
 <style>:root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}img{max-width:100%}</style>
 <title>Aluna</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -2708,6 +2708,10 @@ body.r60-on .nav-i[aria-current="page"]{background:rgba(176,140,255,.16);color:#
 .r64-ex .r62-low{margin-top:12px}
 .r64-w.on .r62-i{background:#b08cff;color:#1a1030;font-size:13px;line-height:1}
 .r64-w .r61-back{margin:0 0 6px}
+/* --- v65: el fondo difuminado de la pantalla (lila arriba, coral abajo a la derecha) también en las hojas/pop-ups --- */
+:root{--aluna-fondo:radial-gradient(95% 300px at 50% -70px,rgba(160,120,255,.34),transparent 72%) no-repeat,radial-gradient(80% 360px at 108% 102%,rgba(255,106,84,.17),transparent 72%) no-repeat,radial-gradient(60% 240px at -8% 58%,rgba(140,100,255,.10),transparent 72%) no-repeat,linear-gradient(180deg,#1a1430 0%,#120e22 100%)}
+.hoja-c.r61{background:var(--aluna-fondo)}
+.r61-hd{background:none}
 
 </style>
 </head>

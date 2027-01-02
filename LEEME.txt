@@ -1,3 +1,7 @@
+NOVEDAD v65 (sin SQL)
+- El pop-up de agregar recomendación ya no es plano: usa el mismo fondo difuminado de la pantalla (lila suave arriba,
+  coral suave abajo a la derecha). Ese fondo queda como estándar ("--aluna-fondo") para las demás hojas y pantallas.
+
 NOVEDAD v64 (sin SQL)
 - Agregar una recomendación: ahora la FILA SE ABRE AHÍ MISMO. Tocas el póster (tiene una "i" lila) o la fila y, debajo,
   salen la sinopsis, la barra "¿Quién te la recomendó?" (con autocompletado, "Crear «Nombre»" y "Recientes") y el botón
