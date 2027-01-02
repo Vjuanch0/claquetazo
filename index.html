@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#0f0a17">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="manifest" href="manifest.webmanifest?v=69">
-<link rel="icon" href="favicon.svg?v=69" type="image/svg+xml">
-<link rel="icon" href="favicon.ico?v=69" sizes="48x48">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=69">
+<link rel="manifest" href="manifest.webmanifest?v=71">
+<link rel="icon" href="favicon.svg?v=71" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=71" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=71">
 <style>:root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}img{max-width:100%}</style>
 <title>Aluna</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -10583,6 +10583,7 @@ async function btDetalle(tipo, it) {   // todo lo que se puede traer de ese cand
   const m = await btTmdb(base + it.id, { append_to_response: 'credits' });
   let sin = String(m.overview || '').trim();
   if (!sin) { try { const en = await btTmdb(base + it.id, { language: 'en-US' }); sin = String(en.overview || '').trim(); } catch (e) { /* sin sinopsis */ } }
+  sin = await trEs(sin);
   const cr = m.credits || {}, reparto = (cr.cast || []).slice(0, 8);
   const dirs = serie ? [] : (cr.crew || []).filter(function (c) { return c.job === 'Director'; }).slice(0, 2);
   const paises = serie ? (m.origin_country || []) : (m.production_countries || []).map(function (c) { return c.iso_3166_1; });
@@ -12065,7 +12066,7 @@ async function recGuardar() {
     if (banda && (f.formato === 'cancion' || f.formato === 'album')) datos.banda = banda;
     if (sel) {
       const u = r55Url(sel.portada); if (u) datos.portada = u;
-      if (sel.sinopsis) datos.sinopsis = String(sel.sinopsis).trim().slice(0, 700);
+      if (sel.sinopsis) datos.sinopsis = trCorta(await trEs(sel.sinopsis), 1000);
       if (sel.ano) datos.ano = String(sel.ano).slice(0, 4);
       if (sel.genero) datos.genero = String(sel.genero).slice(0, 80);
       if (sel.autor && f.formato === 'libro') datos.autor = String(sel.autor).slice(0, 120);
@@ -12445,7 +12446,7 @@ async function k57Lote() {
       if (busca) {
         try {
           const it = await k57Buscar1(f.formato, titulo, ano);
-          if (it) { const u = r55Url(it.portada); if (u) { datos.portada = u; conPortada++; } if (it.sinopsis) datos.sinopsis = String(it.sinopsis).trim().slice(0, 700); if (it.ano) datos.ano = String(it.ano).slice(0, 4); if (it.genero) datos.genero = String(it.genero).slice(0, 80); if (it.autor && f.formato === 'libro') datos.autor = String(it.autor).slice(0, 120); if (it.plataforma) datos.plataforma = String(it.plataforma).slice(0, 60); if (it.pais) datos.pais = String(it.pais).slice(0, 60); }
+          if (it) { const u = r55Url(it.portada); if (u) { datos.portada = u; conPortada++; } if (it.sinopsis) datos.sinopsis = trCorta(await trEs(it.sinopsis), 1000); if (it.ano) datos.ano = String(it.ano).slice(0, 4); if (it.genero) datos.genero = String(it.genero).slice(0, 80); if (it.autor && f.formato === 'libro') datos.autor = String(it.autor).slice(0, 120); if (it.plataforma) datos.plataforma = String(it.plataforma).slice(0, 60); if (it.pais) datos.pais = String(it.pais).slice(0, 60); }
         } catch (e) { const mm = e && e.message; if (mm === 'sin-llave' || mm === 'llave' || mm === 'sin-llave-rawg') { busca = false; aviso = mm === 'llave' ? 'la llave no fue aceptada' : (mm === 'sin-llave-rawg' ? 'falta tu llave de RAWG' : 'falta tu llave de TMDB'); } }
       }
       filas.push({ id: nuevoId(), tipo: 'recomendacion', titulo: titulo.slice(0, 200), contenido: '', publica: false, tejido: 'recomendaciones', datos: datos, etiquetas: [], fecha: null });
@@ -12499,6 +12500,63 @@ render = function (cambioDeRuta) {
 const K58_HOSTS = /^https:\/\/(image\.tmdb\.org|covers\.openlibrary\.org|books\.google\.com|books\.googleusercontent\.com|[a-z0-9-]+\.mzstatic\.com|media\.rawg\.io|coverartarchive\.org)\//;
 function r55Url(u) { u = String(u || '').replace(/^http:\/\//i, 'https://'); return K58_HOSTS.test(u) ? u : ''; }
 
+/* ---------- v71 · Sinopsis siempre en español ----------
+   Lo que llega en inglés (juegos de RAWG, libros, películas sin traducción en TMDB) se traduce solo, en el momento.
+   1.º el traductor gratis de Google (sin llave, sin límite publicado); si falla, 2.º MyMemory. Si los dos fallan, queda en inglés.
+   Ya guardada en la base, no se vuelve a traducir. */
+const TR = { memo: {} };
+const TR_EN = /\b(the|and|of|to|in|is|with|his|her|their|they|for|that|as|on|by|from|who|are|this|has|an|when|after|into|must|will)\b/gi;
+const TR_ES = /\b(el|la|los|las|de|del|que|y|en|con|un|una|por|para|su|sus|se|es|al|como|más|pero|lo|le|les)\b/gi;
+function trEsIngles(t) {
+  t = String(t || ''); if (t.length < 25) return false;
+  const en = (t.match(TR_EN) || []).length, es = (t.match(TR_ES) || []).length;
+  return en >= 3 && en > es;
+}
+function trPartir(t, max) {   // trozos de oraciones completas, de a lo sumo `max` letras
+  const partes = [], fr = t.split(/(?<=[.!?…])\s+/); let cur = '';
+  fr.forEach(function (f) {
+    while (f.length > max) { if (cur) { partes.push(cur); cur = ''; } partes.push(f.slice(0, max)); f = f.slice(max); }
+    if (cur && (cur + ' ' + f).length > max) { partes.push(cur); cur = f; } else cur = cur ? cur + ' ' + f : f;
+  });
+  if (cur) partes.push(cur);
+  return partes;
+}
+async function trFetch(url, ms) {
+  const c = typeof AbortController === 'function' ? new AbortController() : null, t = c ? setTimeout(function () { c.abort(); }, ms || 7000) : 0;
+  try { const r = await fetch(url, c ? { signal: c.signal } : undefined); if (!r.ok) throw new Error('http' + r.status); return await r.json(); }
+  finally { if (t) clearTimeout(t); }
+}
+async function trGoogle(t) {
+  const j = await trFetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=es&dt=t&q=' + encodeURIComponent(t));
+  if (!Array.isArray(j) || !Array.isArray(j[0])) throw new Error('forma');
+  const o = j[0].map(function (x) { return (x && x[0]) || ''; }).join('');
+  if (!o.trim()) throw new Error('vacío');
+  return o;
+}
+async function trMyMemory(t) {
+  const j = await trFetch('https://api.mymemory.translated.net/get?langpair=' + encodeURIComponent('en|es') + '&q=' + encodeURIComponent(t));
+  const o = String((j && j.responseData && j.responseData.translatedText) || '');
+  if (!o.trim() || Number(j.responseStatus) !== 200 || /MYMEMORY WARNING|QUERY LENGTH LIMIT/i.test(o)) throw new Error('mymemory');
+  return o;
+}
+async function trPartes(t, max, motor) {
+  const partes = trPartir(t, max), out = await Promise.all(partes.map(motor));
+  return out.join(' ').replace(/\s+/g, ' ').trim();
+}
+async function trEs(t) {   // devuelve la sinopsis en español; si no se pudo (o ya estaba en español), devuelve la misma
+  t = String(t || '').trim(); if (!t || !trEsIngles(t)) return t;
+  if (TR.memo[t]) return TR.memo[t];
+  let o = '';
+  try { o = await trPartes(t, 900, trGoogle); } catch (e) { o = ''; }
+  if (!o) { try { o = await trPartes(t, 450, trMyMemory); } catch (e2) { o = ''; } }
+  if (!o || o === t) return t;
+  TR.memo[t] = o; return o;
+}
+function trCorta(t, n) {   // recorta sin dejar la oración a medias
+  t = String(t || '').trim(); if (t.length <= n) return t;
+  const c = t.slice(0, n), i = Math.max(c.lastIndexOf('. '), c.lastIndexOf('! '), c.lastIndexOf('? '), c.lastIndexOf('.'));
+  return i > n * 0.6 ? c.slice(0, i + 1) : c.slice(0, n - 1).trim() + '…';
+}
 async function k58Json(url, ms) {
   const c = typeof AbortController === 'function' ? new AbortController() : null, t = c ? setTimeout(function () { c.abort(); }, ms || 10000) : 0;
   let r; try { r = await fetch(url, c ? { signal: c.signal } : undefined); } catch (e) { throw new Error('red'); } finally { if (t) clearTimeout(t); }
@@ -12705,6 +12763,7 @@ async function tsBuscar() {
 async function k58Aplicar(s, it) {
   const vacio = !!s.base, poner = function (k, v, max) { if (v && (!vacio || !s.datos[k])) s.datos[k] = String(v).slice(0, max || 200); };
   if (s.tipo === 'juego') it = await k58DetalleJuego(it);
+  if (it.sinopsis) { try { it = Object.assign({}, it, { sinopsis: await trEs(it.sinopsis) }); } catch (e0) { /* queda como vino */ } }
   if (estado.sem !== s) return;
   if (!vacio || !s.titulo) s.titulo = it.titulo || s.titulo;
   poner('sinopsis', it.sinopsis, 1500);
@@ -13165,33 +13224,55 @@ function r60Toast(msg, deshacer) {
   t.innerHTML = R60_IC.check + '<span class="tt2">' + esc(msg) + '</span>' + (deshacer ? '<button type="button" data-r60="deshacer">Deshacer</button>' : '');
   t.classList.add('on'); clearTimeout(R60.tt); R60.tt = setTimeout(function () { t.classList.remove('on'); }, 5200);
 }
+/* v70: «Quitar» borra de verdad AL INSTANTE (antes esperaba 5 s y, si refrescabas antes, la recomendación volvía).
+   «Deshacer» la vuelve a crear con el mismo id y la misma fecha. */
 async function r60Borrar(id) {
-  R60.pend = null;
-  try {
-    const x = await sb.from('semillas').delete().eq('id', id); if (x.error) throw x.error;
-    estado.semillas = estado.semillas.filter(function (s) { return s.id !== id; }); delete R60.oculta[id];
-    Copia.escribir(claveSem(), estado.semillas);
-  } catch (e) {
-    console.error(e); delete R60.oculta[id]; toast('No se pudo quitar. Intenta otra vez.');
-    if (location.hash.slice(1).indexOf('recomendaciones') >= 0) render(false);
+  let x = await sb.from('semillas').delete().eq('id', id).select('id');
+  if (x.error) throw x.error;
+  if (!(x.data && x.data.length)) { /* 0 filas: o ya no existía, o la base no dejó borrar */
+    const y = await sb.from('semillas').select('id').eq('id', id).limit(1);
+    if (y.error) throw y.error;
+    if (y.data && y.data.length) throw new Error('la base no borró la fila');
   }
 }
-function r60Soltar() { if (R60.pend) { clearTimeout(R60.pend.tm); const id = R60.pend.id; R60.pend = null; r60Borrar(id); } }
+function r60Soltar() { /* ya no hay nada pendiente: se borra al instante */ }
 function r60Quitar(id) {
   const s = estado.semillas.filter(function (x) { return x.id === id; })[0]; if (!s) return;
-  r60Soltar(); R60.oculta[id] = 1; R60.pend = { id: id, tm: setTimeout(function () { r60Borrar(id); }, 5200) };
+  R60.oculta[id] = 1;
   const S = r60E(); S.conf = ''; S.open = ''; const cab = r60Formato();
+  const pendiente = { id: id, s: s };
+  R60.pend = pendiente;
+  pendiente.prom = r60Borrar(id).then(function () {
+    pendiente.ok = true;
+    estado.semillas = estado.semillas.filter(function (z) { return z.id !== id; }); delete R60.oculta[id];
+    try { Copia.escribir(claveSem(), estado.semillas); } catch (e0) { /* nada */ }
+  }, function (e) {
+    console.error(e); pendiente.ok = false; delete R60.oculta[id]; if (R60.pend === pendiente) R60.pend = null;
+    const t = document.getElementById('r60-toast'); if (t) t.classList.remove('on');
+    toast('No se pudo quitar. Intenta otra vez.');
+    if (location.hash.slice(1).indexOf('recomendaciones') >= 0) render(false);
+  });
   if (cab) render(false); else { r60Sync(); const c = document.querySelector('.r60-cap'); if (c) c.textContent = recPendientes().length + ' en total'; }
   const gb = document.querySelector('.r60-gb small'); if (gb && estado.recTab !== 'hechas') gb.textContent = recHechas().length;
   r60Toast('«' + s.titulo + '» quitada de tus recomendaciones', true);
+  setTimeout(function () { if (R60.pend === pendiente) R60.pend = null; }, 5400);
 }
-function r60Deshacer() {
-  if (!R60.pend) return; clearTimeout(R60.pend.tm); delete R60.oculta[R60.pend.id]; R60.pend = null;
+async function r60Deshacer() {
+  const p = R60.pend; if (!p) return; R60.pend = null;
   const t = document.getElementById('r60-toast'); if (t) t.classList.remove('on');
+  try { await p.prom; } catch (e0) { /* ya avisó */ }
+  if (p.ok === false) { render(false); return; }
+  const s = p.s;
+  try {
+    const fila = { id: s.id, tipo: s.tipo, titulo: s.titulo, contenido: s.contenido || '', nota: s.nota, publica: !!s.publica, datos: s.datos || {}, etiquetas: s.etiquetas || [], fecha: s.fecha || null, created_at: new Date(s.creado).toISOString() };
+    if (estado.semColumnas !== false) fila.tejido = s.tejido;
+    const x = await sb.from('semillas').insert(fila); if (x.error) throw x.error;
+    if (!estado.semillas.some(function (z) { return z.id === s.id; })) estado.semillas.push(s);
+    delete R60.oculta[s.id];
+    try { Copia.escribir(claveSem(), estado.semillas); } catch (e0) { /* nada */ }
+  } catch (e) { console.error(e); toast('No pude deshacer. Vuelve a anotarla con el +.'); }
   render(false);
 }
-document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') r60Soltar(); });
-window.addEventListener('pagehide', r60Soltar);
 
 /* pendientes: ya no cuenta lo que acaba de quitarse (mientras se puede deshacer) */
 function recPendientes() { return estado.semillas.filter(function (s) { return esRec(s) && !recHecha(s) && !R60.oculta[s.id]; }).sort(function (a, b) { return a.creado - b.creado; }); }
@@ -13400,22 +13481,31 @@ function r61Cuerpo() { const c = document.getElementById('r61-cuerpo'); if (c) c
 /* ---------- fila abierta ---------- */
 function r62Item() { return R61.man ? R61.mitem : (R61.open >= 0 ? (R61.l[R61.open] || null) : null); }
 function r62SinHTML(it) {
+  if (it.traduciendo) return '<span class="r62-cg"><span class="r61-pt"></span>Traduciendo la sinopsis…</span>';
   if (it.sinopsis) return esc(it.sinopsis) + (it.sinEn ? ' <em class="r62-en">(en inglés)</em>' : '');
   if (it.cargando) return '<span class="r62-cg"><span class="r61-pt"></span>Buscando la sinopsis…</span>';
   return '<span class="r62-nosin">Sin sinopsis disponible. Te quedan el año y los datos de arriba para reconocerla.</span>';
 }
 async function r62Carga(it) {
-  if (!it || it.sinopsis || it.cargado) return;
-  it.cargado = true; it.cargando = true;
-  try {
-    if (it.rawg && it.fm === 'juego') await k58DetalleJuego(it);
-    if (!it.sinopsis && it.tmdb) {
-      const m = await btTmdb((it.tmdb === 'serie' ? '/tv/' : '/movie/') + it.id, { language: 'en-US' });
-      const sy = String((m && m.overview) || '').trim(); if (sy) { it.sinopsis = sy; it.sinEn = true; }
-    }
-  } catch (e) { /* se queda sin sinopsis */ }
-  it.cargando = false;
-  const el = document.getElementById('r62-sy'); if (el && r62Item() === it) el.innerHTML = r62SinHTML(it);
+  if (!it) return;
+  const pintar = function () { const el = document.getElementById('r62-sy'); if (el && r62Item() === it) el.innerHTML = r62SinHTML(it); };
+  if (!it.sinopsis && !it.cargado) {
+    it.cargado = true; it.cargando = true;
+    try {
+      if (it.rawg && it.fm === 'juego') await k58DetalleJuego(it);
+      if (!it.sinopsis && it.tmdb) {
+        const m = await btTmdb((it.tmdb === 'serie' ? '/tv/' : '/movie/') + it.id, { language: 'en-US' });
+        const sy = String((m && m.overview) || '').trim(); if (sy) { it.sinopsis = sy; it.sinEn = true; }
+      }
+    } catch (e) { /* se queda sin sinopsis */ }
+    it.cargando = false;
+  }
+  if (it.sinopsis && !it.trHecho && trEsIngles(it.sinopsis)) {   // v71: si llegó en inglés, se traduce ahí mismo
+    it.trHecho = true; it.traduciendo = true; pintar();
+    try { const t = await trEs(it.sinopsis); if (t && t !== it.sinopsis) { it.sinopsis = t; it.sinEn = false; } } catch (e3) { /* queda en inglés */ }
+    it.traduciendo = false;
+  }
+  pintar();
 }
 function r62PbHTML() {
   const a = R61.pick ? { n: R61.pick, h: (r61Gente().filter(function (p) { return p.k === norm(R61.pick); })[0] || {}).h } : null;
@@ -13519,13 +13609,14 @@ async function r61Anotar() {
     if (it.p) { try { await it.p; } catch (e0) { /* sin sinopsis */ } }
     if (it.fm === 'juego' && it.rawg && !it.sinopsis) { try { await k58DetalleJuego(it); } catch (e1) { /* sin sinopsis */ } }
     if (it.tmdb && !it.sinopsis) { try { const m = await btTmdb((it.tmdb === 'serie' ? '/tv/' : '/movie/') + it.id, { language: 'en-US' }); const sy = String((m && m.overview) || '').trim(); if (sy) it.sinopsis = sy; } catch (e2) { /* sin sinopsis */ } }
+    if (it.sinopsis && !it.trHecho) { try { it.sinopsis = await trEs(it.sinopsis); it.trHecho = true; } catch (e4) { /* queda como vino */ } }
     const titulo = String(it.titulo || '').trim().slice(0, 200), quien = String(R61.quien || '').trim().slice(0, 60);
     const datos = { formato: it.fm };
     if (quien) datos.quien = quien;
     const banda = it.manual ? String(R61.banda || '').trim() : String(it.banda || '').trim();
     if (banda && (it.fm === 'cancion' || it.fm === 'album')) datos.banda = banda.slice(0, 80);
     const u = r55Url(it.portada); if (u) datos.portada = u;
-    if (it.sinopsis) datos.sinopsis = String(it.sinopsis).trim().slice(0, 700);
+    if (it.sinopsis) datos.sinopsis = trCorta(it.sinopsis, 1000);
     if (it.ano) datos.ano = String(it.ano).slice(0, 4);
     if (it.genero) datos.genero = String(it.genero).slice(0, 80);
     if (it.autor && it.fm === 'libro') datos.autor = String(it.autor).slice(0, 120);

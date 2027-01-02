@@ -1,3 +1,16 @@
+v71 (2 ene 2027) — SINOPSIS SIEMPRE EN ESPAÑOL
+- Lo que llega en inglés (juegos de RAWG, libros, películas sin traducción en TMDB) se traduce solo, en el momento: al abrir la fila en el pop-up de agregar, al anotar, al «traer datos» de la ficha y en «Pegar varias». Ya no hay que tocar nada.
+- Traductor: 1.º el de Google (gratis, sin llave); si falla, 2.º MyMemory; si fallan los dos, queda en inglés (con el aviso «en inglés» donde ya existía). Lo anotado se guarda ya traducido y no se vuelve a traducir.
+- Solo se traduce si el texto parece inglés (las que ya vienen en español no gastan peticiones).
+- No cambia lo que ya tenías guardado en inglés.
+- Pruebas: t/v71_test.js (nueva, 9) + las de siempre.
+
+v70 (2 ene 2027) — ARREGLO: «Quitar» en Recomendaciones
+- Antes: al quitar una recomendación se escondía y el borrado real esperaba 5 segundos (por el «Deshacer»). Si refrescabas antes, el borrado se cancelaba y la recomendación volvía.
+- Ahora: se borra de la base AL INSTANTE. «Deshacer» la vuelve a crear (mismo id y misma fecha).
+- Si la base no la borra (sin internet o sin permiso), la recomendación vuelve a la lista y sale el aviso «No se pudo quitar. Intenta otra vez.»
+- Pruebas: t/quitar_test.js (nueva, 7) + las de siempre.
+
 NOVEDAD v69 (sin SQL) — TODA la app con los colores nuevos
 - Elegiste el diseño nº 6 «Coral naranja»: botones TONALES (relleno naranja suave + borde naranja #EE6A3C + letra naranja clara) con forma de pastilla,
   y lila orquídea #B36BFF en secciones, rayitas, pósters, filtros y detalles.
