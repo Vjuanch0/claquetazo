@@ -1,3 +1,13 @@
+NOVEDAD v69 (sin SQL) — TODA la app con los colores nuevos
+- Elegiste el diseño nº 6 «Coral naranja»: botones TONALES (relleno naranja suave + borde naranja #EE6A3C + letra naranja clara) con forma de pastilla,
+  y lila orquídea #B36BFF en secciones, rayitas, pósters, filtros y detalles.
+- Todas las pantallas (Inicio, Tejidos, Ranking, Recomendaciones, Ajustes, fichas, Sembrar/Editar, Mi día, bienvenida) usan el MISMO fondo difuminado
+  violeta noche con lila arriba, verde-azulado arriba a la derecha y un toque de naranja abajo. Las hojas y pop-ups también.
+- Botones y campos compactos en toda la app (máx. ~36 px de alto, antes había de 44–52 px).
+- Se quitó el amarillo, el verde lima y el rosado: los niveles de nota (re paila … re makia) ahora van de rojo-coral a naranja vivo, los tejidos y los
+  pósters sin portada usan solo tonos lila y naranja.
+- «Anotadas hace poco» ya no sale al agregar (v67). Limpieza de código de la v67 incluida.
+
 NOVEDAD v68 (sin SQL)
 - Nuevos colores en Recomendaciones y en el pop-up de agregar (diseño nº 5 «Terracota»): los botones son de contorno naranja
   terracota (#C4603C) con letra naranja clara, redondos tipo pastilla (+, Anotar, Todo). El lila ahora es un poco más vivo (#9F7AEA):
