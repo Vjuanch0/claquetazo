@@ -1,3 +1,11 @@
+NOVEDAD v64 (sin SQL)
+- Agregar una recomendación: ahora la FILA SE ABRE AHÍ MISMO. Tocas el póster (tiene una "i" lila) o la fila y, debajo,
+  salen la sinopsis, la barra "¿Quién te la recomendó?" (con autocompletado, "Crear «Nombre»" y "Recientes") y el botón
+  Anotar. Tocas otra fila y se cierra la anterior. Se quitó la vista de "comparar" con la tira de pósters.
+- Búsqueda de películas y series mejorada: se leen más resultados de TMDB y, entre títulos iguales, sale primero el más nuevo
+  (ej. «Supergirl» de 2026 antes que la de 1984). Hasta 12 resultados mezclados.
+- Anotar sigue igual: aviso con "Deshacer" y vuelves a la búsqueda limpia.
+
 NOVEDAD v63 (sin SQL)
 - Botones en estilo ATARDECER: degradado de naranja rojizo a coral-frambuesa, sin nada de amarillo, con brillo suave
   (ya no hay el relieve tipo tecla). Aplica al "+", "Ya la vi", "Anotar · de ...", el botón del formato escogido (Todo, Películas...).

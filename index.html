@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#05181c">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="manifest" href="manifest.webmanifest?v=63">
-<link rel="icon" href="favicon.svg?v=63" type="image/svg+xml">
-<link rel="icon" href="favicon.ico?v=63" sizes="48x48">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=63">
+<link rel="manifest" href="manifest.webmanifest?v=64">
+<link rel="icon" href="favicon.svg?v=64" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=64" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=64">
 <style>:root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}img{max-width:100%}</style>
 <title>Aluna</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -2696,6 +2696,18 @@ body.r60-on .nav-i[aria-current="page"]{background:rgba(176,140,255,.16);color:#
 .r62-qc{flex:none;display:flex;align-items:center;gap:5px;min-height:30px;padding:2px 11px 2px 3px;border-radius:99px;border:1px solid rgba(255,255,255,.14);background:none;font:500 .78rem var(--ui);color:#d9d1ea}
 .r62-gow{margin-top:12px}
 .r62-gow:empty{display:none}
+/* --- v64: la fila se abre ahí mismo --- */
+.r64-w{border-radius:14px;border:1px solid transparent;transition:background .2s,border-color .2s}
+.r64-w.on{background:rgba(176,140,255,.09);border-color:rgba(176,140,255,.38);margin:2px 0 6px}
+.r64-w.on .r61-r{background:none}
+.r64-ex{padding:0 12px 12px;animation:r64-in .22s ease-out}
+@keyframes r64-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.r64-ex{animation:none}}
+.r64-ex .r62-sy{margin:0;padding-top:10px;border-top:1px solid rgba(190,160,255,.2)}
+.r64-ex .r61-m{margin:2px 0 6px}
+.r64-ex .r62-low{margin-top:12px}
+.r64-w.on .r62-i{background:#b08cff;color:#1a1030;font-size:13px;line-height:1}
+.r64-w .r61-back{margin:0 0 6px}
 
 </style>
 </head>
@@ -14523,10 +14535,10 @@ render = function (c) {
 };
 
 /* =====================================================================
-   v62 · Tocar el póster abre la sinopsis (vista «comparar deslizando») + «quién te la recomendó» con autocompletado
-   Sin paso 2: todo en la misma hoja. Búsqueda, anotar y deshacer vienen de la v61.
+   v64 · Agregar recomendación: la fila se ABRE AHÍ MISMO (sinopsis + «quién te la recomendó» + Anotar)
+   Reemplaza la vista «comparar» de la v62. Búsqueda, anotar y deshacer vienen de la v61/v62.
    ===================================================================== */
-const R61 = { paso: 1, cmp: false, cmpL: [], cmpI: 0, man: false, pick: '', pq: '', pf: false, q: '', l: [], est: 'idle', av: [], sel: null, quien: '', form: false, nn: '', nh: 330, manual: false, fm: 'pelicula', banda: '', seq: 0, tm: 0, cache: {}, ult: null, tt: 0 };
+const R61 = { paso: 1, open: -1, mitem: null, man: false, pick: '', pq: '', pf: false, q: '', l: [], est: 'idle', av: [], sel: null, quien: '', form: false, nn: '', nh: 330, manual: false, fm: 'pelicula', banda: '', seq: 0, tm: 0, cache: {}, ult: null, tt: 0 };
 const R61_HUES = [330, 150, 210, 40, 270, 190];
 const R61_GENTE = 'aluna_r61_gente';
 const R61_IC = {
@@ -14579,9 +14591,21 @@ function r61Calif(it) {
   return v || null;
 }
 /* ---------- la búsqueda en todo a la vez ---------- */
+/* TMDB: se leen hasta 20 resultados (no solo 5) y, entre los que se llaman igual, va primero el más nuevo
+   (ej. «Supergirl» 2026 antes que la de 1984). */
+async function r64Tmdb(fm, q) {
+  const j = await btTmdb(fm === 'serie' ? '/search/tv' : '/search/movie', { query: q, include_adult: 'false' });
+  const l = (j.results || []).slice(0, 20).map(function (m) {
+    const gens = []; (m.genre_ids || []).forEach(function (i) { const v = K58_TM[i]; if (v && gens.indexOf(v) < 0) gens.push(v); });
+    return { id: m.id, titulo: String(m.title || m.name || '').slice(0, 200), ano: String(m.release_date || m.first_air_date || '').slice(0, 4), extra: gens.slice(0, 2).join(', '), sinopsis: String(m.overview || '').trim(), portada: m.poster_path ? BT_IMG + 'w185' + m.poster_path : '', tmdb: fm, genero: gens.slice(0, 2).join(', ') };
+  });
+  l.forEach(function (x, i) { x.o = i; x.c = r61Cerca(x.titulo, q); });
+  l.sort(function (a, b) { return a.c - b.c || (a.c <= 1 ? (Number(b.ano) || 0) - (Number(a.ano) || 0) : 0) || a.o - b.o; });
+  return l;
+}
 const R61_FUENTES = [
-  { fm: 'pelicula', n: 3, f: function (q) { return k58Tmdb('pelicula', q); }, llave: 'tmdb' },
-  { fm: 'serie', n: 2, f: function (q) { return k58Tmdb('serie', q); }, llave: 'tmdb' },
+  { fm: 'pelicula', n: 5, f: function (q) { return r64Tmdb('pelicula', q); }, llave: 'tmdb' },
+  { fm: 'serie', n: 3, f: function (q) { return r64Tmdb('serie', q); }, llave: 'tmdb' },
   { fm: 'juego', n: 3, f: function (q) { return k58Juegos(q); }, llave: 'rawg' },
   { fm: 'libro', n: 3, f: function (q) { return k58Libros(q); } },
   { fm: 'album', n: 2, f: function (q) { return k58Musica('album', q); } },
@@ -14609,7 +14633,7 @@ async function r61Buscar() {
   if (mi !== R61.seq) return;
   todo.sort(function (a, b) { return r61Cerca(a.it.titulo, q) - r61Cerca(b.it.titulo, q) || a.i - b.i || a.ord - b.ord; });
   const vistos = {}, l = [];
-  todo.forEach(function (x) { const kk = x.it.fm + '|' + norm(x.it.titulo) + '|' + (x.it.ano || ''); if (!vistos[kk] && l.length < 10) { vistos[kk] = 1; l.push(x.it); } });
+  todo.forEach(function (x) { const kk = x.it.fm + '|' + norm(x.it.titulo) + '|' + (x.it.ano || ''); if (!vistos[kk] && l.length < 12) { vistos[kk] = 1; l.push(x.it); } });
   R61.l = l; R61.av = av; R61.est = l.length ? 'ok' : 'vacio';
   if (l.length || !av.length) R61.cache[k] = { l: l, av: av };
   r61Cuerpo();
@@ -14619,8 +14643,9 @@ function r61Fila(it, i) {
   const rep = r61Repe(it), cal = !rep && r61Calif(it), col = recFmtColor(it.fm);
   const dato = [it.ano, it.fm === 'banda' ? '' : it.extra].filter(Boolean).join(' · ');
   const marca = rep ? '<span class="r61-m dup">Ya la tienes · ' + esc(r61Hace(rep.creado)) + '</span>' : (cal ? '<span class="r61-m cal">Ya la calificaste · ' + esc(Number(cal.nota).toFixed(1).replace(/\.0$/, '')) + '</span>' : '');
-  return '<div class="r61-r' + (rep ? ' off' : '') + '" style="--tc:' + col + '"><button type="button" class="r62-pb0" data-r62="ver" data-i="' + i + '" aria-label="Ver la sinopsis de ' + esc(it.titulo) + '">' + r55Po(it.titulo, it.portada, it.fm, 40, 58) + '<span class="r62-i" aria-hidden="true">i</span></button>' +
-    '<button type="button" class="r61-rm" data-r62="ver" data-i="' + i + '"><span class="r61-b"><span class="r61-t">' + esc(it.titulo) + '</span><span class="r61-s"><i class="r61-d"></i>' + esc(recFmtNombre(it.fm)) + (dato ? ' · ' + esc(dato) : '') + '</span>' + marca + '</span></button></div>';
+  const ab = R61.open === i;
+  return '<div class="r64-w' + (ab ? ' on' : '') + '"><div class="r61-r' + (rep ? ' off' : '') + (ab ? ' ab' : '') + '" style="--tc:' + col + '"><button type="button" class="r62-pb0" data-r62="ver" data-i="' + i + '" aria-expanded="' + ab + '" aria-label="Ver la sinopsis de ' + esc(it.titulo) + '">' + r55Po(it.titulo, it.portada, it.fm, 40, 58) + '<span class="r62-i" aria-hidden="true">' + (ab ? '−' : 'i') + '</span></button>' +
+    '<button type="button" class="r61-rm" aria-expanded="' + ab + '" data-r62="ver" data-i="' + i + '"><span class="r61-b"><span class="r61-t">' + esc(it.titulo) + '</span><span class="r61-s"><i class="r61-d"></i>' + esc(recFmtNombre(it.fm)) + (dato ? ' · ' + esc(dato) : '') + '</span>' + marca + '</span></button></div>' + (ab ? '<div class="r64-ex" id="r64-ex">' + r64ExHTML(it) + '</div>' : '') + '</div>';
 }
 
 function r61Recientes() {
@@ -14644,6 +14669,7 @@ function r61Credito() {
   return '<p class="r61-cr">Datos de <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>, <a href="https://rawg.io" target="_blank" rel="noopener">RAWG</a>, Google Books, iTunes y MusicBrainz. Este producto usa la API de TMDB pero no está avalado ni certificado por TMDB.</p>';
 }
 function r61CuerpoHTML() {
+  if (R61.man) return r64ManHTML() + r61Recientes();
   if (R61.manual) return r61ManualHTML();
   const q = R61.q.trim();
   let h = '';
@@ -14672,8 +14698,8 @@ function r61ManualHTML() {
 }
 function r61Cuerpo() { const c = document.getElementById('r61-cuerpo'); if (c) c.innerHTML = r61CuerpoHTML(); }
 
-/* ---------- vista comparar ---------- */
-function r62Item() { return R61.cmpL[R61.cmpI] || null; }
+/* ---------- fila abierta ---------- */
+function r62Item() { return R61.man ? R61.mitem : (R61.open >= 0 ? (R61.l[R61.open] || null) : null); }
 function r62SinHTML(it) {
   if (it.sinopsis) return esc(it.sinopsis) + (it.sinEn ? ' <em class="r62-en">(en inglés)</em>' : '');
   if (it.cargando) return '<span class="r62-cg"><span class="r61-pt"></span>Buscando la sinopsis…</span>';
@@ -14734,52 +14760,43 @@ function r62Refrescar() {   // solo la parte de abajo: el cursor no se mueve del
   if (s) s.innerHTML = r62SugHTML(); if (g) g.innerHTML = r62GoHTML();
   if (p) p.classList.toggle('f', !!R61.pf);
 }
-function r62Comparar() {
-  const it = r62Item(), L = R61.cmpL, n = L.length, i = R61.cmpI, rep = r61Repe(it), col = recFmtColor(it.fm);
-  const dato = [it.extra, it.ano].filter(Boolean).join(' · ');
-  const thumbs = n > 1 ? '<div class="r62-th" id="r62-th">' + L.map(function (x, j) {
-    return '<button type="button" class="r62-t' + (j === i ? ' on' : '') + '" data-r62="ir" data-i="' + j + '" aria-label="Ver ' + esc(x.titulo) + (x.ano ? ' ' + esc(x.ano) : '') + '" aria-pressed="' + (j === i) + '" style="--tc:' + recFmtColor(x.fm) + '">' + r55Po(x.titulo, x.portada, x.fm, 54, 80) + '<span class="yy">' + esc(x.ano || recFmtNombre(x.fm)) + '</span></button>';
-  }).join('') + '</div>' : '';
-  return '<div class="r62-bar"><button type="button" class="r62-bk" data-r62="lista">' + R61_IC.chev + (R61.man ? 'Volver' : 'Resultados') + '</button>' + (n > 1 ? '<span class="r62-pos">«' + esc(R61.q.trim().length > 18 ? R61.q.trim().slice(0, 17) + '…' : R61.q.trim()) + '» · ' + (i + 1) + ' de ' + n + '</span>' : '') + '</div>' + thumbs +
-    '<div class="r62-cm" id="r62-cm" style="--tc:' + col + '">' + (n > 1 ? '<button type="button" class="r62-nv l" data-r62="ant" aria-label="Anterior"' + (i === 0 ? ' disabled' : '') + '>' + R61_IC.chev + '</button><button type="button" class="r62-nv r" data-r62="sig" aria-label="Siguiente"' + (i === n - 1 ? ' disabled' : '') + '>' + R61_IC.chev + '</button>' : '') +
-    r55Po(it.titulo, it.portada, it.fm, 92, 136) + '<div class="r62-ci"><h3 class="r62-ti">' + esc(it.titulo) + '</h3><div class="r61-s"><i class="r61-d"></i>' + esc(recFmtNombre(it.fm)) + (dato ? ' · ' + esc(dato) : '') + '</div>' +
-    (rep ? '<div class="r61-m dup">Ya la tienes · ' + esc(r61Hace(rep.creado)) + '</div>' : '') + '<p class="r62-sy" id="r62-sy">' + r62SinHTML(it) + '</p></div></div>' +
-    '<div class="r62-low">' + r62PbHTML() + '</div>' + r61Recientes();
+function r64ExHTML(it) {
+  const rep = r61Repe(it);
+  return (rep ? '<div class="r61-m dup">Ya la tienes · ' + esc(r61Hace(rep.creado)) + '</div>' : '') + '<p class="r62-sy" id="r62-sy">' + r62SinHTML(it) + '</p><div class="r62-low">' + r62PbHTML() + '</div>';
 }
-function r62Pintar(foco) {
-  const c = document.getElementById('r61-cuerpo'); if (!c) return;
-  c.innerHTML = r62Comparar(); r62Carga(r62Item());
-  const on = c.querySelector('.r62-t.on'); if (on && on.scrollIntoView) { try { on.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) { /* nada */ } }
-  if (foco) c.scrollTop = 0;
+function r64ManHTML() {
+  const it = R61.mitem, col = recFmtColor(it.fm);
+  return '<button type="button" class="r61-back" data-r62="lista">' + R61_IC.chev + 'Volver</button><div class="r64-w on"><div class="r61-r" style="--tc:' + col + '"><span class="r62-pb0">' + r55Po(it.titulo, it.portada, it.fm, 40, 58) + '</span><span class="r61-rm"><span class="r61-b"><span class="r61-t">' + esc(it.titulo) + '</span><span class="r61-s"><i class="r61-d"></i>' + esc(recFmtNombre(it.fm)) + ' · a mano</span></span></span></div><div class="r64-ex" id="r64-ex">' + r64ExHTML(it) + '</div></div>';
 }
-function r62Ver(lista, i, man) {
-  R61.cmpL = lista; R61.cmpI = i; R61.man = !!man; R61.cmp = true; R61.pf = false;
-  const x = document.getElementById('r61-q'); if (x) x.blur();
-  r61Pintar(false); r62Carga(r62Item());
+function r64Abre(i) {   // abrir/cerrar la fila i de los resultados
+  R61.open = (R61.open === i ? -1 : i); R61.pq = ''; R61.pf = false;
+  const x = document.getElementById('r61-q'); if (x && document.activeElement === x) x.blur();
+  r61Cuerpo();
+  const it = r62Item(); if (!it) return;
+  r62Carga(it);
+  const w = document.querySelector('.r64-w.on');
+  if (w && w.scrollIntoView) { try { w.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { /* nada */ } }
 }
-function r62Ir(j) { if (j < 0 || j >= R61.cmpL.length) return; R61.cmpI = j; R61.pq = ''; R61.pf = false; r62Pintar(false); }
 /* ---------- pantalla ---------- */
 function r61Raiz() {
-  const c = R61.cmp;
   return '<div class="hoja-c r61" role="document"><header class="r61-hd"><div><h2 class="r61-ti">¿Qué te recomendaron?</h2></div><button type="button" class="r61-x" data-r61="cerrar" aria-label="Cerrar">' + R61_IC.x + '</button></header>' +
-    (c ? '' : '<div class="r61-sbw"><label class="r61-sb">' + R61_IC.lupa + '<input id="r61-q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="sentences" spellcheck="false" maxlength="120" placeholder="Mario Kart, Dune, Radiohead…" value="' + esc(R61.q) + '" aria-label="Qué te recomendaron"><button type="button" class="r61-cl" data-r61="limpiar" aria-label="Borrar" ' + (R61.q ? '' : 'hidden') + '>' + R61_IC.x + '</button></label></div>') +
-    '<div class="r61-cu" id="r61-cuerpo">' + (c ? r62Comparar() : r61CuerpoHTML()) + '</div></div>';
+    ('<div class="r61-sbw"><label class="r61-sb">' + R61_IC.lupa + '<input id="r61-q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="sentences" spellcheck="false" maxlength="120" placeholder="Mario Kart, Dune, Radiohead…" value="' + esc(R61.q) + '" aria-label="Qué te recomendaron"><button type="button" class="r61-cl" data-r61="limpiar" aria-label="Borrar" ' + (R61.q ? '' : 'hidden') + '>' + R61_IC.x + '</button></label></div>') +
+    '<div class="r61-cu" id="r61-cuerpo">' + r61CuerpoHTML() + '</div></div>';
 }
 function r61Pintar(foco) {
   const h = document.getElementById('hoja-rec'); if (!h) return;
   h.innerHTML = r61Raiz();
-  if (R61.cmp) { const c = document.getElementById('r61-cuerpo'); if (c) c.scrollTop = 0; const on = h.querySelector('.r62-t.on'); if (on && on.scrollIntoView) { try { on.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) { /* nada */ } } }
   if (foco) { const x = document.getElementById('r61-q'); if (x) { try { x.focus({ preventScroll: true }); } catch (e) { /* nada */ } } }
 }
 function r61Abrir() {
   clearTimeout(R61.tm);
-  R61.paso = 1; R61.q = ''; R61.l = []; R61.est = 'idle'; R61.av = []; R61.sel = null; R61.quien = ''; R61.cmp = false; R61.cmpL = []; R61.cmpI = 0; R61.man = false; R61.pick = ''; R61.pq = ''; R61.pf = false; R61.manual = false; R61.fm = 'pelicula'; R61.banda = ''; R61.seq++;
+  R61.paso = 1; R61.q = ''; R61.l = []; R61.est = 'idle'; R61.av = []; R61.sel = null; R61.quien = ''; R61.open = -1; R61.mitem = null; R61.man = false; R61.pick = ''; R61.pq = ''; R61.pf = false; R61.manual = false; R61.fm = 'pelicula'; R61.banda = ''; R61.seq++;
   estado.recF = { formato: 'pelicula', titulo: '', quien: '', banda: '', r61: true };
   const h = abrirHoja('hoja-rec', r61Raiz()); h.classList.add('hoja-r61'); h.setAttribute('aria-label', 'Me recomendaron');
   const x = document.getElementById('r61-q'); if (x) { try { x.focus({ preventScroll: true }); } catch (e) { /* nada */ } }
 }
 function recAbrir() { r61Abrir(); }
-function recFormato(id) { if (!document.querySelector('.hoja-r61')) return; R61.fm = id; R61.manual = true; R61.cmp = false; r61Pintar(false); }
+function recFormato(id) { if (!document.querySelector('.hoja-r61')) return; R61.fm = id; R61.manual = true; R61.open = -1; R61.man = false; r61Pintar(false); }
 function r61Viejo(lote) {   // el formulario de antes, solo para «pegar varias»
   estado.recF = { formato: 'pelicula', titulo: '', quien: '', banda: '' };
   const h = abrirHoja('hoja-rec', recHojaHTML()); h.classList.add('hoja-pop'); h.setAttribute('aria-label', 'Me recomendaron');
@@ -14820,7 +14837,7 @@ async function r61Anotar() {
     if (r.error) throw r.error;
     try { await cargarSemillas(); } catch (e3) { /* se verá al recargar */ }
     R61.ult = id;
-    R61.paso = 1; R61.q = ''; R61.l = []; R61.est = 'idle'; R61.sel = null; R61.manual = false; R61.banda = ''; R61.cmp = false; R61.cmpL = []; R61.man = false; R61.pick = ''; R61.pq = ''; R61.pf = false; R61.seq++;
+    R61.paso = 1; R61.q = ''; R61.l = []; R61.est = 'idle'; R61.sel = null; R61.manual = false; R61.banda = ''; R61.open = -1; R61.mitem = null; R61.man = false; R61.pick = ''; R61.pq = ''; R61.pf = false; R61.seq++;
     r61Toast('«' + (titulo.length > 28 ? titulo.slice(0, 27) + '…' : titulo) + '» anotada' + (quien ? ' · de ' + quien : ''), id);
     if (document.getElementById('hoja-rec')) r61Pintar(true);
     render(false);
@@ -14845,7 +14862,7 @@ async function r61Deshacer() {
 document.addEventListener('input', function (e) {
   const t = e.target; if (!t) return;
   if (t.id === 'r61-q') {
-    R61.q = t.value; R61.manual = false; const c = document.querySelector('.r61-cl'); if (c) c.hidden = !t.value;
+    R61.q = t.value; R61.manual = false; R61.open = -1; R61.man = false; const c = document.querySelector('.r61-cl'); if (c) c.hidden = !t.value;
     clearTimeout(R61.tm); R61.seq++;
     if (R61.q.trim().length < 3) { R61.est = 'idle'; r61Cuerpo(); return; }
     if (R61.cache[norm(R61.q.trim())]) { r61Buscar(); return; }
@@ -14868,14 +14885,14 @@ document.addEventListener('keydown', function (e) {
     if (L.l.length === 1 && !L.crear) r62Elegir(L.l[0].n); else if (L.crear && !L.l.length) r62Crear(); else if (L.l.length && norm(L.l[0].n) === norm(R61.pq.trim())) r62Elegir(L.l[0].n);
     else if (L.l.length) r62Elegir(L.l[0].n);
   }
-  else if (document.querySelector('.hoja-r61') && R61.cmp && (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !(e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName))) { r62Ir(R61.cmpI + (e.key === 'ArrowRight' ? 1 : -1)); }
 });
 /* Escape: se atiende antes que el cierre viejo de la hoja, para que primero cierre lo de adentro */
 document.addEventListener('keydown', function (e) {
   if (e.key !== 'Escape' || !document.querySelector('.hoja-r61')) return;
   e.preventDefault(); e.stopPropagation();
-  if (R61.cmp && R61.pf) { const a = document.activeElement; if (a && a.blur) a.blur(); R61.pf = false; r62Refrescar(); }
-  else if (R61.cmp) { R61.cmp = false; r61Pintar(true); }
+  if ((R61.open >= 0 || R61.man) && R61.pf) { const a = document.activeElement; if (a && a.blur) a.blur(); R61.pf = false; r62Refrescar(); }
+  else if (R61.man) { R61.man = false; R61.mitem = null; R61.manual = true; r61Cuerpo(); }
+  else if (R61.open >= 0) { R61.open = -1; r61Cuerpo(); }
   else { estado.recF = null; cerrarHoja('hoja-rec'); }
 }, true);
 function r62Elegir(n) { R61.pick = n; R61.pq = ''; R61.pf = false; const p = document.getElementById('r62-px'); if (p) { p.className = 'r62-px has'; p.innerHTML = r62PxHTML(); } r62Refrescar(); const a = document.activeElement; if (a && a.blur && a.id === 'r62-q') a.blur(); }
@@ -14890,11 +14907,8 @@ document.addEventListener('click', function (e) {
   if (!document.querySelector('.hoja-r61') && b.dataset.r61 !== 'deshacer') return;
   const a = b.dataset.r61, c2 = b.dataset.r62;
   if (c2) {
-    if (c2 === 'ver') { const it = R61.l[Number(b.dataset.i)]; if (it) r62Ver(R61.l.slice(), Number(b.dataset.i), false); return; }
-    if (c2 === 'lista') { R61.cmp = false; R61.pf = false; r61Pintar(!R61.man); if (R61.man) { R61.manual = true; r61Pintar(false); } return; }
-    if (c2 === 'ir') { r62Ir(Number(b.dataset.i)); return; }
-    if (c2 === 'ant') { r62Ir(R61.cmpI - 1); return; }
-    if (c2 === 'sig') { r62Ir(R61.cmpI + 1); return; }
+    if (c2 === 'ver') { r64Abre(Number(b.dataset.i)); return; }
+    if (c2 === 'lista') { R61.man = false; R61.mitem = null; R61.manual = true; R61.pf = false; r61Cuerpo(); return; }
     if (c2 === 'persona') { r62Elegir(b.dataset.n); return; }
     if (c2 === 'crear') { r62Crear(); return; }
     if (c2 === 'quitar') { R61.pick = ''; R61.pq = ''; R61.pf = true; const p = document.getElementById('r62-px'); if (p) { p.className = 'r62-px f'; p.innerHTML = r62PxHTML(); } r62Refrescar(); const x = document.getElementById('r62-q'); if (x) x.focus(); return; }
@@ -14912,19 +14926,9 @@ document.addEventListener('click', function (e) {
     const q = R61.q.trim(); if (!q) return;
     const m = { id: 'm:' + Date.now(), titulo: r61Cap(q).slice(0, 200), fm: R61.fm, manual: true, ano: '', portada: '', sinopsis: '', extra: '' };
     if (r61Repe(m)) { toast('Ya la tienes en Recomendaciones.'); return; }
-    R61.manual = false; r62Ver([m], 0, true); return;
+    R61.manual = false; R61.mitem = m; R61.man = true; R61.open = -1; R61.pq = ''; R61.pf = false; r61Cuerpo(); r62Carga(m); return;
   }
 });
-/* deslizar el póster hacia los lados para pasar de una versión a otra */
-(function () {
-  let x0 = null, y0 = 0;
-  document.addEventListener('touchstart', function (e) { const c = e.target && e.target.closest ? e.target.closest('#r62-cm') : null; if (!c || !e.touches[0]) { x0 = null; return; } x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
-  document.addEventListener('touchend', function (e) {
-    if (x0 == null || !e.changedTouches[0]) return;
-    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) r62Ir(R61.cmpI + (dx < 0 ? 1 : -1));
-  }, { passive: true });
-})();
 
 /* =====================================================================
    8. ARRANQUE
